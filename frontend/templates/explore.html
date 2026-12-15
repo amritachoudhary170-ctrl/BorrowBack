@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Explore Items</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend Item</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Explore Campus Items</h1>
+    <!-- JINJA / BACKEND: Connect search form action="/explore" method="GET" -->
+    <form class="card" action="#" method="get" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;" data-preview-form>
+      <label class="sr-only" for="search-q" style="position:absolute;left:-9999px;">Search items</label>
+      <input class="form-control" id="search-q" name="q" type="search" placeholder="Search calculators, cameras, lab gear..." style="flex: 1; min-width: 220px;" />
+      <select class="form-control" name="category" aria-label="Filter by category" style="width: auto; min-width: 160px;">
+        <option value="">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="lab">Lab Gear</option>
+        <option value="books">Textbooks</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <!-- JINJA / BACKEND: {% for item in items %} ... {% else %} empty state {% endfor %} -->
+    <section class="grid grid-3">
+      <article class="card">
+        <span class="badge badge-success">Available</span>
+        <h3 style="margin: 12px 0 6px;"><!-- {{ item.item_name }} -->TI-84 Plus CE Calculator</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Hostel 4 · Owner: Aarav (4.9 ★)</p>
+        <a class="btn btn-primary btn-sm" href="item-details.html">View Item</a>
+      </article>
+      <article class="card">
+        <span class="badge badge-success">Available</span>
+        <h3 style="margin: 12px 0 6px;">Canon EOS M50 Mirrorless</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Design Studio · Owner: Meera (5.0 ★)</p>
+        <a class="btn btn-primary btn-sm" href="item-details.html">View Item</a>
+      </article>
+      <article class="card">
+        <span class="badge badge-neutral">Borrowed</span>
+        <h3 style="margin: 12px 0 6px;">Soldering Iron Kit</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">ECE Block · Owner: Kabir (4.7 ★)</p>
+        <a class="btn btn-outline btn-sm" href="item-details.html">View Item</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

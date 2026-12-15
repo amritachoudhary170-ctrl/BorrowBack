@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Borrowing History</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Borrowing History</h1>
+    <!-- JINJA / BACKEND: {% for record in history %} ... {% else %} empty-state {% endfor %} -->
+    <div class="grid">
+      <article class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="badge badge-success">Returned On Time</span>
+          <h3 style="margin:8px 0 4px;">TI-84 Plus CE Calculator</h3>
+          <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Owner: Aarav · Dec 02 – Dec 05</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="reviews.html">Leave Review</a>
+      </article>
+      <article class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="badge badge-neutral">Completed</span>
+          <h3 style="margin:8px 0 4px;">Chemistry Lab Coat (M)</h3>
+          <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Owner: Rohan · Nov 18 – Nov 20</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="reviews.html">View Review</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

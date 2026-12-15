@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Borrow Requests</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Borrow Requests</h1>
+    <div class="grid grid-2">
+      <!-- JINJA / BACKEND: {% for req in incoming_requests %} -->
+      <section class="card">
+        <h2>Incoming Requests (As Owner)</h2>
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
+          <span class="badge badge-warning">Pending Approval</span>
+          <h3 style="margin:8px 0 4px;">TI-84 Plus CE Calculator</h3>
+          <p style="color:var(--text-muted);font-size:0.88rem;">Requested by Priya · Return by Dec 18</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" type="button" data-modal-open="action-modal">Approve</button>
+            <button class="btn btn-outline btn-sm" type="button" data-modal-open="action-modal">Decline</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- JINJA / BACKEND: {% for req in outgoing_requests %} -->
+      <section class="card">
+        <h2>Outgoing Requests (As Borrower)</h2>
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
+          <span class="badge badge-success">Approved</span>
+          <h3 style="margin:8px 0 4px;">Canon EOS M50 Camera</h3>
+          <p style="color:var(--text-muted);font-size:0.88rem;">Owner: Meera · Pickup at Design Studio</p>
+          <a class="btn btn-outline btn-sm" href="item-details.html">View Item</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
+    <div class="modal-dialog">
+      <h2 id="action-modal-title">Backend Action Placeholder</h2>
+      <p style="color:var(--text-muted);font-size:0.92rem;">This is a static UI preview. Approve/Decline will connect to Flask POST routes later.</p>
+      <button class="btn btn-primary btn-sm" type="button" data-modal-close>Close</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

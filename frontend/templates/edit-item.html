@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Edit Item</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 640px;">
+    <section class="card">
+      <h1>Edit Item</h1>
+      <!-- JINJA / BACKEND: Connect action="/items/{{ item.id }}/edit" method="POST" and prefill {{ item.* }} -->
+      <form action="#" method="post" data-preview-form>
+        <div class="form-group">
+          <label class="form-label" for="edit-name">Item Name</label>
+          <input class="form-control" id="edit-name" name="item_name" type="text" value="TI-84 Plus CE Calculator" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-status">Availability Status</label>
+          <select class="form-control" id="edit-status" name="status">
+            <option value="available" selected>Available</option>
+            <option value="borrowed">Borrowed</option>
+            <option value="unavailable">Temporarily Unavailable</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-desc">Description</label>
+          <textarea class="form-control" id="edit-desc" name="description" rows="4">Includes USB charging cable and protective slide case.</textarea>
+        </div>
+        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend edit route not connected yet.</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+          <a class="btn btn-outline" href="item-details.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Item Details</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="explore.html">← Back to Explore</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- JINJA / BACKEND: Populate with {{ item.item_name }}, {{ item.description }}, {{ item.owner.name }} -->
+    <div class="grid grid-2">
+      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:280px;background:var(--surface-alt);">
+        <span style="color:var(--text-muted);font-weight:600;">Item Image Placeholder (static/images/)</span>
+      </div>
+      <div class="card">
+        <span class="badge badge-success">Available Today</span>
+        <h1 style="margin: 12px 0 8px;"><!-- {{ item.item_name }} -->TI-84 Plus CE Graphing Calculator</h1>
+        <p style="color: var(--text-muted);">Includes USB charging cable and protective slide case. Ideal for Calculus &amp; Engineering exams.</p>
+        <p style="font-size: 0.92rem;"><strong>Owner:</strong> Aarav Sharma (4.9 ★) · <a href="reviews.html" style="color:var(--primary);">See Reviews</a></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+          <button class="btn btn-primary" type="button" data-modal-open="borrow-modal">Request to Borrow</button>
+          <a class="btn btn-outline" href="edit-item.html">Edit Item (Owner)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reusable Modal for Borrow Request Preview -->
+  <div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
+    <div class="modal-dialog">
+      <h2 id="borrow-modal-title">Request to Borrow</h2>
+      <!-- JINJA / BACKEND: Connect action="/items/{{ item.id }}/request" method="POST" -->
+      <form action="#" method="post" data-preview-form>
+        <div class="form-group">
+          <label class="form-label" for="return-date">Proposed Return Date</label>
+          <input class="form-control" id="return-date" name="return_date" type="date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="borrow-note">Message to Owner</label>
+          <textarea class="form-control" id="borrow-note" name="note" rows="3" placeholder="Hi! Need this for tomorrow's exam."></textarea>
+        </div>
+        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend request route not connected yet.</div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

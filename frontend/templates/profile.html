@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — User Profile</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 720px;">
+    <!-- JINJA / BACKEND: Populate with {{ user.name }}, {{ user.email }}, {{ user.campus }} -->
+    <section class="card">
+      <span class="badge badge-success">Verified Campus Member</span>
+      <h1 style="margin:10px 0 4px;"><!-- {{ user.name }} -->Kartikay Mahajan</h1>
+      <p style="color:var(--text-muted);margin-bottom:20px;">kartikay@campus.ac.in · Main Campus · 4.9 ★ (18 reviews)</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="reviews.html">Ratings &amp; Reviews</a>
+        <a class="btn btn-outline btn-sm" href="borrowing-history.html">Borrowing History</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

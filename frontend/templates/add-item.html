@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Add Item</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 640px;">
+    <section class="card">
+      <h1>Lend an Item</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">List gear you're willing to share with verified campus students.</p>
+      <!-- JINJA / BACKEND: Connect action="/items/add" method="POST" enctype="multipart/form-data" -->
+      <form action="#" method="post" data-preview-form>
+        <div class="form-group">
+          <label class="form-label" for="item-name">Item Name</label>
+          <input class="form-control" id="item-name" name="item_name" type="text" placeholder="e.g. TI-84 Plus CE Calculator" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-category">Category</label>
+          <select class="form-control" id="item-category" name="category" required>
+            <option value="">Select category</option>
+            <option value="electronics">Electronics</option>
+            <option value="lab">Lab Gear</option>
+            <option value="books">Textbooks</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-desc">Description &amp; Condition</label>
+          <textarea class="form-control" id="item-desc" name="description" rows="4" placeholder="Describe accessories, condition, and pickup spot..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-image">Item Photo (UI placeholder)</label>
+          <input class="form-control" id="item-image" name="image" type="file" accept="image/*" />
+        </div>
+        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend item creation route not connected yet.</div>
+        <button class="btn btn-primary" type="submit">Publish Item</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

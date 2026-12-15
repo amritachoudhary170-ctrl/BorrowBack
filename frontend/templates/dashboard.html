@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
+        <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend Item</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- JINJA / BACKEND: Replace placeholder with {{ user.name }} -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+      <div>
+        <span class="badge badge-success">Verified Student</span>
+        <h1 style="margin: 8px 0 0;">Welcome back, <!-- {{ user.name }} -->Kartikay</h1>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a class="btn btn-outline" href="explore.html">Browse Items</a>
+        <a class="btn btn-primary" href="add-item.html">+ Add Item</a>
+      </div>
+    </div>
+
+    <!-- JINJA / BACKEND: Replace counts with {{ stats.active_borrowings }}, {{ stats.pending_requests }}, etc. -->
+    <section class="grid grid-4" style="margin-bottom: 28px;">
+      <div class="card"><span class="badge badge-orange">Active</span><h2 style="margin: 10px 0 4px;">2</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Items Borrowed</p></div>
+      <div class="card"><span class="badge badge-success">Shared</span><h2 style="margin: 10px 0 4px;">4</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Items Listed</p></div>
+      <div class="card"><span class="badge badge-warning">Pending</span><h2 style="margin: 10px 0 4px;">3</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Borrow Requests</p></div>
+      <div class="card"><span class="badge badge-neutral">Trust</span><h2 style="margin: 10px 0 4px;">4.9 ★</h2><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Campus Rating</p></div>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a class="btn btn-outline btn-sm" href="requests.html">Manage Requests</a>
+          <a class="btn btn-outline btn-sm" href="borrowing-history.html">Borrowing History</a>
+          <a class="btn btn-outline btn-sm" href="reviews.html">Ratings &amp; Reviews</a>
+          <a class="btn btn-outline btn-sm" href="edit-item.html">Edit Listed Item</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Recent Notifications</h2>
+        <!-- JINJA / BACKEND: {% for note in recent_notifications %} -->
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Aarav approved your request for TI-84 Plus CE Calculator.</p>
+        <a class="btn btn-outline btn-sm" href="notifications.html">View All Notifications</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

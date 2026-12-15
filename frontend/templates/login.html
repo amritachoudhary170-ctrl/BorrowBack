@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Log In</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="register.html">Create Account</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 480px;">
+    <section class="card">
+      <h1>Welcome back</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Sign in with your verified campus email.</p>
+      <!-- JINJA / BACKEND: Connect action="/login" method="POST" and CSRF token -->
+      <form action="#" method="post" data-preview-form>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Campus Email</label>
+          <input class="form-control" id="login-email" name="email" type="email" placeholder="student@campus.edu" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control" id="login-password" name="password" type="password" placeholder="••••••••" required />
+        </div>
+        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend login route not connected yet.</div>
+        <button class="btn btn-primary" style="width: 100%;" type="submit">Log In</button>
+      </form>
+      <p style="margin-top: 16px; font-size: 0.88rem; color: var(--text-muted); text-align: center;">
+        New to BorrowBack? <a href="register.html" style="color: var(--primary); font-weight: 600;">Register here</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+  </footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Notifications</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
+        <div class="brand-icon" aria-hidden="true">BB</div>
+        <div class="brand-text">
+          <span class="brand-name">Borrow<span>Back</span></span>
+          <span class="brand-sub">Campus Sharing Network</span>
+        </div>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a class="active" href="notifications.html">Notifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Notifications</h1>
+    <!-- JINJA / BACKEND: {% for n in notifications %} ... {% else %} empty-state {% endfor %} -->
+    <div class="grid">
+      <div class="card">
+        <span class="badge badge-success">Approved</span>
+        <p style="margin:10px 0 4px;font-weight:600;">Aarav approved your borrow request for TI-84 Plus CE Calculator.</p>
+        <span style="color:var(--text-muted);font-size:0.82rem;">2 hours ago</span>
+      </div>
+      <div class="card">
+        <span class="badge badge-warning">Reminder</span>
+        <p style="margin:10px 0 4px;font-weight:600;">Return due tomorrow for Chemistry Lab Coat (M).</p>
+        <span style="color:var(--text-muted);font-size:0.82rem;">Yesterday</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>
