@@ -1,76 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Notifications</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a class="active" href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
-      </div>
-    </div>
-  </header>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Notifications{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
 
-  <main class="container">
-    <h1>Notifications</h1>
-    <!-- BACKEND TODO: render notifications from Flask/Jinja variables ({% for n in notifications %}) -->
-    <div class="grid" data-notification-list>
-      <article class="card flex-between" data-notification-item>
+{% if reminders or notifications %}
+  <div class="grid mt-2">
+    {% for rem in reminders %}
+      <article class="card flex-between">
         <div>
-          <span class="badge badge-success">Approved</span>
-          <p class="mt-1" style="margin-bottom:4px;font-weight:600;">Aarav approved your borrow request for TI-84 Plus CE Calculator.</p>
-          <span class="text-muted text-sm">2 hours ago</span>
+          <span class="badge {% if rem.type == 'overdue' %}badge-danger{% else %}badge-warning{% endif %}">
+            {{ "Overdue" if rem.type == 'overdue' else "Reminder" }}
+          </span>
+          <p class="mt-1" style="margin-bottom:4px;font-weight:600;">{{ rem.message }}</p>
+          <span class="text-muted text-sm">Due {{ rem.due_date.isoformat() }}</span>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-dismiss-notification>Dismiss</button>
+        <a class="btn btn-outline btn-sm" href="{{ url_for('borrowing.requests_list') }}">View</a>
       </article>
-      <article class="card flex-between" data-notification-item>
+    {% endfor %}
+
+    {% for n in notifications %}
+      <article class="card flex-between">
         <div>
-          <span class="badge badge-warning">Reminder</span>
-          <p class="mt-1" style="margin-bottom:4px;font-weight:600;">Return due tomorrow for Chemistry Lab Coat (M).</p>
-          <span class="text-muted text-sm">Yesterday</span>
+          <span class="badge {% if n.notification_type == 'request_approved' %}badge-success{% elif n.notification_type == 'request_rejected' %}badge-danger{% else %}badge-warning{% endif %}">
+            {{ n.notification_type.replace('_', ' ')|title }}
+          </span>
+          <p class="mt-1" style="margin-bottom:4px;{% if not n.is_read %}font-weight:600;{% endif %}">{{ n.message }}</p>
+          <span class="text-muted text-sm">{{ n.created_at.strftime('%b %d, %H:%M') if n.created_at else '' }}</span>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-dismiss-notification>Dismiss</button>
+        {% if not n.is_read %}
+          <form action="{{ url_for('notifications.mark_read', notification_id=n.id) }}" method="post">
+            <button class="btn btn-outline btn-sm" type="submit">Mark Read</button>
+          </form>
+        {% else %}
+          <span class="badge badge-neutral">Read</span>
+        {% endif %}
       </article>
-    </div>
-
-    <!-- UI State Example: Empty notifications (revealed when all items are dismissed) -->
-    <section class="empty-state mt-2" data-notification-empty hidden>
-      <h2>You're all caught up</h2>
-      <p class="text-muted">No unread campus notifications right now.</p>
-      <a class="btn btn-primary btn-sm" href="dashboard.html">Back to Dashboard</a>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-      </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="empty-state mt-2">
+    <h2>You're all caught up</h2>
+    <p class="text-muted">No unread campus notifications right now.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('auth.dashboard') }}">Back to Dashboard</a>
+  </section>
+{% endif %}
+{% endblock %}

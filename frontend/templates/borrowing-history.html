@@ -1,106 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Borrowing History</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
-      </div>
-    </div>
-  </header>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Borrowing History{% endblock %}
+{% block content %}
+<h1>Borrowing History</h1>
 
-  <main class="container">
-    <h1>Borrowing History</h1>
-    <!-- BACKEND TODO: render this section from Flask/Jinja variables ({% for record in history %}) -->
-    <div class="grid">
+{% if borrowed_history or lent_history %}
+  <div class="grid mt-2">
+    {% for req in borrowed_history %}
       <article class="card flex-between">
         <div>
-          <span class="badge badge-orange">Borrowed</span>
-          <h3 class="mt-1">Canon EOS M50 Camera</h3>
-          <p class="text-muted text-sm" style="margin:0;">Owner: Meera · Due Dec 18</p>
+          <span class="badge {% if req.status == 'returned' %}badge-success{% elif req.status == 'overdue' %}badge-danger{% elif req.status in ['approved', 'borrowed'] %}badge-orange{% else %}badge-neutral{% endif %}">
+            {{ req.status|capitalize }} (Borrowed)
+          </span>
+          <h3 class="mt-1">{{ req.item.name }}</h3>
+          <p class="text-muted text-sm" style="margin:0;">
+            Owner: {{ req.item.owner.name }}
+            {% if req.due_date %} · Due {{ req.due_date.isoformat() }}{% endif %}
+            {% if req.return_date %} · Returned {{ req.return_date.isoformat() }}{% endif %}
+          </p>
         </div>
-        <button class="btn btn-primary btn-sm" type="button" data-modal-open="return-modal">Confirm Return</button>
+        {% if req.status in ['approved', 'borrowed', 'overdue'] %}
+          <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post">
+            <button class="btn btn-primary btn-sm" type="submit">Confirm Return</button>
+          </form>
+        {% elif req.status == 'returned' %}
+          <a class="btn btn-outline btn-sm" href="{{ url_for('reviews.reviews_list') }}">Leave Review</a>
+        {% endif %}
       </article>
-      <article class="card flex-between">
-        <div>
-          <span class="badge badge-danger">Overdue</span>
-          <h3 class="mt-1">CLRS Algorithms Textbook</h3>
-          <p class="text-muted text-sm" style="margin:0;">Owner: Neha · Due Dec 12</p>
-        </div>
-        <button class="btn btn-outline btn-sm" type="button" data-modal-open="return-modal">Confirm Return</button>
-      </article>
-      <article class="card flex-between">
-        <div>
-          <span class="badge badge-success">Returned</span>
-          <h3 class="mt-1">TI-84 Plus CE Calculator</h3>
-          <p class="text-muted text-sm" style="margin:0;">Owner: Aarav · Dec 02 – Dec 05</p>
-        </div>
-        <a class="btn btn-outline btn-sm" href="reviews.html">Leave Review</a>
-      </article>
-    </div>
-  </main>
+    {% endfor %}
 
-  <!-- Return Confirmation Form Modal -->
-  <div class="modal-backdrop" id="return-modal" role="dialog" aria-modal="true" aria-labelledby="return-modal-title">
-    <div class="modal-dialog">
-      <h2 id="return-modal-title">Confirm Item Return</h2>
-      <!-- BACKEND TODO: connect this form to POST /borrowing/<id>/return -->
-      <form action="#" method="post" novalidate data-preview-form>
-        <div class="form-group">
-          <label class="form-label" for="return-condition">Item Condition</label>
-          <select class="form-control" id="return-condition" name="condition" required>
-            <option value="">Select condition</option>
-            <option value="good">Good — No issues</option>
-            <option value="minor">Minor wear</option>
-            <option value="damaged">Damaged / Issue</option>
-          </select>
+    {% for req in lent_history %}
+      <article class="card flex-between">
+        <div>
+          <span class="badge {% if req.status == 'returned' %}badge-success{% elif req.status == 'overdue' %}badge-danger{% elif req.status in ['approved', 'borrowed'] %}badge-orange{% else %}badge-neutral{% endif %}">
+            {{ req.status|capitalize }} (Lent)
+          </span>
+          <h3 class="mt-1">{{ req.item.name }}</h3>
+          <p class="text-muted text-sm" style="margin:0;">
+            Borrower: {{ req.borrower.name }}
+            {% if req.due_date %} · Due {{ req.due_date.isoformat() }}{% endif %}
+            {% if req.return_date %} · Returned {{ req.return_date.isoformat() }}{% endif %}
+          </p>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="return-notes">Return Notes</label>
-          <textarea class="form-control" id="return-notes" name="notes" rows="2" placeholder="Optional handover note..."></textarea>
-        </div>
-        <div class="alert alert-error" role="alert" data-form-error hidden>Please select the item condition.</div>
-        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend return route not connected yet.</div>
-        <div class="flex-end">
-          <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
-          <button class="btn btn-primary" type="submit">Confirm Return</button>
-        </div>
-      </form>
-    </div>
+        {% if req.status in ['approved', 'borrowed', 'overdue'] %}
+          <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post">
+            <button class="btn btn-primary btn-sm" type="submit">Confirm Return</button>
+          </form>
+        {% endif %}
+      </article>
+    {% endfor %}
   </div>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="reviews.html">Reviews</a>
-      </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+{% else %}
+  <section class="empty-state mt-2">
+    <h2>No borrowing history yet</h2>
+    <p class="text-muted">Items you borrow or lend will appear here.</p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('items.explore') }}">Browse Campus Items</a>
+  </section>
+{% endif %}
+{% endblock %}

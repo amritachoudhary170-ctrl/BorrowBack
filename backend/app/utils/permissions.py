@@ -1,22 +1,28 @@
-"""Permission and session guard placeholders for BorrowBack.
+"""Authentication and authorization helpers for BorrowBack."""
 
-Future responsibility:
-    Protect routes using Flask session checks and verify resource ownership
-    before allowing edits, approvals, or deletions.
-"""
+from functools import wraps
 
+from flask import flash, redirect, session, url_for
 
-def login_required(view_func):
-    """Decorator placeholder to require an authenticated Flask session.
-
-    TODO: Check flask.session for active user_id and redirect to login if absent.
-    """
-    raise NotImplementedError("login_required decorator is not implemented yet.")
+from ..models import User
 
 
-def require_item_owner(user_id, item):
-    """Verify that user_id is the owner of the specified item.
+def get_current_user():
+    """Return the currently logged-in User or None."""
+    user_id = session.get("user_id")
+    if not user_id:
+        return None
+    return User.query.get(user_id)
 
-    TODO: Raise authorization error if item.owner_id != user_id.
-    """
-    raise NotImplementedError("Item ownership check is not implemented yet.")
+
+def login_required(view):
+    """Redirect unauthenticated users to the login page."""
+
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if get_current_user() is None:
+            flash("Please log in to continue.", "error")
+            return redirect(url_for("auth.login"))
+        return view(*args, **kwargs)
+
+    return wrapped_view

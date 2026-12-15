@@ -1,60 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Server Error (500)</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
-        <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend Item</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="empty-state form-medium">
-      <span class="badge badge-danger">Error 500</span>
-      <h1 class="mt-2">Something went wrong</h1>
-      <p class="text-muted">An unexpected server error occurred. Please try again or return to the home page.</p>
-      <div class="flex-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="index.html">Back to Home</a>
-        <a class="btn btn-outline" href="dashboard.html">Go to Dashboard</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="profile.html">Profile</a>
-      </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Server Error{% endblock %}
+{% block content %}
+<section class="empty-state">
+  <h1>500 — Something Went Wrong</h1>
+  <p class="text-muted">An unexpected error occurred. Please try again later.</p>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('auth.index') }}">Back to Home</a>
+</section>
+{% endblock %}

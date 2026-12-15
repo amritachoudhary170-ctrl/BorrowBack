@@ -1,82 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Campus Sharing Network</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a class="active" href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
-        <a class="btn btn-primary btn-sm" href="register.html">Get Started</a>
-      </div>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Campus Sharing Network{% endblock %}
+{% block content %}
+<section class="card" style="padding: 40px 28px; text-align: center; margin-bottom: 28px;">
+  <span class="badge badge-success">Verified Campus Network</span>
+  <h1 style="font-size: 2.3rem; margin: 14px 0 10px;">Borrow what you need. Lend what you don't.</h1>
+  <p style="max-width: 620px; margin: 0 auto 24px; color: var(--text-muted);">
+    Peer-to-peer campus sharing for calculators, cameras, lab coats, and textbooks.
+  </p>
+  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <a class="btn btn-primary" href="{{ url_for('items.explore') }}">Explore Campus Items</a>
+    <a class="btn btn-dark" href="{{ url_for('items.add_item') }}">+ Lend an Item</a>
+  </div>
+</section>
+
+<section>
+  <h2>Featured Campus Items</h2>
+  {% if featured_items %}
+    <div class="grid grid-3">
+      {% for item in featured_items %}
+        <article class="card">
+          {% if item.is_available %}
+            <span class="badge badge-success">Available</span>
+          {% else %}
+            <span class="badge badge-warning">Borrowed</span>
+          {% endif %}
+          <h3 style="margin: 12px 0 6px;">{{ item.name }}</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            {{ item.location or 'Campus' }} · Owner: {{ item.owner.name }} ({{ item.owner.trust_score }} ★)
+          </p>
+          <a class="btn btn-outline btn-sm" href="{{ url_for('items.item_details', item_id=item.id) }}">View Details</a>
+        </article>
+      {% endfor %}
     </div>
-  </header>
-
-  <main class="container">
-    <section class="card" style="padding: 40px 28px; text-align: center; margin-bottom: 28px;">
-      <span class="badge badge-success">Verified Campus Network</span>
-      <h1 style="font-size: 2.3rem; margin: 14px 0 10px;">Borrow what you need. Lend what you don't.</h1>
-      <p style="max-width: 620px; margin: 0 auto 24px; color: var(--text-muted);">
-        Peer-to-peer campus sharing for calculators, cameras, lab coats, and textbooks.
-      </p>
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a class="btn btn-primary" href="explore.html">Explore Campus Items</a>
-        <a class="btn btn-dark" href="add-item.html">+ Lend an Item</a>
-      </div>
+  {% else %}
+    <section class="empty-state">
+      <h2>No items listed yet</h2>
+      <p class="text-muted">Be the first to share an item with your campus peers.</p>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('items.add_item') }}">+ Lend an Item</a>
     </section>
-
-    <!-- JINJA / BACKEND: Replace static featured items with {% for item in featured_items %} -->
-    <section>
-      <h2>Featured Campus Items</h2>
-      <div class="grid grid-3">
-        <article class="card">
-          <span class="badge badge-success">Available</span>
-          <h3 style="margin: 12px 0 6px;">TI-84 Plus CE Calculator</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Hostel 4 · Owner: Aarav (4.9 ★)</p>
-          <a class="btn btn-outline btn-sm" href="item-details.html">View Details</a>
-        </article>
-        <article class="card">
-          <span class="badge badge-success">Available</span>
-          <h3 style="margin: 12px 0 6px;">Canon EOS M50 Camera</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Design Studio · Owner: Meera (5.0 ★)</p>
-          <a class="btn btn-outline btn-sm" href="item-details.html">View Details</a>
-        </article>
-        <article class="card">
-          <span class="badge badge-warning">Due Tomorrow</span>
-          <h3 style="margin: 12px 0 6px;">Chemistry Lab Coat (M)</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Academic Block B · Owner: Rohan (4.8 ★)</p>
-          <a class="btn btn-outline btn-sm" href="item-details.html">View Details</a>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <span><a href="profile.html">Profile</a> · <a href="borrowing-history.html">History</a></span>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+  {% endif %}
+</section>
+{% endblock %}

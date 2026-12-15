@@ -1,88 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Ratings &amp; Reviews</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Ratings &amp; Reviews{% endblock %}
+{% block content %}
+<h1>Ratings &amp; Reviews</h1>
+<div class="grid grid-2 mt-2">
+  <section class="card">
+    <h2>Leave a Review</h2>
+    {% if eligible_requests %}
+      <form action="{{ url_for('reviews.add_review') }}" method="post">
+        <div class="form-group">
+          <label class="form-label" for="review-request">Completed Borrowing</label>
+          <select class="form-control" id="review-request" name="request_id" required>
+            {% for req in eligible_requests %}
+              <option value="{{ req.id }}">{{ req.item.name }} ({{ req.return_date.isoformat() if req.return_date else 'Returned' }})</option>
+            {% endfor %}
+          </select>
         </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
-      </div>
-    </div>
-  </header>
+        <div class="form-group">
+          <label class="form-label" for="review-rating">Rating</label>
+          <select class="form-control" id="review-rating" name="rating" required>
+            <option value="5">5 ★ — Excellent</option>
+            <option value="4">4 ★ — Good</option>
+            <option value="3">3 ★ — Fair</option>
+            <option value="2">2 ★ — Poor</option>
+            <option value="1">1 ★ — Issue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-comment">Comment</label>
+          <textarea class="form-control" id="review-comment" name="comment" rows="3" placeholder="Share how the handover and return went..."></textarea>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary" type="submit">Submit Review</button>
+          <a class="btn btn-outline" href="{{ url_for('borrowing.borrowing_history') }}">Cancel</a>
+        </div>
+      </form>
+    {% else %}
+      <p class="text-muted text-sm">No returned borrowings awaiting review.</p>
+    {% endif %}
+  </section>
 
-  <main class="container">
-    <h1>Ratings &amp; Reviews</h1>
-    <div class="grid grid-2">
-      <section class="card">
-        <h2>Leave a Review</h2>
-        <!-- BACKEND TODO: connect this form to POST /reviews/add -->
-        <form action="#" method="post" novalidate data-preview-form>
-          <div class="form-group">
-            <label class="form-label" for="review-rating">Rating</label>
-            <select class="form-control" id="review-rating" name="rating" required>
-              <option value="5">5 ★ — Excellent</option>
-              <option value="4">4 ★ — Good</option>
-              <option value="3">3 ★ — Fair</option>
-              <option value="2">2 ★ — Poor</option>
-              <option value="1">1 ★ — Issue</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="review-comment">Comment</label>
-            <textarea class="form-control" id="review-comment" name="comment" rows="3" placeholder="Share how the handover and return went..." required></textarea>
-          </div>
-          <div class="alert alert-error" role="alert" data-form-error hidden>Please enter a review comment before submitting.</div>
-          <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend review route not connected yet.</div>
-          <div class="flex-row">
-            <button class="btn btn-primary" type="submit">Submit Review</button>
-            <a class="btn btn-outline" href="borrowing-history.html">Cancel</a>
-          </div>
-        </form>
-      </section>
-
-      <!-- BACKEND TODO: render this section from Flask/Jinja variables ({% for review in reviews %}) -->
-      <section class="card">
-        <h2>Recent Reviews</h2>
+  <section class="card">
+    <h2>Recent Reviews</h2>
+    {% if reviews_received %}
+      {% for review in reviews_received %}
         <div class="mt-2" style="border-top:1px solid var(--border);padding-top:12px;">
-          <span class="badge badge-success">5.0 ★</span>
-          <p class="mt-1" style="margin-bottom:4px;">"Returned the calculator on time and in great condition!"</p>
-          <span class="text-muted text-sm">— Aarav Sharma</span>
+          <span class="badge badge-success">{{ review.rating }}.0 ★</span>
+          {% if review.comment %}
+            <p class="mt-1" style="margin-bottom:4px;">"{{ review.comment }}"</p>
+          {% endif %}
+          <span class="text-muted text-sm">— {{ review.reviewer.name }}</span>
         </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="profile.html">Profile</a>
-      </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted text-sm mt-2">No reviews received yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

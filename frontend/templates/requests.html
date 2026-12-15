@@ -1,109 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Borrow Requests</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
+{% extends "base.html" %}
+{% block title %}BorrowBack — Borrow Requests{% endblock %}
+{% block content %}
+<h1>Borrow Requests</h1>
+<div class="grid grid-2 mt-2">
+  <section class="card">
+    <h2>Incoming Requests (As Owner)</h2>
+    {% if incoming %}
+      {% for req in incoming %}
+        <div class="mt-2" style="border-top:1px solid var(--border);padding-top:14px;">
+          <span class="badge {% if req.status == 'pending' %}badge-warning{% elif req.status in ['approved', 'returned'] %}badge-success{% elif req.status in ['rejected', 'overdue'] %}badge-danger{% else %}badge-neutral{% endif %}">
+            {{ req.status|capitalize }}
+          </span>
+          <h3 class="mt-1">{{ req.item.name }}</h3>
+          <p class="text-muted text-sm">
+            Requested by {{ req.borrower.name }} · {{ req.requested_days }} day(s)
+            {% if req.due_date %} · Return by {{ req.due_date.isoformat() }}{% endif %}
+          </p>
+          <div class="flex-row">
+            {% if req.status == 'pending' %}
+              <form action="{{ url_for('borrowing.approve', request_id=req.id) }}" method="post">
+                <button class="btn btn-primary btn-sm" type="submit">Approve</button>
+              </form>
+              <form action="{{ url_for('borrowing.reject', request_id=req.id) }}" method="post">
+                <button class="btn btn-outline btn-sm" type="submit">Reject</button>
+              </form>
+            {% elif req.status in ['approved', 'borrowed', 'overdue'] %}
+              <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post" class="flex-row">
+                <input class="form-control" name="condition_after" type="text" placeholder="Return condition" style="width:150px;" />
+                <button class="btn btn-primary btn-sm" type="submit">Confirm Return</button>
+              </form>
+            {% endif %}
+          </div>
         </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a class="active" href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
-        <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend Item</a>
-      </div>
-    </div>
-  </header>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted text-sm mt-2">No incoming requests yet.</p>
+    {% endif %}
+  </section>
 
-  <main class="container" data-tabs-root>
-    <h1>Borrow Requests</h1>
-    <div class="tabs" role="tablist" aria-label="Request filters">
-      <button class="tab-btn active" type="button" data-tab-target="tab-all">All Requests</button>
-      <button class="tab-btn" type="button" data-tab-target="tab-empty">Empty State Preview</button>
-    </div>
-
-    <div id="tab-all" data-tab-panel>
-      <div class="grid grid-2">
-        <!-- BACKEND TODO: render incoming_requests from Flask/Jinja variables -->
-        <section class="card">
-          <h2>Incoming Requests (As Owner)</h2>
-          <div class="mt-2" style="border-top:1px solid var(--border);padding-top:14px;">
-            <span class="badge badge-warning">Pending</span>
-            <h3 class="mt-1">TI-84 Plus CE Calculator</h3>
-            <p class="text-muted text-sm">Requested by Priya · Return by Dec 18</p>
-            <div class="flex-row">
-              <!-- BACKEND TODO: connect approve/reject buttons to POST /requests/<id>/decision -->
-              <button class="btn btn-primary btn-sm" type="button" data-modal-open="action-modal">Approve</button>
-              <button class="btn btn-outline btn-sm" type="button" data-modal-open="action-modal">Reject</button>
-            </div>
+  <section class="card">
+    <h2>Outgoing Requests (As Borrower)</h2>
+    {% if outgoing %}
+      {% for req in outgoing %}
+        <div class="mt-2" style="border-top:1px solid var(--border);padding-top:14px;">
+          <span class="badge {% if req.status == 'pending' %}badge-warning{% elif req.status in ['approved', 'returned'] %}badge-success{% elif req.status in ['rejected', 'overdue'] %}badge-danger{% else %}badge-neutral{% endif %}">
+            {{ req.status|capitalize }}
+          </span>
+          <h3 class="mt-1">{{ req.item.name }}</h3>
+          <p class="text-muted text-sm">
+            Owner: {{ req.item.owner.name }} · {{ req.requested_days }} day(s)
+            {% if req.due_date %} · Due {{ req.due_date.isoformat() }}{% endif %}
+          </p>
+          <div class="flex-row">
+            <a class="btn btn-outline btn-sm" href="{{ url_for('items.item_details', item_id=req.item.id) }}">View Item</a>
+            {% if req.status == 'pending' %}
+              <form action="{{ url_for('borrowing.cancel', request_id=req.id) }}" method="post">
+                <button class="btn btn-outline btn-sm" type="submit">Cancel</button>
+              </form>
+            {% elif req.status in ['approved', 'borrowed', 'overdue'] %}
+              <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post">
+                <button class="btn btn-primary btn-sm" type="submit">Confirm Return</button>
+              </form>
+            {% elif req.status == 'returned' %}
+              <a class="btn btn-primary btn-sm" href="{{ url_for('reviews.reviews_list') }}">Leave Review</a>
+            {% endif %}
           </div>
-        </section>
-
-        <!-- BACKEND TODO: render outgoing_requests from Flask/Jinja variables -->
-        <section class="card">
-          <h2>Outgoing Requests (As Borrower)</h2>
-          <div class="mt-2" style="border-top:1px solid var(--border);padding-top:14px;">
-            <span class="badge badge-success">Approved</span>
-            <h3 class="mt-1">Canon EOS M50 Camera</h3>
-            <p class="text-muted text-sm">Owner: Meera · Pickup at Design Studio</p>
-            <a class="btn btn-outline btn-sm" href="item-details.html">View Item</a>
-          </div>
-          <div class="mt-2" style="border-top:1px solid var(--border);padding-top:14px;">
-            <span class="badge badge-danger">Rejected</span>
-            <h3 class="mt-1">Soldering Iron Kit</h3>
-            <p class="text-muted text-sm">Owner: Kabir · Unavailable on selected dates</p>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- UI State Example: Empty request list -->
-    <div id="tab-empty" data-tab-panel hidden>
-      <section class="empty-state">
-        <h2>No borrow requests yet</h2>
-        <p class="text-muted">When you request an item or receive a request, it will appear here.</p>
-        <a class="btn btn-primary btn-sm" href="explore.html">Browse Campus Items</a>
-      </section>
-    </div>
-  </main>
-
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
-    <div class="modal-dialog">
-      <h2 id="action-modal-title">Approve / Reject Request</h2>
-      <p class="text-muted text-sm">Static UI preview only. Owner approval/rejection will connect to a Flask POST route later.</p>
-      <div class="flex-end">
-        <button class="btn btn-primary btn-sm" type="button" data-modal-close>Close</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="borrowing-history.html">History</a>
-      </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted text-sm mt-2">You haven't requested any items yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

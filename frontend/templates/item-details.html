@@ -1,90 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — Item Details</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a class="active" href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="explore.html">← Explore</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- BACKEND TODO: render this section from Flask/Jinja variables ({{ item.* }}) -->
-    <div class="grid grid-2">
-      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:260px;background:var(--surface-alt);">
-        <span class="text-muted">Item Photo Placeholder (static/images/)</span>
-      </div>
-      <div class="card">
-        <span class="badge badge-success">Available</span>
-        <h1 class="mt-2"><!-- {{ item.item_name }} -->TI-84 Plus CE Graphing Calculator</h1>
-        <p class="text-muted">Includes USB charging cable and protective slide case. Ideal for Calculus &amp; Engineering exams.</p>
-        <p class="text-sm"><strong>Owner:</strong> Aarav Sharma (4.9 ★) · <a href="reviews.html" style="color:var(--primary);font-weight:600;">See Reviews</a></p>
-        <div class="flex-row mt-2">
-          <!-- BACKEND TODO: connect this button to the borrow-request endpoint -->
+{% extends "base.html" %}
+{% block title %}BorrowBack — {{ item.name }}{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:260px;background:var(--surface-alt);">
+    {% if item.image_path %}
+      <img src="{{ url_for('items.uploaded_file', filename=item.image_path) }}" alt="{{ item.name }}" style="max-width:100%;max-height:320px;object-fit:cover;border-radius:8px;" />
+    {% else %}
+      <span class="text-muted">No photo uploaded</span>
+    {% endif %}
+  </div>
+  <div class="card">
+    {% if item.is_available %}
+      <span class="badge badge-success">Available</span>
+    {% else %}
+      <span class="badge badge-neutral">Borrowed / Unavailable</span>
+    {% endif %}
+    <h1 class="mt-2">{{ item.name }}</h1>
+    <p class="text-muted">{{ item.description or 'No description provided.' }}</p>
+    <p class="text-sm"><strong>Category:</strong> {{ item.category }} · <strong>Condition:</strong> {{ item.condition or 'Good' }} · <strong>Location:</strong> {{ item.location or 'Campus' }}</p>
+    <p class="text-sm"><strong>Owner:</strong> {{ item.owner.name }} ({{ item.owner.trust_score }} ★) · <a href="{{ url_for('reviews.reviews_list') }}" style="color:var(--primary);font-weight:600;">See Reviews</a></p>
+    <div class="flex-row mt-2">
+      {% if current_user and current_user.id == item.owner_id %}
+        <a class="btn btn-primary" href="{{ url_for('items.edit_item', item_id=item.id) }}">Edit Item</a>
+        <form action="{{ url_for('items.delete_item_route', item_id=item.id) }}" method="post" onsubmit="return confirm('Delete this item?');">
+          <button class="btn btn-outline" type="submit">Delete Item</button>
+        </form>
+      {% elif current_user %}
+        {% if item.is_available %}
           <button class="btn btn-primary" type="button" data-modal-open="borrow-modal">Request to Borrow</button>
-          <a class="btn btn-outline" href="edit-item.html">Edit Item (Owner)</a>
-          <a class="btn btn-outline" href="explore.html">Back</a>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
-    <div class="modal-dialog">
-      <h2 id="borrow-modal-title">Request to Borrow</h2>
-      <!-- BACKEND TODO: connect this form to POST /items/{{ item.id }}/request -->
-      <form action="#" method="post" novalidate data-preview-form>
-        <div class="form-group">
-          <label class="form-label" for="return-date">Proposed Return Date</label>
-          <input class="form-control" id="return-date" name="return_date" type="date" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="borrow-note">Message to Owner</label>
-          <textarea class="form-control" id="borrow-note" name="note" rows="3" placeholder="Hi! Need this for tomorrow's exam."></textarea>
-        </div>
-        <div class="alert alert-error" role="alert" data-form-error hidden>Please select a proposed return date.</div>
-        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend borrow-request route not connected yet.</div>
-        <div class="flex-end">
-          <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
-          <button class="btn btn-primary" type="submit">Send Request</button>
-        </div>
-      </form>
+        {% endif %}
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Log In to Request</a>
+      {% endif %}
+      <a class="btn btn-outline" href="{{ url_for('items.explore') }}">Back</a>
     </div>
   </div>
+</div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
+<div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
+  <div class="modal-dialog">
+    <h2 id="borrow-modal-title">Request to Borrow</h2>
+    <form action="{{ url_for('borrowing.request_item', item_id=item.id) }}" method="post">
+      <div class="form-group">
+        <label class="form-label" for="requested-days">Borrow Duration (days)</label>
+        <input class="form-control" id="requested-days" name="requested_days" type="number" min="1" max="90" value="3" required />
       </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+      <div class="flex-end">
+        <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" type="submit">Send Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

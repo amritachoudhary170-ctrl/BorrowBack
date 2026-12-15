@@ -1,83 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BorrowBack — User Profile</title>
-  <link rel="stylesheet" href="../static/css/style.css" />
-  <link rel="stylesheet" href="../static/css/responsive.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="index.html" aria-label="BorrowBack Home">
-        <div class="brand-icon" aria-hidden="true">BB</div>
-        <div class="brand-text">
-          <span class="brand-name">Borrow<span>Back</span></span>
-          <span class="brand-sub">Campus Sharing Network</span>
-        </div>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
-      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="requests.html">Requests</a>
-        <a href="notifications.html">Notifications</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+{% extends "base.html" %}
+{% block title %}BorrowBack — User Profile{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <section class="card">
+    <span class="badge badge-success">{{ user.verification_status|capitalize }} Campus Member</span>
+    <h1 class="mt-2">{{ user.name }}</h1>
+    <p class="text-muted">{{ user.email }} · {{ user.campus or 'Campus' }} · {{ user.trust_score }} ★ ({{ reviews_received|length }} reviews)</p>
+    <p class="text-sm text-muted">College ID: {{ user.college_id }} · Borrowed: {{ borrowed_count }} · Lent: {{ lent_count }}</p>
+    <div class="flex-row mt-2">
+      <a class="btn btn-primary btn-sm" href="{{ url_for('reviews.reviews_list') }}">Ratings &amp; Reviews</a>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('borrowing.borrowing_history') }}">Borrowing History</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Edit Profile</h2>
+    <form action="{{ url_for('auth.edit_profile') }}" method="post">
+      <div class="form-group">
+        <label class="form-label" for="prof-name">Display Name</label>
+        <input class="form-control" id="prof-name" name="name" type="text" value="{{ user.name }}" required />
       </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="grid grid-2">
-      <!-- BACKEND TODO: render this section from Flask/Jinja variables ({{ user.* }}) -->
-      <section class="card">
-        <span class="badge badge-success">Verified Campus Member</span>
-        <h1 class="mt-2"><!-- {{ user.name }} -->Kartikay Mahajan</h1>
-        <p class="text-muted">kartikay@campus.ac.in · Main Campus · 4.9 ★ (18 reviews)</p>
-        <div class="flex-row mt-2">
-          <a class="btn btn-primary btn-sm" href="reviews.html">Ratings &amp; Reviews</a>
-          <a class="btn btn-outline btn-sm" href="borrowing-history.html">Borrowing History</a>
-        </div>
-      </section>
-
-      <!-- Profile Editing Form -->
-      <section class="card">
-        <h2>Edit Profile</h2>
-        <!-- BACKEND TODO: connect this form to POST /profile/edit -->
-        <form action="#" method="post" novalidate data-preview-form>
-          <div class="form-group">
-            <label class="form-label" for="prof-name">Display Name</label>
-            <input class="form-control" id="prof-name" name="name" type="text" value="Kartikay Mahajan" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="prof-campus">Campus / Hostel</label>
-            <input class="form-control" id="prof-campus" name="campus" type="text" value="Main Campus · Hostel 4" required />
-          </div>
-          <div class="alert alert-error" role="alert" data-form-error hidden>Please fill in all required profile fields.</div>
-          <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend profile update route not connected yet.</div>
-          <div class="flex-row">
-            <button class="btn btn-primary btn-sm" type="submit">Save Profile</button>
-            <a class="btn btn-outline btn-sm" href="dashboard.html">Cancel</a>
-          </div>
-        </form>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>BorrowBack · Campus Sharing Network</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="reviews.html">Reviews</a>
+      <div class="form-group">
+        <label class="form-label" for="prof-campus">Campus / Hostel</label>
+        <input class="form-control" id="prof-campus" name="campus" type="text" value="{{ user.campus or '' }}" />
       </div>
-    </div>
-  </footer>
-  <script src="../static/js/app.js"></script>
-</body>
-</html>
+      <div class="flex-row">
+        <button class="btn btn-primary btn-sm" type="submit">Save Profile</button>
+        <a class="btn btn-outline btn-sm" href="{{ url_for('auth.dashboard') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

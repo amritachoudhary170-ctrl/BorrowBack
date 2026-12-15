@@ -140,8 +140,9 @@ class DatabaseSchemaTests(unittest.TestCase):
             db.session.commit()
         db.session.rollback()
 
-    def test_app_registers_no_routes(self):
-        self.assertEqual(list(self.app.url_map.iter_rules()), [])
+    def test_app_registers_health_route(self):
+        rules = {rule.rule for rule in self.app.url_map.iter_rules()}
+        self.assertIn("/health", rules)
 
 
 if __name__ == "__main__":

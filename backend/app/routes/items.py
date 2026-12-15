@@ -1,38 +1,166 @@
-"""Item routes placeholder for BorrowBack.
+"""Item listing, detail, creation, editing, deletion, and upload routes."""
 
-Future responsibility:
-    Handle explore/search, item details, add item, and edit item routes
-    for explore.html, item-details.html, add-item.html, and edit-item.html.
-"""
+from flask import (
+    Blueprint,
+    abort,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
 
+from ..models import Item
+from ..services.item_service import (
+    create_item,
+    delete_item,
+    save_item_image,
+    search_items,
+    update_item,
+)
+from ..utils.permissions import get_current_user, login_required
+from ..utils.validators import validate_item_form
 
-def explore_items_route():
-    """Handle GET /explore.
-
-    TODO: Query items via item_service and render explore.html.
-    """
-    raise NotImplementedError("Explore items route is not implemented yet.")
-
-
-def item_details_route(item_id):
-    """Handle GET /items/<item_id>.
-
-    TODO: Fetch item details and render item-details.html.
-    """
-    raise NotImplementedError("Item details route is not implemented yet.")
-
-
-def add_item_route():
-    """Handle GET/POST /items/add.
-
-    TODO: Render add-item.html and process item creation + upload on POST.
-    """
-    raise NotImplementedError("Add item route is not implemented yet.")
+items_bp = Blueprint("items", __name__)
 
 
-def edit_item_route(item_id):
-    """Handle GET/POST /items/<item_id>/edit.
+@items_bp.route("/uploads/<path:filename>")
+def uploaded_file(filename):
+    """Serve locally uploaded item images."""
+    return send_from_directory(current_app.config["UPLOAD_FOLDER"], filename)
 
-    TODO: Verify ownership via permissions.py and update item via item_service.
-    """
-    raise NotImplementedError("Edit item route is not implemented yet.")
+
+@items_bp.route("/explore")
+def explore():
+    q = request.args.get("q", "")
+    category = request.args.get("category", "all")
+    condition = request.args.get("condition", "all")
+    location = request.args.get("location", "")
+    availability = request.args.get("availability", "all")
+
+    items = search_items(
+        q=q,
+        category=category,
+        condition=condition,
+        location=location,
+        availability=availability,
+    )
+    return render_template(
+        "explore.html",
+        items=items,
+        q=q,
+        category=category,
+        condition=condition,
+        location=location,
+        availability=availability,
+    )
+
+
+@items_bp.route("/items/<int:item_id>")
+def item_details(item_id):
+    item = Item.query.get_or_404(item_id)
+    return render_template("item-details.html", item=item)
+
+
+@items_bp.route("/items/add", methods=["GET", "POST"])
+@login_required
+def add_item():
+    user = get_current_user()
+    if request.method == "POST":
+        name = request.form.get("name") or request.form.get("item_name", "")
+        category = request.form.get("category", "")
+        description = request.form.get("description", "")
+        condition = request.form.get("condition", "Good")
+        location = request.form.get("location", "")
+
+        errors = validate_item_form(name, category)
+        if errors:
+            for err in errors:
+                flash(err, "error")
+            return render_template("add-item.html"), 400
+
+        image_file = request.files.get("image")
+        image_path, img_error = save_item_image(image_file)
+        if img_error:
+            flash(img_error, "error")
+            return render_template("add-item.html"), 400
+
+        item = create_item(
+            owner_id=user.id,
+            name=name,
+            category=category,
+            description=description,
+            condition=condition,
+            location=location,
+            image_path=image_path,
+        )
+        flash("Item listed successfully!", "success")
+        return redirect(url_for("items.item_details", item_id=item.id))
+
+    return render_template("add-item.html")
+
+
+@items_bp.route("/items/<int:item_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_item(item_id):
+    user = get_current_user()
+    item = Item.query.get_or_404(item_id)
+    if item.owner_id != user.id:
+        abort(403)
+
+    if request.method == "POST":
+        name = request.form.get("name") or request.form.get("item_name", "")
+        category = request.form.get("category") or item.category
+        description = request.form.get("description", "")
+        condition = request.form.get("condition") or item.condition or "Good"
+        location = request.form.get("location") or item.location or ""
+        if "status" in request.form:
+            is_available = request.form.get("status") == "available"
+        else:
+            is_available = request.form.get("is_available") == "on"
+
+        errors = validate_item_form(name, category)
+        if errors:
+            for err in errors:
+                flash(err, "error")
+            return render_template("edit-item.html", item=item), 400
+
+        image_file = request.files.get("image")
+        image_path, img_error = save_item_image(image_file)
+        if img_error:
+            flash(img_error, "error")
+            return render_template("edit-item.html", item=item), 400
+
+        update_item(
+            item=item,
+            name=name,
+            category=category,
+            description=description,
+            condition=condition,
+            location=location,
+            is_available=is_available,
+            image_path=image_path,
+        )
+        flash("Item updated successfully!", "success")
+        return redirect(url_for("items.item_details", item_id=item.id))
+
+    return render_template("edit-item.html", item=item)
+
+
+@items_bp.route("/items/<int:item_id>/delete", methods=["POST"])
+@login_required
+def delete_item_route(item_id):
+    user = get_current_user()
+    item = Item.query.get_or_404(item_id)
+    if item.owner_id != user.id:
+        abort(403)
+
+    success, error = delete_item(item)
+    if not success:
+        flash(error, "error")
+        return redirect(url_for("items.item_details", item_id=item.id))
+
+    flash("Item deleted.", "success")
+    return redirect(url_for("auth.dashboard"))
