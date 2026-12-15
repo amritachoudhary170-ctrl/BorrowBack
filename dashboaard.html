@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fcf9f4; color: #1c1917; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="landdingpage.html" class="flex items-center gap-2.5 font-display font-bold text-xl text-stone-900">
+        <span class="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+        </span>
+        BorrowBack
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="landdingpage.html" class="hover:text-orange-600 transition-colors">Home</a>
+        <a href="browseitem.html" class="hover:text-orange-600 transition-colors">Browse Items</a>
+        <a href="dashboaard.html" class="text-orange-600 font-semibold border-b-2 border-orange-600 pb-0.5">Dashboard</a>
+        <a href="myborrowingdetails.html" class="hover:text-orange-600 transition-colors">My Borrowings</a>
+        <a href="trustandrelaibility.html" class="hover:text-orange-600 transition-colors">Reviews</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="notifications.html" class="w-10 h-10 rounded-full hover:bg-stone-200/60 flex items-center justify-center text-stone-600" title="Notifications">
+          <span class="material-symbols-outlined">notifications</span>
+        </a>
+        <a href="profile.html" class="w-10 h-10 rounded-full hover:bg-stone-200/60 flex items-center justify-center text-stone-600" title="Profile">
+          <span class="material-symbols-outlined">account_circle</span>
+        </a>
+        <a href="browseitem.html" class="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition-colors">Browse Items</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-6 py-10 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-orange-600">Verified Campus Member</p>
+        <h1 class="text-3xl font-bold text-stone-900 mt-1">Welcome back, Kartikay</h1>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="browseitem.html" class="px-5 py-2.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800 transition-colors">Browse Campus Vault</a>
+        <a href="borrowrequest.html" class="px-5 py-2.5 rounded-full bg-white border border-stone-200 text-stone-800 text-sm font-semibold hover:border-orange-500 transition-colors">Borrow Requests (3)</a>
+      </div>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <a href="browseitem.html" class="bg-white p-6 rounded-2xl border border-stone-200/80 hover:border-orange-500 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-orange-600 text-3xl mb-3">search</span>
+        <h2 class="font-bold text-stone-900">Browse Items</h2>
+        <p class="text-xs text-stone-500 mt-1">Find calculators, lab coats, cameras &amp; textbooks nearby.</p>
+      </a>
+      <a href="borrowrequest.html" class="bg-white p-6 rounded-2xl border border-stone-200/80 hover:border-orange-500 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-orange-600 text-3xl mb-3">pending_actions</span>
+        <h2 class="font-bold text-stone-900">Borrow Requests</h2>
+        <p class="text-xs text-stone-500 mt-1">Review incoming requests &amp; approve handovers.</p>
+      </a>
+      <a href="myborrowingdetails.html" class="bg-white p-6 rounded-2xl border border-stone-200/80 hover:border-orange-500 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-orange-600 text-3xl mb-3">inventory_2</span>
+        <h2 class="font-bold text-stone-900">My Borrowings</h2>
+        <p class="text-xs text-stone-500 mt-1">Track active loans and initiate QR returns.</p>
+      </a>
+      <a href="trustandrelaibility.html" class="bg-white p-6 rounded-2xl border border-stone-200/80 hover:border-orange-500 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-orange-600 text-3xl mb-3">verified</span>
+        <h2 class="font-bold text-stone-900">Ratings &amp; Reviews</h2>
+        <p class="text-xs text-stone-500 mt-1">4.9 ★ Trust Score · 18 completed campus handovers.</p>
+      </a>
+    </section>
+
+    <section class="bg-white rounded-3xl border border-stone-200/80 p-6">
+      <h2 class="text-lg font-bold text-stone-900 mb-4">Quick Flow Shortcuts</h2>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <a href="utemsdetail.html" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-orange-50 hover:text-orange-700 font-medium">Sample Item Details</a>
+        <a href="borrowingdetails.html" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-orange-50 hover:text-orange-700 font-medium">Owner Approval</a>
+        <a href="qrhandover.html" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-orange-50 hover:text-orange-700 font-medium">QR Handover</a>
+        <a href="qrreturn.html" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-orange-50 hover:text-orange-700 font-medium">QR Return</a>
+        <a href="returnconfirmation.html" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-orange-50 hover:text-orange-700 font-medium">Return Confirmation</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
