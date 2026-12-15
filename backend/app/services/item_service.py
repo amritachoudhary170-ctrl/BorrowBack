@@ -21,6 +21,11 @@ def save_item_image(file_storage):
     if not allowed_file(file_storage.filename):
         return None, "Invalid image format. Allowed: png, jpg, jpeg, gif, webp."
 
+    content_type = (file_storage.content_type or "").lower()
+    allowed_types = {"image/png", "image/jpeg", "image/gif", "image/webp"}
+    if content_type and content_type not in allowed_types:
+        return None, "The uploaded file must be a PNG, JPEG, GIF, or WEBP image."
+
     upload_dir = Path(current_app.config["UPLOAD_FOLDER"])
     upload_dir.mkdir(parents=True, exist_ok=True)
 
@@ -28,6 +33,9 @@ def save_item_image(file_storage):
     unique_name = f"{uuid.uuid4().hex[:12]}_{safe_name}"
     dest = upload_dir / unique_name
     file_storage.save(str(dest))
+    if dest.stat().st_size == 0:
+        dest.unlink(missing_ok=True)
+        return None, "The uploaded image is empty."
     return unique_name, None
 
 

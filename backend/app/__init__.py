@@ -14,7 +14,7 @@ FRONTEND_STATIC = PROJECT_ROOT / "frontend" / "static"
 load_dotenv(BACKEND_ROOT / ".env")
 
 from .config import Config
-from .extensions import init_extensions
+from .extensions import db, init_extensions
 
 
 def create_app(config_object=None):
@@ -47,6 +47,9 @@ def create_app(config_object=None):
 
     # Import models so Flask-Migrate can discover their metadata.
     from . import models  # noqa: F401
+    if app.config.get("AUTO_CREATE_DB"):
+        with app.app_context():
+            db.create_all()
     from .models import Notification
     from .utils.permissions import get_current_user
 

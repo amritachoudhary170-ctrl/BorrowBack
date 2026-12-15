@@ -187,7 +187,7 @@
 </div>
 <!-- Top Row: Campus Brand Identity -->
 <div class="relative z-10 flex items-center justify-between">
-<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="landdingpage.html">
+<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="/">
 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-emerald-500 flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition-transform duration-200">
 <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"></path>
@@ -301,7 +301,7 @@
 <!-- Top Subtle Navigation / Escape to Main Directory -->
 <div class="flex items-center justify-between pb-6">
 <span class="font-label-md text-label-md text-secondary">BorrowBack Gateway</span>
-<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-secondary hover:text-on-surface transition-colors duration-150" href="landdingpage.html">
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-secondary hover:text-on-surface transition-colors duration-150" href="/">
 <span class="">Campus Directory</span>
 <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
 </a>
@@ -321,7 +321,8 @@
           </p>
 </div>
 <!-- Authentication Form -->
-<form class="space-y-5" onsubmit="event.preventDefault(); window.location.href='collegeverification.html';">
+<form class="space-y-5" action="{{ url_for('auth.login') }}" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <!-- University Email Field -->
 <div class="space-y-1.5">
 <label class="block font-label-lg text-label-lg text-on-surface" for="campus-email">
@@ -382,7 +383,7 @@
 <div class="mt-8 text-center pt-2">
 <p class="font-body-md text-body-md text-secondary">
             Don't have an account? 
-            <a class="font-semibold text-primary-container hover:underline underline-offset-4 ml-1" href="register.html">
+            <a class="font-semibold text-primary-container hover:underline underline-offset-4 ml-1" href="/register">
               Join BorrowBack
             </a>
 </p>
@@ -417,4 +418,4 @@
   </script>
 
 
-</body></html>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div role="alert" data-flash-category="{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}</body></html>

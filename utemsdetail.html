@@ -15,39 +15,64 @@
 <body class="min-h-screen flex flex-col">
   <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="browseitem.html" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-orange-600">
+      <a href="{{ url_for('items.explore') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-orange-600">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span>
         Back to Browse
       </a>
-      <a href="dashboaard.html" class="text-sm font-semibold text-stone-700 hover:text-orange-600">Dashboard</a>
+      <a href="{{ url_for('auth.dashboard') }}" class="text-sm font-semibold text-stone-700 hover:text-orange-600">Dashboard</a>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto w-full px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-    <div class="bg-white rounded-3xl border border-stone-200/80 p-10 flex items-center justify-center min-h-[320px]">
-      <span class="material-symbols-outlined text-8xl text-orange-600">calculate</span>
+    <div class="bg-white rounded-3xl border border-stone-200/80 p-10 flex items-center justify-center min-h-[320px] overflow-hidden">
+      {% if item and item.image_path %}
+        <img src="{{ url_for('items.uploaded_file', filename=item.image_path) }}" alt="{{ item.name }}" class="w-full h-72 object-cover rounded-2xl" />
+      {% else %}
+        <span class="material-symbols-outlined text-8xl text-orange-600">inventory_2</span>
+      {% endif %}
     </div>
 
     <div class="space-y-6">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div role="alert" data-flash-category="{{ category }}" class="px-4 py-3 rounded-xl text-sm font-medium {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endwith %}
       <div>
-        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Verified Campus Item</span>
-        <h1 class="text-3xl font-bold text-stone-900 mt-3">TI-84 Plus CE Graphing Calculator</h1>
-        <p class="text-sm text-stone-600 mt-2">Includes USB charging cable and protective slide case. Ideal for Calculus, Linear Algebra, and Engineering exams.</p>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold {% if item and item.is_available %}bg-emerald-50 text-emerald-700{% else %}bg-amber-50 text-amber-700{% endif %}">
+          {{ 'Available' if item and item.is_available else 'Unavailable' }} · {{ item.category if item else 'Campus Item' }}
+        </span>
+        <h1 class="text-3xl font-bold text-stone-900 mt-3">{{ item.name if item else 'Campus Item' }}</h1>
+        <p class="text-sm text-stone-600 mt-2">{{ item.description if item and item.description else 'No description provided.' }}</p>
+        <p class="text-xs text-stone-500 mt-2">Condition: {{ item.condition if item and item.condition else 'Good' }} · Pickup: {{ item.location if item and item.location else 'Campus' }}</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-stone-200/80 p-4 flex items-center justify-between">
         <div>
           <p class="text-xs text-stone-500">Owner</p>
-          <p class="font-semibold text-stone-900">Aarav Sharma · 4.9 ★ (18 reviews)</p>
+          <p class="font-semibold text-stone-900">{{ item.owner.name if item and item.owner else 'Campus Member' }} · {{ '%.1f'|format(item.owner.trust_score) if item and item.owner and item.owner.trust_score is not none else '5.0' }} ★</p>
         </div>
-        <a href="trustandrelaibility.html" class="text-xs font-semibold text-orange-600 hover:underline">View Trust Profile</a>
+        <a href="{{ url_for('reviews.reviews_list') }}" class="text-xs font-semibold text-orange-600 hover:underline">View Trust Profile</a>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3">
-        <a href="borrowrequest.html" class="flex-1 py-3.5 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm text-center shadow-sm transition-colors">Request to Borrow</a>
-        <a href="browseitem.html" class="py-3.5 px-6 rounded-full bg-white border border-stone-200 hover:bg-stone-100 text-stone-800 font-semibold text-sm text-center transition-colors">Browse More</a>
+        {% if item and current_user and item.owner_id == current_user.id %}
+          <a href="{{ url_for('items.edit_item', item_id=item.id) }}" class="flex-1 py-3.5 px-6 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm text-center shadow-sm transition-colors">Edit Item</a>
+        {% elif item and item.is_available %}
+          <form action="{{ url_for('borrowing.request_item', item_id=item.id) }}" method="post" class="flex-1 flex gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="number" name="requested_days" value="3" min="1" max="14" class="w-20 rounded-full border border-stone-200 px-3 py-3 text-sm text-center" title="Days" />
+            <button type="submit" class="flex-1 py-3.5 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm text-center shadow-sm transition-colors">Request to Borrow</button>
+          </form>
+        {% else %}
+          <span class="flex-1 py-3.5 px-6 rounded-full bg-stone-200 text-stone-600 font-semibold text-sm text-center">Currently Unavailable</span>
+        {% endif %}
+        <a href="{{ url_for('items.explore') }}" class="py-3.5 px-6 rounded-full bg-white border border-stone-200 hover:bg-stone-100 text-stone-800 font-semibold text-sm text-center transition-colors">Browse More</a>
       </div>
     </div>
   </main>
+{% if item %}<meta name="borrowback-item-name" content="{{ item.name }}">{% endif %}
 </body>
 </html>

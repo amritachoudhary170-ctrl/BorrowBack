@@ -13,6 +13,7 @@ notifications_bp = Blueprint("notifications", __name__)
 
 
 @notifications_bp.route("/notifications")
+@notifications_bp.route("/notifications.html")
 @login_required
 def notifications_list():
     user = get_current_user()

@@ -33,6 +33,7 @@ def uploaded_file(filename):
 
 
 @items_bp.route("/explore")
+@items_bp.route("/browseitem.html")
 def explore():
     q = request.args.get("q", "")
     category = request.args.get("category", "all")
@@ -64,7 +65,17 @@ def item_details(item_id):
     return render_template("utemsdetail.html", item=item)
 
 
+@items_bp.route("/utemsdetail.html")
+def item_details_fallback():
+    item_id = request.args.get("id", type=int)
+    item = Item.query.get_or_404(item_id) if item_id else Item.query.order_by(Item.created_at.desc()).first()
+    if item is None:
+        return redirect(url_for("items.explore"))
+    return render_template("utemsdetail.html", item=item)
+
+
 @items_bp.route("/items/add", methods=["GET", "POST"])
+@items_bp.route("/lisstitems.html", methods=["GET", "POST"])
 @login_required
 def add_item():
     user = get_current_user()
@@ -147,6 +158,15 @@ def edit_item(item_id):
         return redirect(url_for("items.item_details", item_id=item.id))
 
     return render_template("myitems.html", item=item)
+
+
+@items_bp.route("/my-items")
+@items_bp.route("/myitems.html")
+@login_required
+def my_items():
+    user = get_current_user()
+    items = Item.query.filter_by(owner_id=user.id).order_by(Item.created_at.desc()).all()
+    return render_template("myitems.html", items=items, item=None)
 
 
 @items_bp.route("/items/<int:item_id>/delete", methods=["POST"])

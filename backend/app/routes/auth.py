@@ -14,6 +14,7 @@ auth_bp = Blueprint("auth", __name__)
 
 @auth_bp.route("/")
 @auth_bp.route("/index.html")
+@auth_bp.route("/landdingpage.html")
 def index():
     featured_items = Item.query.order_by(Item.created_at.desc()).limit(6).all()
     return render_template("landdingpage.html", featured_items=featured_items, recent_items=featured_items)
@@ -80,7 +81,7 @@ def register():
     return render_template("register.html")
 
 
-@auth_bp.route("/logout")
+@auth_bp.route("/logout", methods=["GET", "POST"])
 def logout():
     session.clear()
     flash("You have been logged out.", "success")
@@ -88,6 +89,8 @@ def logout():
 
 
 @auth_bp.route("/dashboard")
+@auth_bp.route("/dashboard.html")
+@auth_bp.route("/dashboaard.html")
 @login_required
 def dashboard():
     user = get_current_user()
@@ -131,6 +134,7 @@ def dashboard():
 
 
 @auth_bp.route("/profile")
+@auth_bp.route("/profile.html")
 @login_required
 def profile():
     user = get_current_user()
@@ -170,3 +174,16 @@ def edit_profile():
     db.session.commit()
     flash("Profile updated successfully!", "success")
     return redirect(url_for("auth.profile"))
+
+
+@auth_bp.route("/college-verification", methods=["GET", "POST"])
+@auth_bp.route("/collegeverification.html", methods=["GET", "POST"])
+@login_required
+def college_verification():
+    user = get_current_user()
+    if request.method == "POST":
+        email = request.form.get("email", "").strip()
+        if email:
+            flash(f"Verification request submitted for {email}.", "success")
+        return redirect(url_for("auth.dashboard"))
+    return render_template("collegeverification.html", user=user)

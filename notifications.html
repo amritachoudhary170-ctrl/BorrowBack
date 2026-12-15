@@ -1,646 +1,72 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Notifications · BorrowBack Campus Mutual Aid</title>
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS v3 -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "on-background": "#0e1f17",
-            "tertiary-fixed-dim": "#b7cbbf",
-            "surface-bright": "#eafef1",
-            "background": "#eafef1",
-            "surface-container-low": "#e4f9ec",
-            "on-primary": "#ffffff",
-            "secondary-container": "#c4ecd7",
-            "surface-container-lowest": "#ffffff",
-            "on-primary-fixed-variant": "#930015",
-            "on-tertiary-container": "#f5fff7",
-            "primary": "#b41b25",
-            "inverse-primary": "#ffb3ae",
-            "on-tertiary-fixed-variant": "#384b41",
-            "on-primary-fixed": "#410004",
-            "on-secondary": "#ffffff",
-            "secondary-fixed": "#c4ecd7",
-            "tertiary-fixed": "#d3e7db",
-            "surface-container-high": "#d9ede0",
-            "on-tertiary-fixed": "#0d1f17",
-            "tertiary": "#4d6056",
-            "secondary": "#426655",
-            "on-surface-variant": "#5b403e",
-            "surface": "#eafef1",
-            "on-secondary-fixed": "#002115",
-            "inverse-surface": "#23342c",
-            "inverse-on-surface": "#e1f6e9",
-            "on-error-container": "#93000a",
-            "on-surface": "#0e1f17",
-            "surface-container-highest": "#d3e7db",
-            "primary-fixed-dim": "#ffb3ae",
-            "outline-variant": "#e3bebb",
-            "tertiary-container": "#66796e",
-            "on-primary-container": "#fffbff",
-            "error-container": "#ffdad6",
-            "surface-variant": "#d3e7db",
-            "surface-tint": "#b81e27",
-            "on-tertiary": "#ffffff",
-            "surface-container": "#def3e6",
-            "surface-dim": "#cbdfd2",
-            "on-secondary-fixed-variant": "#2a4e3e",
-            "error": "#ba1a1a",
-            "on-secondary-container": "#486c5b",
-            "on-error": "#ffffff",
-            "outline": "#8f706d",
-            "primary-container": "#d7373b",
-            "primary-fixed": "#ffdad7",
-            "secondary-fixed-dim": "#a8cfbb"
-          },
-          "borderRadius": {
-            "DEFAULT": "1rem",
-            "lg": "2rem",
-            "xl": "3rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "gutter-desktop": "2rem",
-            "space-sm": "0.5rem",
-            "margin-desktop": "3.5rem",
-            "space-lg": "1.5rem",
-            "space-xs": "0.25rem",
-            "margin": "1.25rem",
-            "space-xl": "2.5rem",
-            "space-md": "1rem",
-            "gutter": "1.25rem"
-          },
-          "fontFamily": {
-            "label-md": ["Plus Jakarta Sans"],
-            "headline-md": ["Plus Jakarta Sans"],
-            "body-md": ["Plus Jakarta Sans"],
-            "headline-sm": ["Plus Jakarta Sans"],
-            "body-lg": ["Plus Jakarta Sans"],
-            "label-caps": ["Plus Jakarta Sans"],
-            "display-mobile": ["Newsreader"],
-            "headline-lg": ["Newsreader"],
-            "display": ["Newsreader"],
-            "label-lg": ["Plus Jakarta Sans"],
-            "body-sm": ["Plus Jakarta Sans"],
-            "headline-lg-mobile": ["Newsreader"]
-          },
-          "fontSize": {
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
-            "headline-md": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-            "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
-            "display-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
-            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
-            "display": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
-            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
-          }
-        }
-      }
-    }
-  </script>
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 1;
-    }
-    .custom-shadow-soft {
-      box-shadow: 0 8px 24px -4px rgba(26, 43, 35, 0.05), 0 2px 6px -1px rgba(26, 43, 35, 0.03);
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Notifications</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fcf9f4; color: #1c1917; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed selection:font-medium" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiWxq7bs4JWChw9OpA_6HqIySdy4wasoekJ1Deql6sdeDTLuiPMSglRNH_NGD9fOh-sjz8rF5HUl5UooHX3WdDiXPgFi_ufEo6lkRA_Xf5Pxc4RAbWuvnMO3XvWE_NCtdhDzuJMeRUEHxjPVoYKJU-Vyl2O00F2O8AxlcAjNPwnEhYthZY6lpHsB9egaiBxFC8G3OCFGjBPuMsSPl1uxEjFVzmt1J7RvRrNxiX97-Z9jdX3UtyO4W62JWqdavHCHoXgSg'); background-size: cover; background-attachment: fixed; background-position: center;">
-<!-- TopNavBar (Shared Component) -->
-<header class="sticky top-0 z-50 w-full backdrop-blur-md shadow-sm bg-white/80">
-<div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-20">
-<!-- Brand & Left Navigation Links -->
-<div class="flex items-center gap-10">
-<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="landdingpage.html">
-<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-emerald-500 flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition-transform duration-200">
-<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
-<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"></path>
-</svg>
-</div>
-<div class="flex flex-col">
-<span class="text-xl font-bold tracking-tight text-neutral-900 leading-none">Borrow<span class="text-orange-600">Back</span></span>
-<span class="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 mt-1">Campus Sharing Network</span>
-</div>
-</a>
-<!-- Desktop Navigation Links (Inactive / Active Logic) -->
-<nav class="hidden md:flex items-center gap-7">
-<a class="text-secondary font-medium hover:text-primary transition-colors font-label-lg text-label-lg" href="#">Home</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors font-label-lg text-label-lg" href="#">Browse</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors font-label-lg text-label-lg" href="#">How It Works</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors font-label-lg text-label-lg" href="#">Dashboard</a>
-</nav>
-</div>
-<!-- Right Trailing Controls & User Identity -->
-<div class="flex items-center gap-3 md:gap-5">
-<!-- Location Campus Badge -->
-<div class="hidden lg:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed text-label-md font-label-md">
-<span class="material-symbols-outlined text-[16px] text-secondary">distance</span>
-<span class="">North Quad · 0.2 mi</span>
-</div>
-<!-- Trailing Icon Actions -->
-<div class="flex items-center gap-1">
-<button aria-label="Notifications" class="relative p-2.5 rounded-full hover:bg-surface-container-high transition-all text-secondary" title="Notifications">
-<span class="material-symbols-outlined text-[22px]">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
-</button>
-<button aria-label="Help" class="p-2.5 rounded-full hover:bg-surface-container-high transition-all text-secondary hidden sm:flex" title="Help &amp; Support">
-<span class="material-symbols-outlined text-[22px]">help_outline</span>
-</button>
-</div>
-<!-- Trailing Primary Action -->
-<button class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all duration-200 active:scale-95">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
-<span class="">Share Gear</span>
-</button>
-<!-- User Profile Avatar -->
-<div class="relative pl-1">
-<img alt="User profile badge avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-sm" data-alt="A candid profile portrait of an approachable college student wearing cozy collegiate knitwear with natural campus foliage and campus brick architecture blurred in the background. Soft golden daylight, high editorial quality, warm collegiate mutual aid atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrYmbS31YX3rk1HUJQTPg2ohLIpjrt3OUHwst6dQ21CNtSuujdl3XUtExiq1ufqftz8PeLrCKH_YPrOWmpATnwPZL98vCP_O4Iohd12K3Y56s2mxkbNOOJnDah2Qt6iEolwV7LrY-NNLFHGXex1SYxPjhTuIgRTgNiPitl1HiWwZTGmVVsL9xMnRMJn68hdwpD-p3DPVQNQGkv-TWPfMEET4Giq8WE7n3HlnfY88uarlfm5J4aJeT5kQ">
-<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary-container border-2 border-white rounded-full"></span>
-</div>
-</div>
-</div>
-</header>
-<!-- Main Canvas Container -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-6 md:px-12 py-8 md:py-12">
-<!-- Editorial Page Header -->
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-tertiary-fixed/60">
-<div>
-<div class="flex items-center gap-2 mb-2">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed text-label-caps font-label-caps uppercase tracking-wider">
-            Campus Activity Stream
-          </span>
-<span class="flex items-center gap-1 text-label-md font-label-md text-tertiary">
-<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-            4 Unread Alerts
-          </span>
-</div>
-<h1 class="text-headline-lg font-headline-lg text-on-background tracking-tight">
-          Notifications
-        </h1>
-</div>
-<!-- Action Buttons -->
-<div class="flex items-center gap-3">
-<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-95 border border-tertiary/15 shadow-sm" id="markReadBtn">
-<span class="material-symbols-outlined text-[17px]">done_all</span>
-<span class="">Mark all as read</span>
-</button>
-<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all duration-150 active:scale-95 border border-tertiary/15 shadow-sm">
-<span class="material-symbols-outlined text-[17px]">tune</span>
-<span class="">Notification Settings</span>
-</button>
-</div>
-</div>
-<!-- Filter Category Chips -->
-<div class="py-6 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
-<button class="px-4 py-2 rounded-full bg-on-background text-surface-container-lowest font-label-md text-label-md whitespace-nowrap shadow-sm">
-        All (10)
-      </button>
-<button class="px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-md text-label-md whitespace-nowrap border border-tertiary/10 transition-colors">
-        Requests (3)
-      </button>
-<button class="px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-md text-label-md whitespace-nowrap border border-tertiary/10 transition-colors">
-        Returns &amp; Deadlines (3)
-      </button>
-<button class="px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-md text-label-md whitespace-nowrap border border-tertiary/10 transition-colors">
-        Account &amp; Credits (2)
-      </button>
-<button class="px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-md text-label-md whitespace-nowrap border border-tertiary/10 transition-colors">
-        System &amp; Verifications (2)
-      </button>
-</div>
-<!-- Split Grid: Activity Feed & Sidebar -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- Notifications Activity Feed (8 Columns) -->
-<section class="lg:col-span-8 flex flex-col gap-4">
-<!-- 1. Borrow request received (UNREAD) -->
-<article class="group relative p-5 md:p-6 rounded-2xl bg-surface-container-lowest border-l-4 border-primary custom-shadow-soft transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">swap_horizontal_circle</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps">
-                    Urgent Request
-                  </span>
-<span class="w-2 h-2 rounded-full bg-primary" title="Unread"></span>
-</div>
-<time class="font-label-md text-label-md text-tertiary">12m ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background font-medium mb-3">
-<span class="font-bold text-on-surface">Rahul Sharma</span> requested your <span class="font-semibold text-primary">Scientific Calculator</span> for Multivariable Calculus review.
-              </p>
-<div class="flex items-center gap-3 pt-1">
-<button class="px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-transform active:scale-95 shadow-sm">
-                  Accept Request
-                </button>
-<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
-                  Decline
-                </button>
-</div>
-</div>
-</div>
-</article>
-<!-- 2. Borrow request accepted (UNREAD) -->
-<article class="group relative p-5 md:p-6 rounded-2xl bg-surface-container-lowest border-l-4 border-primary custom-shadow-soft transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">key</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
-                    Custody Transfer Ready
-                  </span>
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-</div>
-<time class="font-label-md text-label-md text-tertiary">45m ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background mb-3">
-<span class="font-bold">Liam K.</span> accepted your request for <span class="font-semibold text-on-surface">Sony FE 50mm Lens</span>. Locker PIN <strong class="tracking-wider bg-surface-container px-2 py-0.5 rounded-lg text-primary font-bold">#4892</strong> generated.
-              </p>
-<div>
-<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary-container hover:bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md transition-colors active:scale-95">
-<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
-<span class="">View Locker Pass</span>
-</button>
-</div>
-</div>
-</div>
-</article>
-<!-- 3. Return reminder (UNREAD) -->
-<article class="group relative p-5 md:p-6 rounded-2xl bg-surface-container-lowest border-l-4 border-primary custom-shadow-soft transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-surface-container-high text-tertiary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">alarm</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-on-error-container font-label-caps text-label-caps">
-                    Due in 24 Hours
-                  </span>
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-</div>
-<time class="font-label-md text-label-md text-tertiary">2h ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background mb-3">
-                Friendly reminder: <span class="font-semibold">Scientific Calculator</span> is due tomorrow at 5:00 PM at Evans Hall Locker #14B.
-              </p>
-<div>
-<button class="px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-transform active:scale-95 shadow-sm">
-                  Initiate Return
-                </button>
-</div>
-</div>
-</div>
-</article>
-<!-- 4. Credit earned (UNREAD) -->
-<article class="group relative p-5 md:p-6 rounded-2xl bg-surface-container-lowest border-l-4 border-primary custom-shadow-soft transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
-                    Peer Milestone
-                  </span>
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-</div>
-<time class="font-label-md text-label-md text-tertiary">5h ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background">
-<span class="font-bold text-secondary">+25 Campus Karma</span> &amp; <span class="font-bold text-secondary">5 BorrowBack Credits</span> awarded for on-time return in pristine condition.
-              </p>
-</div>
-</div>
-</article>
-<!-- 5. Damage report update -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-tertiary/10 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-surface-container text-secondary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">verified_user</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-secondary-container font-label-caps text-label-caps">
-                  Resolution Notice
-                </span>
-<time class="font-label-md text-label-md text-tertiary">1d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background mb-3">
-                Administrator reviewed dispute <span class="font-mono text-xs bg-surface-container px-1.5 py-0.5 rounded">#DISP-4019</span>: Resolved via Campus Reserve. Zero student penalty.
-              </p>
-<div>
-<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
-                  View Resolution
-                </button>
-</div>
-</div>
-</div>
-</article>
-<!-- 6. Item returned -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-tertiary/10 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-surface-container text-secondary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">lock_clock</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
-                  Automated Check-In
-                </span>
-<time class="font-label-md text-label-md text-tertiary">1d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background mb-3">
-<span class="font-semibold">Pure Cotton Lab Coat</span> was safely placed in Locker #08 and verified by locker optical sensors.
-              </p>
-<div>
-<button class="px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-transform active:scale-95 shadow-sm">
-                  Confirm Receipt
-                </button>
-</div>
-</div>
-</div>
-</article>
-<!-- 7. Borrow request rejected -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-tertiary/10 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-surface-container text-tertiary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">event_busy</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary font-label-caps text-label-caps">
-                  Peer Note Attached
-                </span>
-<time class="font-label-md text-label-md text-tertiary">2d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background">
-<span class="font-bold">Marcus Chen</span> is currently using the Rotring Drafting Set for finals; request declined with peer note.
-              </p>
-</div>
-</div>
-</article>
-<!-- 8. Overdue reminder -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-primary/30 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">warning</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps">
-                  Warning · Grace Period
-                </span>
-<time class="font-label-md text-label-md text-tertiary">3d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background mb-3">
-                Grace period active: <span class="font-semibold">Sony Alpha Camera</span> is past the 5:00 PM drop window. Please contact Maya or submit extension.
-              </p>
-<div class="flex items-center gap-3">
-<button class="px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-transform active:scale-95 shadow-sm">
-                  Request Extension
-                </button>
-<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
-                  Contact Maya
-                </button>
-</div>
-</div>
-</div>
-</article>
-<!-- 9. College verification completed -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-tertiary/10 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">verified</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
-                  Trust &amp; Safety
-                </span>
-<time class="font-label-md text-label-md text-tertiary">4d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background">
-<span class="font-bold">CalNet Identity Verified ✓</span>. Your UC Berkeley institutional email was re-validated for Fall 2025.
-              </p>
-</div>
-</div>
-</article>
-<!-- 10. Credit deducted -->
-<article class="p-5 md:p-6 rounded-2xl bg-surface-container-lowest custom-shadow-soft border border-tertiary/10 transition-all duration-200 hover:-translate-y-0.5">
-<div class="flex items-start gap-4">
-<div class="w-11 h-11 rounded-2xl bg-surface-container text-tertiary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">receipt_long</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary font-label-caps text-label-caps">
-                  Smart Locker Ledger
-                </span>
-<time class="font-label-md text-label-md text-tertiary">5d ago</time>
-</div>
-<p class="font-body-md text-body-md text-on-background">
-<span class="font-medium text-on-surface">2 Credits</span> applied toward Smart Locker reservation deposit (auto-refunded upon return).
-              </p>
-</div>
-</div>
-</article>
-</section>
-<!-- Right Sidebar: Quick Preferences & Node Status (4 Columns) -->
-<aside class="lg:col-span-4 flex flex-col gap-6 sticky top-28">
-<!-- Delivery Channels Card -->
-<div class="p-6 rounded-3xl bg-surface-container-lowest border border-tertiary/10 custom-shadow-soft">
-<div class="flex items-center justify-between mb-4">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
-              Delivery Channels
-            </h3>
-<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
-</div>
-<p class="font-body-sm text-body-sm text-tertiary mb-5">
-            Configure how urgent peer borrowing requests and custody handover notifications reach you.
-          </p>
-<div class="space-y-4">
-<!-- Channel Item 1 -->
-<label class="flex items-center justify-between cursor-pointer group">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[20px] text-tertiary">sms</span>
-<div>
-<p class="font-label-md text-label-md text-on-surface">SMS Instant Alerts</p>
-<p class="font-body-sm text-body-sm text-tertiary">Lock &amp; emergency pings</p>
-</div>
-</div>
-<input checked="" class="w-5 h-5 rounded-lg border-tertiary/30 text-primary focus:ring-0 cursor-pointer" type="checkbox">
-</label>
-<!-- Channel Item 2 -->
-<label class="flex items-center justify-between cursor-pointer group">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[20px] text-tertiary">mail</span>
-<div>
-<p class="font-label-md text-label-md text-on-surface">Campus Email Digest</p>
-<p class="font-body-sm text-body-sm text-tertiary">Daily 8:00 AM summary</p>
-</div>
-</div>
-<input checked="" class="w-5 h-5 rounded-lg border-tertiary/30 text-primary focus:ring-0 cursor-pointer" type="checkbox">
-</label>
-<!-- Channel Item 3 -->
-<label class="flex items-center justify-between cursor-pointer group">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[20px] text-tertiary">notifications_active</span>
-<div>
-<p class="font-label-md text-label-md text-on-surface">In-App Push</p>
-<p class="font-body-sm text-body-sm text-tertiary">Real-time status updates</p>
-</div>
-</div>
-<input checked="" class="w-5 h-5 rounded-lg border-tertiary/30 text-primary focus:ring-0 cursor-pointer" type="checkbox">
-</label>
-</div>
-</div>
-<!-- Student Honor Code Status Card -->
-<div class="p-6 rounded-3xl bg-surface-container-lowest border border-tertiary/10 custom-shadow-soft">
-<div class="flex items-center justify-between mb-3">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
-              Honor Code Status
-            </h3>
-<span class="w-3 h-3 rounded-full bg-secondary"></span>
-</div>
-<div class="p-4 rounded-2xl bg-secondary-container/60 mb-4 flex items-center gap-3.5">
-<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm">
-<span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
-</div>
-<div>
-<p class="font-label-lg text-label-lg text-on-secondary-fixed font-bold">In Good Standing</p>
-<p class="font-body-sm text-body-sm text-secondary">100% On-Time Record (24 Exchanges)</p>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-tertiary">
-            Your borrower integrity unlocks priority reservations at North Quad and eliminates collateral requirements.
-          </p>
-</div>
-<!-- Campus Locker Hub Status Card -->
-<div class="p-6 rounded-3xl bg-surface-container border border-tertiary/10">
-<div class="flex items-center gap-2 mb-3">
-<span class="material-symbols-outlined text-[20px] text-secondary">domain_verification</span>
-<h4 class="font-label-lg text-label-lg text-on-surface font-bold">Locker Hub Status</h4>
-</div>
-<div class="space-y-2.5">
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface font-medium">Evans Hall Smart Lockers</span>
-<span class="inline-flex items-center gap-1 text-secondary font-semibold">
-<span class="w-2 h-2 rounded-full bg-secondary"></span> Operational
-              </span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-on-surface font-medium">Moffitt Library Drop Node</span>
-<span class="inline-flex items-center gap-1 text-secondary font-semibold">
-<span class="w-2 h-2 rounded-full bg-secondary"></span> Operational
-              </span>
-</div>
-<div class="flex items-center justify-between text-body-sm font-body-sm">
-<span class="text-tertiary">North Quad Locker Hub</span>
-<span class="text-tertiary text-xs">84% Full</span>
-</div>
-</div>
-</div>
-</aside>
-</div>
-</main>
-<!-- Web Footer (Shared Component) -->
-<footer class="w-full mt-auto rounded-t-3xl bg-white/85">
-<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-start gap-8">
-<!-- Left Column: Branding and Honor Code Declaration -->
-<div class="max-w-md">
-<a class="text-headline-md font-headline-md font-bold text-primary flex items-center gap-2 mb-3" href="#">
-<span class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-white text-sm">
-<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
-</span>
-          BorrowBack
-        </a>
-<p class="font-body-sm text-body-sm text-tertiary mb-6 leading-relaxed">
-          © 2025 BorrowBack Collegiate Mutual Aid Collective. Governed by the Student Honor Code. Built by students, for students to eliminate textbook and lab gear barriers.
-        </p>
-<div class="flex items-center gap-3 text-secondary text-body-sm font-body-sm">
-<span class="inline-block w-2.5 h-2.5 rounded-full bg-secondary"></span>
-<span class="">UC Berkeley Chapter · Quad Node #04</span>
-</div>
-</div>
-<!-- Right Column: Campus Collective Links Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-y-4 gap-x-8">
-<div>
-<span class="block font-label-caps text-label-caps text-secondary uppercase tracking-wider mb-3">Campus Directory</span>
-<ul class="space-y-2.5">
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Quad Hubs</a></li>
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Resource Guilds</a></li>
-</ul>
-</div>
-<div>
-<span class="block font-label-caps text-label-caps text-secondary uppercase tracking-wider mb-3">Mutual Trust</span>
-<ul class="space-y-2.5">
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Borrower Honor Code</a></li>
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Safety &amp; Custody Terms</a></li>
-</ul>
-</div>
-<div class="col-span-2 sm:col-span-1">
-<span class="block font-label-caps text-label-caps text-secondary uppercase tracking-wider mb-3">Impact</span>
-<ul class="space-y-2.5">
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Sustainability Metrics</a></li>
-<li class=""><a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface hover:underline transition-all" href="#">Student Mutual Fund</a></li>
-</ul>
-</div>
-</div>
-</div>
-</footer>
-<!-- Micro-interactions Script -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const markReadBtn = document.getElementById('markReadBtn');
-      if (markReadBtn) {
-        markReadBtn.addEventListener('click', () => {
-          const unreadBorders = document.querySelectorAll('.border-l-4.border-primary');
-          const unreadDots = document.querySelectorAll('.bg-primary.w-2.h-2');
-          
-          unreadBorders.forEach(el => {
-            el.classList.remove('border-l-4', 'border-primary');
-            el.classList.add('border', 'border-tertiary/10');
-          });
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="{{ url_for('auth.dashboard') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-orange-600">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back to Dashboard
+      </a>
+      <a href="{{ url_for('auth.profile') }}" class="text-sm font-semibold text-stone-700 hover:text-orange-600">Profile</a>
+    </div>
+  </header>
 
-          unreadDots.forEach(dot => dot.remove());
+  <main class="max-w-4xl mx-auto w-full px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-bold text-stone-900">Notifications &amp; Reminders</h1>
 
-          markReadBtn.innerHTML = `
-            <span class="material-symbols-outlined text-[17px] text-secondary">check</span>
-            <span>All marked as read</span>
-          `;
-          markReadBtn.classList.add('opacity-75', 'pointer-events-none');
-        });
-      }
-    });
-  </script>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div role="alert" data-flash-category="{{ category }}" class="px-4 py-3 rounded-xl text-sm font-medium {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
 
+    {% if reminders %}
+      <section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-2">
+        <h2 class="text-sm font-bold text-amber-900 uppercase tracking-wider">Due &amp; Overdue Reminders</h2>
+        {% for rem in reminders %}
+          <p class="text-sm text-amber-800">{{ rem.message if rem.message is defined else rem }}</p>
+        {% endfor %}
+      </section>
+    {% endif %}
 
-</body></html>
+    <section class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-sm">
+      {% if notifications %}
+        <ul class="divide-y divide-stone-100">
+          {% for notif in notifications %}
+            <li class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm {% if not notif.is_read %}font-bold text-stone-900{% else %}text-stone-600{% endif %}">{{ notif.message }}</p>
+                <p class="text-xs text-stone-400 mt-1">{{ notif.created_at.strftime('%b %d, %Y %I:%M %p') if notif.created_at else '' }}</p>
+              </div>
+              {% if not notif.is_read %}
+                <form action="{{ url_for('notifications.mark_read', notification_id=notif.id) }}" method="post">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="px-3.5 py-1.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold">Mark Read</button>
+                </form>
+              {% else %}
+                <span class="text-xs text-stone-400 font-medium">Read</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-sm text-stone-500 text-center py-6">No notifications yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

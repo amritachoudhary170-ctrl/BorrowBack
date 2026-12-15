@@ -70,7 +70,9 @@ flask --app app:create_app db init
 
 ## Current scope
 
-Authentication, login/registration, Flask routes and APIs, frontend
-integration, borrowing workflows, notifications, reviews/trust calculations,
-and file uploads are **not implemented**. The project does not start a web
-server. `password_hash` and `image_path` are schema placeholders only.
+The local Flask application now includes authentication, route handlers, item
+uploads, borrowing workflows, notifications, reviews, and frontend route
+integration. Copy `.env.example` to `.env`, install the requirements, initialize
+the database, and start `python run.py`. Use a strong `SECRET_KEY` and set
+`SESSION_COOKIE_SECURE=1` when running behind HTTPS. Supabase/PostgreSQL
+deployment is not configured yet.

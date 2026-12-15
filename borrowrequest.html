@@ -1,657 +1,104 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>BorrowBack — Requests for your items</title>
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Google Fonts: Newsreader & Plus Jakarta Sans -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "on-primary-fixed-variant": "#930015",
-            "on-primary": "#ffffff",
-            "tertiary-fixed": "#d3e7db",
-            "outline-variant": "#e3bebb",
-            "tertiary": "#4d6056",
-            "surface-tint": "#b81e27",
-            "surface": "#eafef1",
-            "background": "#eafef1",
-            "on-primary-container": "#fffbff",
-            "secondary-fixed": "#c4ecd7",
-            "on-background": "#0e1f17",
-            "on-secondary-fixed": "#002115",
-            "inverse-on-surface": "#e1f6e9",
-            "surface-container-high": "#d9ede0",
-            "primary": "#b41b25",
-            "on-surface-variant": "#5b403e",
-            "on-secondary": "#ffffff",
-            "tertiary-fixed-dim": "#b7cbbf",
-            "surface-container-highest": "#d3e7db",
-            "tertiary-container": "#66796e",
-            "primary-container": "#d7373b",
-            "on-secondary-container": "#486c5b",
-            "surface-container-low": "#e4f9ec",
-            "on-tertiary-fixed": "#0d1f17",
-            "on-surface": "#0e1f17",
-            "surface-dim": "#cbdfd2",
-            "surface-variant": "#d3e7db",
-            "on-tertiary": "#ffffff",
-            "on-error-container": "#93000a",
-            "primary-fixed-dim": "#ffb3ae",
-            "surface-bright": "#eafef1",
-            "secondary": "#426655",
-            "error-container": "#ffdad6",
-            "on-error": "#ffffff",
-            "on-tertiary-container": "#f5fff7",
-            "inverse-surface": "#23342c",
-            "on-secondary-fixed-variant": "#2a4e3e",
-            "on-primary-fixed": "#410004",
-            "secondary-container": "#c4ecd7",
-            "inverse-primary": "#ffb3ae",
-            "outline": "#8f706d",
-            "primary-fixed": "#ffdad7",
-            "error": "#ba1a1a",
-            "on-tertiary-fixed-variant": "#384b41",
-            "secondary-fixed-dim": "#a8cfbb",
-            "surface-container": "#def3e6",
-            "surface-container-lowest": "#ffffff"
-          },
-          "borderRadius": {
-            "DEFAULT": "1rem",
-            "lg": "2rem",
-            "xl": "3rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "space-md": "1rem",
-            "space-lg": "1.5rem",
-            "space-sm": "0.5rem",
-            "gutter-desktop": "2rem",
-            "gutter": "1.25rem",
-            "space-xs": "0.25rem",
-            "space-xl": "2.5rem",
-            "margin-desktop": "3.5rem",
-            "margin": "1.25rem"
-          },
-          "fontFamily": {
-            "body-sm": ["Plus Jakarta Sans"],
-            "body-lg": ["Plus Jakarta Sans"],
-            "headline-lg": ["Newsreader"],
-            "headline-md": ["Plus Jakarta Sans"],
-            "label-md": ["Plus Jakarta Sans"],
-            "display": ["Newsreader"],
-            "headline-lg-mobile": ["Newsreader"],
-            "label-lg": ["Plus Jakarta Sans"],
-            "label-caps": ["Plus Jakarta Sans"],
-            "display-mobile": ["Newsreader"],
-            "headline-sm": ["Plus Jakarta Sans"],
-            "body-md": ["Plus Jakarta Sans"]
-          },
-          "fontSize": {
-            "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
-            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-            "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500"}],
-            "headline-md": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
-            "display": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
-            "headline-lg-mobile": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
-            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-            "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}],
-            "display-mobile": ["38px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500"}],
-            "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
-            "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}]
-          }
-        },
-      },
-    }
-  </script>
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 1;
-    }
-    .custom-shadow-card {
-      box-shadow: 0 8px 24px -4px rgba(26, 43, 35, 0.06), 0 2px 6px -1px rgba(26, 43, 35, 0.03);
-    }
-    .ghost-border {
-      border: 1px solid rgba(44, 62, 53, 0.08);
-    }
-    .ghost-divider {
-      border-color: rgba(44, 62, 53, 0.08);
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — Borrow Requests</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fcf9f4; color: #1c1917; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col selection:bg-secondary-fixed selection:text-on-secondary-fixed" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDCPXEtxRk6u_n0Igqw_B9BqWcGjBcL90Dqbz0y7Tpc5RqkKzC_Qzj-QCsHXolqyeOoNZp30GpqOwUbOoC1I9PSUQUxs-5MGTnydPbzHjCQraeptYlmLuYg1__ZB7nlClcTqnjbOWsIqzfRXU0cVGiiBKtHBsqjjJ8WvQZ1HlG9P6R38iqdbU3FV8vsBKPm2r7XBKAQp3PuFgn_BIx0utO3M4Y9knXl7NdWpZN70jOc9TTXuRpq_btCn0M1WYIq2_EW5nU&quot;); background-size: cover; background-attachment: fixed; background-position: center center;">
-<!-- TopNavBar (Shared Component) -->
-<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md shadow-sm">
-<div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-20">
-<!-- Brand Logo & Campus Community Indicator -->
-<div class="flex items-center gap-6">
-<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="landdingpage.html">
-<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-emerald-500 flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition-transform duration-200">
-<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
-<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"></path>
-</svg>
-</div>
-<div class="flex flex-col">
-<span class="text-xl font-bold tracking-tight text-neutral-900 leading-none">Borrow<span class="text-orange-600">Back</span></span>
-<span class="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 mt-1">Campus Sharing Network</span>
-</div>
-</a>
-<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container text-secondary text-label-md font-label-md">
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-          North Quad Hub · 0.2 mi
-        </div>
-</div>
-<!-- Navigation Links -->
-<nav class="hidden md:flex items-center gap-8">
-<a class="text-secondary font-medium hover:text-primary transition-colors text-label-lg font-label-lg" href="landdingpage.html">Home</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors text-label-lg font-label-lg" href="browseitem.html">Browse</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors text-label-lg font-label-lg" href="landdingpage.html#how-it-works">How It Works</a>
-<a class="text-primary font-semibold border-b-2 border-primary pb-1 text-label-lg font-label-lg flex items-center gap-1.5" href="dashboaard.html">
-          Dashboard
-          <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-</a>
-</nav>
-<!-- Trailing Action Cluster -->
-<div class="flex items-center gap-3">
-<button class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container-high transition-all duration-200 relative">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-<span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-primary-container border-2 border-surface"></span>
-</button>
-<button class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container-high transition-all duration-200">
-<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
-</button>
-<button class="hidden sm:inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-on-primary px-5 py-2.5 rounded-full font-label-lg text-label-lg shadow-sm transition-all duration-150 active:scale-95">
-<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
-          Share Gear
-        </button>
-<!-- User profile badge avatar -->
-<div class="flex items-center gap-2 pl-2">
-<img alt="User profile badge avatar" class="w-10 h-10 rounded-full object-cover border-2 border-secondary-container shadow-xs" data-alt="A warm, natural light photographic portrait of a university student named Vaishnavi with a friendly expression, soft collegiate library background with warm oak bookshelves, wearing an olive textured sweater, professional collegiate light mode tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyoFH5U2Tq_Slh-AsLmQC25xngiQCQxDAUE8Ey3HiyoBGxKKtY-hq99o3TDBSdpRY7ZKUzYN5pm51SWcdkeO0y7rNDsYRymwfNMgQgkeAPnBUkE49KHGowBR3HTIYox_1dcLrQa_qN7Pz0dgLrL2g7vP86O0wfSBgzr1vv_02EpPqpMfAdEv6QdvkiCx6fkrx389xvSHFvf6dOcaRXuYww-oLvuIcrENl5p_3Jp3d1jrnsCWaO1o-WFA">
-</div>
-</div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="flex-grow max-w-7xl w-full mx-auto px-6 md:px-12 py-10">
-<!-- Page Header & Guardian Status Badge -->
-<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-<div>
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed text-label-md font-label-md mb-3">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
-          Student Honor Custody Protocol Active
-        </div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight" style="color: rgb(28, 51, 34);">Requests for your items</h1>
-<p class="font-body-lg text-body-lg text-tertiary mt-2 max-w-3xl">
-          Review peer requests from verified classmates across North Quad. Every loan is protected by the Student Honor Custody Protocol.
-        </p>
-</div>
-<!-- Vault Guardian Status Strip -->
-<div class="bg-surface-container-lowest p-4 rounded-2xl custom-shadow-card ghost-border flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<span class="font-headline-sm text-headline-sm text-on-surface">Vault Guardian</span>
-<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps uppercase">Tier 1 Verified</span>
-</div>
-<p class="text-body-sm font-body-sm text-tertiary mt-0.5 flex items-center gap-2">
-<span class="">480 Karma</span>
-<span class="text-outline-variant">•</span>
-<span class="">100% On-Time Returns</span>
-</p>
-</div>
-</div>
-</div>
-<!-- Filter & Lifecycle Tabs Bar -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-surface-container-low p-2 rounded-2xl">
-<div class="flex items-center gap-2 overflow-x-auto">
-<button class="px-5 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg flex items-center gap-2 shadow-sm">
-<span class="">Pending</span>
-<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary text-xs flex items-center justify-center font-bold">3</span>
-</button>
-<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg flex items-center gap-2 ghost-border">
-<span class="">Approved &amp; Active</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container text-tertiary text-xs font-semibold">2</span>
-</button>
-<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg flex items-center gap-2 ghost-border">
-<span class="">Handoff History</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container text-tertiary text-xs font-semibold">12</span>
-</button>
-</div>
-<!-- Quick Location Pill Tag -->
-<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest rounded-full ghost-border text-label-md font-label-md text-tertiary self-start sm:self-center">
-<span class="material-symbols-outlined text-base text-primary-container">location_on</span>
-<span class="">Filter hub: <strong class="text-on-surface">North Quad Hub · 0.2 mi</strong></span>
-</div>
-</div>
-<!-- Main Two-Column Layout (Requests Stream + Sidebar Protocol) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- Left Column: The 3 Peer Borrow Requests (8 Cols) -->
-<div class="lg:col-span-8 flex flex-col gap-6">
-<!-- Card 1: Urgent Hackathon Calculator -->
-<article class="bg-surface-container-lowest rounded-3xl p-6 sm:p-8 custom-shadow-card ghost-border relative transition-all duration-200 hover:-translate-y-0.5">
-<!-- Urgency & Distance Pills -->
-<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-<div class="flex items-center gap-2">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-error font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
-                Urgent Request · Midterm Prep
-              </span>
-<span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-label-md text-label-md">
-                North Quad · 0.2 mi
-              </span>
-</div>
-<span class="font-label-md text-label-md text-tertiary flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">schedule</span> Requested 18 mins ago
-            </span>
-</div>
-<!-- Header Item & Classmate Intent -->
-<div class="mb-4">
-<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug" style="color: rgb(28, 51, 34);">
-              Rahul Sharma wants to borrow your <span class="text-primary font-bold">Scientific Calculator (TI-Nspire CX II CAS)</span>
-</h2>
-</div>
-<!-- Classmate Profile & Reliability Snippet -->
-<div class="flex flex-wrap items-center gap-4 py-3 px-4 rounded-2xl bg-surface-container-low mb-6">
-<img alt="Rahul Sharma" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-lowest" data-alt="A portrait of a male South Asian undergraduate student named Rahul smiling warmly with glasses, blurred campus study hall background, clean natural illumination, high quality collegiate light mode editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIfZCI0v3hOCLeeIfoOLy7EoRELcXD8OglxtQU-DsWVQmr59lZlYJY9zXEdbnERG6cwy6f7VKD-DWxwRjUwr-QYzQNaUwUPWmc9z3Lawzegt0uheYc3UhnkKgo-O2kGEoR64OjlGtgZ6Fctb8EE_fb903qSKRK033gtl7tdkzgzoiwh7znqoq30rrxJWlD-_g07z5P_QDF4WA1n4niu6AHenKWecE2wThfHgq_gFH8NsKwRXX24NNstw">
-<div class="flex-grow min-w-[200px]">
-<div class="flex items-center gap-2">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">Rahul Sharma</span>
-<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;" title="Campus Identity Verified">verified</span>
-</div>
-<p class="font-body-sm text-body-sm text-tertiary">CS &amp; Data Science '25 · North Quad</p>
-</div>
-<div class="flex items-center gap-2 bg-secondary-container px-3 py-1.5 rounded-full text-on-secondary-fixed">
-<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md font-semibold">Trusted borrower · 4.8 / 5.0 (14 campus loans)</span>
-</div>
-</div>
-<!-- Loan Specs Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Requested Window</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-primary-container text-lg">calendar_clock</span>
-<span class="">Today, 2:00 PM – Tomorrow, 9:00 PM <span class="text-tertiary font-normal">(31 hours)</span></span>
-</div>
-</div>
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Handoff Location</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-secondary text-lg">lock</span>
-<span class="">North Quad Hub Locker #14B or Evans Hall Cafe</span>
-</div>
-</div>
-</div>
-<!-- Borrower Personal Note -->
-<div class="p-4 rounded-2xl bg-surface-container-low mb-6 border-l-4 border-primary-container">
-<div class="flex items-start gap-3">
-<span class="material-symbols-outlined text-primary-container text-xl mt-0.5">chat_bubble</span>
-<div>
-<span class="font-label-md text-label-md text-tertiary block mb-1">Student Note</span>
-<p class="font-body-md text-body-md text-on-surface italic">
-                  "Hey Vaishnavi! Working on our Multivariable Calculus midterm review problem set and my battery died. I'll take great care of it and return it fully charged with the protective case."
-                </p>
-</div>
-</div>
-</div>
-<!-- Mutual Trust History Footnote -->
-<div class="flex items-center gap-2 text-body-sm font-body-sm text-tertiary mb-6">
-<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: 'FILL' 1;">history</span>
-<span class="">Borrowed 14 times from 6 peers • 0 late returns • 100% pristine condition feedback</span>
-</div>
-<!-- Interactive Action Cluster -->
-<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t ghost-divider">
-<div class="flex items-center gap-3">
-<button class="bg-primary-container hover:bg-primary text-on-primary px-6 py-3 rounded-full font-label-lg text-label-lg font-semibold shadow-sm transition-all duration-150 hover:-translate-y-0.5 active:scale-95 flex items-center gap-2" onclick="window.location.href='borrowingdetails.html'">
-<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
-                Accept Request
-              </button>
-<button class="px-5 py-3 rounded-full font-label-lg text-label-lg text-tertiary hover:text-error hover:bg-error-container transition-colors ghost-border">
-                Decline
-              </button>
-</div>
-<button class="px-4 py-2.5 rounded-full text-secondary hover:bg-secondary-fixed transition-colors font-label-lg text-label-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-lg">forum</span>
-              Chat with Rahul
-            </button>
-</div>
-</article>
-<!-- Card 2: Film Documentary Camera Loan -->
-<article class="bg-surface-container-lowest rounded-3xl p-6 sm:p-8 custom-shadow-card ghost-border relative transition-all duration-200 hover:-translate-y-0.5">
-<!-- Category & Studio Tag -->
-<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-<div class="flex items-center gap-2">
-<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
-                Creative Gear · Studio Certified
-              </span>
-<span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-label-md text-label-md">
-                Bauer Studio · 0.4 mi
-              </span>
-</div>
-<span class="font-label-md text-label-md text-tertiary flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">schedule</span> Requested 1 hour ago
-            </span>
-</div>
-<!-- Header Item & Peer Title -->
-<div class="mb-4">
-<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug" style="color: rgb(28, 51, 34);">
-              Maya Lin wants to borrow your <span class="text-primary font-bold">Sony Alpha A7 III Full-Frame Camera</span>
-</h2>
-</div>
-<!-- Classmate Profile & Reliability Snippet -->
-<div class="flex flex-wrap items-center gap-4 py-3 px-4 rounded-2xl bg-surface-container-low mb-6">
-<img alt="Maya Lin" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-lowest" data-alt="Warm collegiate portrait of an East Asian female cinema student named Maya holding a small director notebook, sitting in a campus media studio lounge, cinematic soft daylight, editorial warm design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4NQamTdCrqOwBRei1P_AU6MowyAt6eTk1-x343__6SnCaBluOxQPMvXVxZ1aQWxemkTgiUcEc4ajzSRXlEN5kLXrEqv4_t0vrB1y_hB3efbeG825qmrx03Cr1f1vJw3iyJAHwlow3RoLU_1_Qy9-o4_6cVpXyRD8jdNe0xnxg7quZ85b3HB3Wi6p-I9IqZhvaMO0IL4jfBSTC8T7EZ0O4gjwYMgx1r7KPzfJJCSjkzg_5DKAzO01J-g">
-<div class="flex-grow min-w-[200px]">
-<div class="flex items-center gap-2">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">Maya Lin</span>
-<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;" title="Campus Identity Verified">verified</span>
-</div>
-<p class="font-body-sm text-body-sm text-tertiary">Film &amp; Media Studies '26 · Bauer Studio</p>
-</div>
-<div class="flex items-center gap-2 bg-secondary-container px-3 py-1.5 rounded-full text-on-secondary-fixed">
-<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md font-semibold">Trusted borrower · 4.9 / 5.0 (22 campus loans)</span>
-</div>
-</div>
-<!-- Loan Specs Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Requested Window</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-primary-container text-lg">calendar_clock</span>
-<span class="">Fri, Oct 27, 9:00 AM – Sun, Oct 29, 6:00 PM <span class="text-tertiary font-normal">(Weekend)</span></span>
-</div>
-</div>
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Handoff Location</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-secondary text-lg">desk</span>
-<span class="">Central Library Floor 2 Commons Desk</span>
-</div>
-</div>
-</div>
-<!-- Borrower Personal Note -->
-<div class="p-4 rounded-2xl bg-surface-container-low mb-6 border-l-4 border-secondary">
-<div class="flex items-start gap-3">
-<span class="material-symbols-outlined text-secondary text-xl mt-0.5">chat_bubble</span>
-<div>
-<span class="font-label-md text-label-md text-tertiary block mb-1">Student Note</span>
-<p class="font-body-md text-body-md text-on-surface italic">
-                  "Hi Vaishnavi, our documentary group is shooting b-roll at the botanical garden this Saturday. We have our own SD cards and lens caps. Can pick up Friday morning!"
-                </p>
-</div>
-</div>
-</div>
-<!-- Mutual Trust History Footnote -->
-<div class="flex items-center gap-2 text-body-sm font-body-sm text-tertiary mb-6">
-<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
-<span class="">Borrowed camera kits 8 times • Known equipment steward • Cleanliness rating 5.0 ★</span>
-</div>
-<!-- Interactive Action Cluster -->
-<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t ghost-divider">
-<div class="flex items-center gap-3">
-<button class="bg-primary-container hover:bg-primary text-on-primary px-6 py-3 rounded-full font-label-lg text-label-lg font-semibold shadow-sm transition-all duration-150 hover:-translate-y-0.5 active:scale-95 flex items-center gap-2" onclick="window.location.href='borrowingdetails.html'">
-<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
-                Accept Request
-              </button>
-<button class="px-5 py-3 rounded-full font-label-lg text-label-lg text-tertiary hover:text-error hover:bg-error-container transition-colors ghost-border">
-                Decline
-              </button>
-</div>
-<button class="px-4 py-2.5 rounded-full text-secondary hover:bg-secondary-fixed transition-colors font-label-lg text-label-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-lg">forum</span>
-              Message Maya
-            </button>
-</div>
-</article>
-<!-- Card 3: Bio Lab Practical Attire -->
-<article class="bg-surface-container-lowest rounded-3xl p-6 sm:p-8 custom-shadow-card ghost-border relative transition-all duration-200 hover:-translate-y-0.5">
-<!-- Category & Studio Tag -->
-<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-<div class="flex items-center gap-2">
-<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
-                Lab &amp; Safety Equipment
-              </span>
-<span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-label-md text-label-md">
-                BioSciences Annex · 0.3 mi
-              </span>
-</div>
-<span class="font-label-md text-label-md text-tertiary flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">schedule</span> Requested 3 hours ago
-            </span>
-</div>
-<!-- Header Item & Peer Title -->
-<div class="mb-4">
-<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug" style="color: rgb(28, 51, 34);">
-              Priya Patel wants to borrow your <span class="text-primary font-bold">Pure Cotton Lab Coat + Chemical Splash Goggles</span>
-</h2>
-</div>
-<!-- Classmate Profile & Reliability Snippet -->
-<div class="flex flex-wrap items-center gap-4 py-3 px-4 rounded-2xl bg-surface-container-low mb-6">
-<img alt="Priya Patel" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-lowest" data-alt="Friendly portrait of a young South Asian female undergraduate bioengineering student named Priya in an airy campus greenhouse atrium, natural green plants in soft focus background, editorial warm lighting, academic trustworthiness tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABkjLCsC_koX5TGuDxbTq0WTwzq5Um7jYzTXzN70NkS_wMcTErUCK69M_ttPS81QYfO7_gGDSkIbjAzGvihWAC2175A1RbAvm2vBgsWk8ENsSExd7bzalS_oR8RUHz_4m-efZaTdX8ykSdD6A1my8QGCsqrFtpXtAWovz_veJeGcFh6rC8nQ_u_TbFplgiQs5vlMSM5ZjPSSdrIVx9FhwmR_L32aEqZ90wxh2rCeawONgkRq4gRMk3Ug">
-<div class="flex-grow min-w-[200px]">
-<div class="flex items-center gap-2">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">Priya Patel</span>
-<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;" title="Campus Identity Verified">verified</span>
-</div>
-<p class="font-body-sm text-body-sm text-tertiary">Bioengineering '27 · BioSciences Annex</p>
-</div>
-<div class="flex items-center gap-2 bg-secondary-container px-3 py-1.5 rounded-full text-on-secondary-fixed">
-<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md font-semibold">Trusted borrower · 5.0 / 5.0 (9 campus loans)</span>
-</div>
-</div>
-<!-- Loan Specs Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Requested Window</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-primary-container text-lg">calendar_clock</span>
-<span class="">Tomorrow, 8:30 AM – 1:00 PM <span class="text-tertiary font-normal">(4.5h practical)</span></span>
-</div>
-</div>
-<div class="p-4 rounded-2xl bg-surface-bright ghost-border">
-<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider block mb-1">Handoff Location</span>
-<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
-<span class="material-symbols-outlined text-secondary text-lg">pin</span>
-<span class="">Evans Hall Locker #08 (Contactless pickup)</span>
-</div>
-</div>
-</div>
-<!-- Borrower Personal Note -->
-<div class="p-4 rounded-2xl bg-surface-container-low mb-6 border-l-4 border-tertiary">
-<div class="flex items-start gap-3">
-<span class="material-symbols-outlined text-tertiary text-xl mt-0.5">chat_bubble</span>
-<div>
-<span class="font-label-md text-label-md text-tertiary block mb-1">Student Note</span>
-<p class="font-body-md text-body-md text-on-surface italic">
-                  "Need this for Chem 3B lab exam tomorrow morning! Will return freshly folded and sanitized right after lab ends at 1 PM."
-                </p>
-</div>
-</div>
-</div>
-<!-- Mutual Trust History Footnote -->
-<div class="flex items-center gap-2 text-body-sm font-body-sm text-tertiary mb-6">
-<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: 'FILL' 1;">science</span>
-<span class="">9 completed loans • Prompt 15-minute handoffs</span>
-</div>
-<!-- Interactive Action Cluster -->
-<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t ghost-divider">
-<div class="flex items-center gap-3">
-<button class="bg-primary-container hover:bg-primary text-on-primary px-6 py-3 rounded-full font-label-lg text-label-lg font-semibold shadow-sm transition-all duration-150 hover:-translate-y-0.5 active:scale-95 flex items-center gap-2" onclick="window.location.href='borrowingdetails.html'">
-<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
-                Accept Request
-              </button>
-<button class="px-5 py-3 rounded-full font-label-lg text-label-lg text-tertiary hover:text-error hover:bg-error-container transition-colors ghost-border">
-                Decline
-              </button>
-</div>
-<button class="px-4 py-2.5 rounded-full text-secondary hover:bg-secondary-fixed transition-colors font-label-lg text-label-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-lg">forum</span>
-              Message Priya
-            </button>
-</div>
-</article>
-</div>
-<!-- Right Column: Sidebar Protocol & Support Hub (4 Cols) -->
-<aside class="lg:col-span-4 flex flex-col gap-6 sticky top-28">
-<!-- Borrower Mutual Aid Guarantee Card -->
-<div class="bg-surface-container-lowest rounded-3xl p-6 sm:p-7 custom-shadow-card ghost-border">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
-<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
-</div>
-<div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface" style="color: rgb(28, 51, 34);">Mutual Aid Guarantee</h3>
-<p class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Zero-Deposit Ecosystem</p>
-</div>
-</div>
-<p class="text-body-sm font-body-sm text-tertiary mb-6">
-            BorrowBack replaces transactional collateral with collegiate reputation and communal insurance.
-          </p>
-<ul class="space-y-4">
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-secondary text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<div>
-<strong class="text-on-surface font-label-lg text-label-lg block">Zero-deposit student honor code</strong>
-<span class="text-body-sm font-body-sm text-tertiary">All members verified with active university ID &amp; course enrollment.</span>
-</div>
-</li>
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-secondary text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
-<div>
-<strong class="text-on-surface font-label-lg text-label-lg block">$500 community repair reserve</strong>
-<span class="text-body-sm font-body-sm text-tertiary">Covers accidental drops, wear, or replacements without out-of-pocket costs.</span>
-</div>
-</li>
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-secondary text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">key</span>
-<div>
-<strong class="text-on-surface font-label-lg text-label-lg block">Smart locker code generation</strong>
-<span class="text-body-sm font-body-sm text-tertiary">Instant 6-digit contactless locker PIN assigned when request is accepted.</span>
-</div>
-</li>
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-primary-container text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
-<div>
-<strong class="text-on-surface font-label-lg text-label-lg block">Instant +15 Karma Boost</strong>
-<span class="text-body-sm font-body-sm text-tertiary">Gain campus mutual aid karma points upon successful item handoff.</span>
-</div>
-</li>
-</ul>
-<div class="mt-6 pt-5 border-t ghost-divider">
-<a class="text-primary hover:text-on-primary-fixed-variant font-label-lg text-label-lg flex items-center justify-between group" href="#">
-<span class="">Read the Borrower Honor Code</span>
-<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
-</a>
-</div>
-</div>
-<!-- Quick Handoff Tips Card -->
-<div class="bg-surface-container rounded-3xl p-6 custom-shadow-card ghost-border">
-<div class="flex items-center gap-2 mb-3 text-secondary">
-<span class="material-symbols-outlined text-xl">tips_and_updates</span>
-<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Quick Handoff Tips</h4>
-</div>
-<div class="space-y-3 font-body-sm text-body-sm text-tertiary">
-<div class="p-3 bg-surface-container-lowest rounded-2xl ghost-border">
-<strong class="text-on-surface block font-medium mb-1">Seamless Locker Access</strong>
-              Accepting generates a one-time smart locker code or schedules an in-person exchange spot.
-            </div>
-<div class="p-3 bg-surface-container-lowest rounded-2xl ghost-border">
-<strong class="text-on-surface block font-medium mb-1">Instant Notifications</strong>
-              Classmates are notified instantly via campus email and push notification.
-            </div>
-</div>
-</div>
-<!-- Quad Hub Live Activity -->
-<div class="bg-surface-container-lowest rounded-3xl p-5 custom-shadow-card ghost-border">
-<div class="flex items-center justify-between mb-3">
-<span class="font-label-caps text-label-caps text-tertiary uppercase">Quad Activity</span>
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface">
-<strong class="font-bold">Evans Hall Smart Lockers</strong> are currently 68% occupied. Lockers #12 through #18 are open for gear transfers.
-          </p>
-</div>
-</aside>
-</div>
-</main>
-<!-- Footer (Shared Component) -->
-<footer class="w-full mt-auto rounded-t-3xl bg-surface-container text-primary">
-<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-start gap-8">
-<!-- Footer Brand Column -->
-<div class="max-w-md">
-<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight block mb-2">BorrowBack</span>
-<p class="text-body-sm font-body-sm text-tertiary leading-relaxed mb-4">
-          A collegiate mutual aid collective replacing disposable student consumerism with shared stewardship, smart campus lockers, and neighborly trust.
-        </p>
-<p class="text-body-sm font-body-sm text-tertiary">
-          © 2025 BorrowBack Collegiate Mutual Aid Collective. Governed by the Student Honor Code.
-        </p>
-</div>
-<!-- Footer Navigation Guilds -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-8 w-full md:w-auto">
-<div>
-<span class="text-label-caps font-label-caps uppercase tracking-wider text-secondary font-bold block mb-4">Guilds &amp; Hubs</span>
-<ul class="space-y-2.5">
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Campus Directory</a></li>
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Resource Guilds</a></li>
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Quad Hubs</a></li>
-</ul>
-</div>
-<div>
-<span class="text-label-caps font-label-caps uppercase tracking-wider text-secondary font-bold block mb-4">Integrity</span>
-<ul class="space-y-2.5">
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Borrower Honor Code</a></li>
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Safety &amp; Custody Terms</a></li>
-<li class=""><a class="text-tertiary hover:text-on-surface transition-colors duration-150 text-body-sm font-body-sm hover:underline" href="#">Sustainability Metrics</a></li>
-</ul>
-</div>
-<div>
-<span class="text-label-caps font-label-caps uppercase tracking-wider text-secondary font-bold block mb-4">Live Hub</span>
-<div class="flex items-center gap-2 text-label-md font-label-md text-secondary">
-<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
-            North Quad Hub Active
-          </div>
-<span class="text-body-sm font-body-sm text-tertiary block mt-1">Locker kiosk sync: 1m ago</span>
-</div>
-</div>
-</div>
-</footer>
-<!-- Micro-interactions Script -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Dynamic button response for Accept and Decline
-      const acceptButtons = document.querySelectorAll('button:has(span[data-icon="check_circle"])');
-      acceptButtons.forEach(button => {
-        button.addEventListener('click', function() {
-          const card = this.closest('article');
-          this.innerHTML = '<span class="material-symbols-outlined text-lg" style="font-variation-settings: \'FILL\' 1;">check</span> Accepted &amp; PIN Sent';
-          this.classList.remove('bg-primary-container', 'hover:bg-primary');
-          this.classList.add('bg-secondary', 'text-on-secondary');
-          
-          // Animate card feedback
-          card.style.transition = 'all 0.4s ease';
-          card.style.borderColor = 'rgba(66, 102, 85, 0.4)';
-        });
-      });
-    });
-  </script>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="{{ url_for('auth.dashboard') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-orange-600">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back to Dashboard
+      </a>
+      <a href="{{ url_for('borrowing.borrowing_history') }}" class="text-sm font-semibold text-stone-700 hover:text-orange-600">My Borrowings</a>
+    </div>
+  </header>
 
+  <main class="max-w-5xl mx-auto w-full px-6 py-10 space-y-8">
+    <h1 class="text-3xl font-bold text-stone-900">Borrow Requests</h1>
 
-</body></html>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div role="alert" data-flash-category="{{ category }}" class="px-4 py-3 rounded-xl text-sm font-medium {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-stone-900">Incoming Requests (Items You Own)</h2>
+      {% if incoming %}
+        <div class="divide-y divide-stone-100">
+          {% for req in incoming %}
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-stone-900">{{ req.item.name }}</p>
+                <p class="text-xs text-stone-500">Borrower: {{ req.borrower.name if req.borrower else 'Student' }} · {{ req.requested_days }} day(s) · Status: <span class="font-semibold capitalize">{{ req.status }}</span></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {% if req.status == 'pending' %}
+                  <form action="{{ url_for('borrowing.approve', request_id=req.id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Approve</button>
+                  </form>
+                  <form action="{{ url_for('borrowing.reject', request_id=req.id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-4 py-2 rounded-full border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Reject</button>
+                  </form>
+                {% elif req.status in ['approved', 'borrowed', 'overdue'] %}
+                  <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold">Mark Returned</button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-sm text-stone-500">No incoming requests yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-stone-900">Outgoing Requests (Items You Requested)</h2>
+      {% if outgoing %}
+        <div class="divide-y divide-stone-100">
+          {% for req in outgoing %}
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="font-semibold text-stone-900">{{ req.item.name }}</p>
+                <p class="text-xs text-stone-500">Owner: {{ req.item.owner.name if req.item.owner else 'Owner' }} · {{ req.requested_days }} day(s) · Status: <span class="font-semibold capitalize">{{ req.status }}</span></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {% if req.status == 'pending' %}
+                  <form action="{{ url_for('borrowing.cancel', request_id=req.id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-4 py-2 rounded-full border border-stone-200 text-stone-700 hover:bg-stone-100 text-xs font-semibold">Cancel</button>
+                  </form>
+                {% elif req.status in ['approved', 'borrowed', 'overdue'] %}
+                  <form action="{{ url_for('borrowing.mark_returned', request_id=req.id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold">Mark Returned</button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-sm text-stone-500">No outgoing requests yet. <a href="{{ url_for('items.explore') }}" class="text-orange-600 font-semibold hover:underline">Browse items</a>.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

@@ -15,7 +15,7 @@
 <body class="min-h-screen flex flex-col">
   <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a class="flex items-center gap-3 group" data-purpose="brand-logo" href="landdingpage.html">
+      <a class="flex items-center gap-3 group" data-purpose="brand-logo" href="/">
 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-emerald-500 flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition-transform duration-200">
 <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"></path>
@@ -26,7 +26,7 @@
 <span class="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 mt-1">Campus Sharing Network</span>
 </div>
 </a>
-      <a href="logiin.html" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">Back to Login</a>
+      <a href="/login" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">Back to Login</a>
     </div>
   </header>
 
@@ -39,7 +39,8 @@
       <h1 class="text-2xl font-bold text-stone-900 mb-2">Verify your college ID</h1>
       <p class="text-sm text-stone-600 mb-6">Only verified students can borrow or lend items on campus. Enter your `.edu` email or upload your student ID card.</p>
 
-      <form class="space-y-5" onsubmit="event.preventDefault(); window.location.href='dashboaard.html';">
+      <form class="space-y-5" action="{{ url_for('auth.college_verification') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">College / University</label>
           <select class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" required>
@@ -53,12 +54,12 @@
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Campus Email (.edu / .ac.in)</label>
-          <input type="email" value="kartikay@campus.ac.in" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="you@college.edu" />
+          <input type="email" name="email" value="{{ user.email if user else '' }}" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="you@college.edu" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Student ID Number</label>
-          <input type="text" value="2024CS1042" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="e.g. 2024CS1042" />
+          <input type="text" name="college_id" value="{{ user.college_id if user else '' }}" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="e.g. 2024CS1042" />
         </div>
 
         <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">

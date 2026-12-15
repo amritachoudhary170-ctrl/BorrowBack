@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowBack — List an Item</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fcf9f4; color: #1c1917; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-stone-200/80 bg-[#fcf9f4]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="{{ url_for('auth.dashboard') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-orange-600">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back to Dashboard
+      </a>
+      <a href="{{ url_for('items.explore') }}" class="text-sm font-semibold text-stone-700 hover:text-orange-600">Browse Items</a>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto w-full px-6 py-10">
+    <div class="bg-white rounded-3xl border border-stone-200/80 p-8 shadow-sm space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold text-stone-900">List an Item on BorrowBack</h1>
+        <p class="text-sm text-stone-600 mt-1">Share calculators, lab gear, cameras, or textbooks with verified campus peers.</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div role="alert" data-flash-category="{{ category }}" class="px-4 py-3 rounded-xl text-sm font-medium {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endwith %}
+
+      <form action="{{ url_for('items.add_item') }}" method="post" enctype="multipart/form-data" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-name">Item Name</label>
+          <input id="item-name" name="name" type="text" required placeholder="e.g. Casio fx-991EX Calculator" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-category">Category</label>
+            <select id="item-category" name="category" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="Study">Study</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Lab Gear">Lab Gear</option>
+              <option value="Books">Books</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-condition">Condition</label>
+            <select id="item-condition" name="condition" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="Like New">Like New</option>
+              <option value="Good" selected>Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-location">Pickup Location</label>
+          <input id="item-location" name="location" type="text" placeholder="e.g. Main Library / Hostel 4" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-description">Description</label>
+          <textarea id="item-description" name="description" rows="3" placeholder="Include accessories, rules, or return notes..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5" for="item-image">Photo (optional)</label>
+          <input id="item-image" name="image" type="file" accept="image/*" class="w-full text-sm text-stone-600" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm shadow-sm transition-colors">Publish Item</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

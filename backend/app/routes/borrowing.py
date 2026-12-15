@@ -17,6 +17,8 @@ borrowing_bp = Blueprint("borrowing", __name__)
 
 
 @borrowing_bp.route("/requests")
+@borrowing_bp.route("/borrowrequest.html")
+@borrowing_bp.route("/borrowingdetails.html")
 @login_required
 def requests_list():
     user = get_current_user()
@@ -118,6 +120,7 @@ def cancel(request_id):
 
 
 @borrowing_bp.route("/borrowing-history")
+@borrowing_bp.route("/myborrowingdetails.html")
 @login_required
 def borrowing_history():
     user = get_current_user()
@@ -139,3 +142,34 @@ def borrowing_history():
         borrowed_history=borrowed_history,
         lent_history=lent_history,
     )
+
+
+@borrowing_bp.route("/qr-handover")
+@borrowing_bp.route("/qrhandover.html")
+@login_required
+def qr_handover():
+    return render_template("qrhandover.html")
+
+
+@borrowing_bp.route("/qr-return")
+@borrowing_bp.route("/qrreturn.html")
+@login_required
+def qr_return():
+    return render_template("qrreturn.html")
+
+
+@borrowing_bp.route("/return-confirmation")
+@borrowing_bp.route("/returnconfirmation.html")
+@login_required
+def return_confirmation():
+    return render_template("returnconfirmation.html")
+
+
+@borrowing_bp.route("/damage-report", methods=["GET", "POST"])
+@borrowing_bp.route("/damagereprot.html", methods=["GET", "POST"])
+@login_required
+def damage_report():
+    if request.method == "POST":
+        flash("Damage report submitted.", "success")
+        return redirect(url_for("borrowing.borrowing_history"))
+    return render_template("damagereprot.html")

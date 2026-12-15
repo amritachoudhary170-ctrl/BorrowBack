@@ -12,6 +12,7 @@ reviews_bp = Blueprint("reviews", __name__)
 
 
 @reviews_bp.route("/reviews")
+@reviews_bp.route("/trustandrelaibility.html")
 @login_required
 def reviews_list():
     user = get_current_user()
@@ -85,17 +86,16 @@ def add_review():
         flash(err, "error")
         return redirect(url_for("reviews.reviews_list"))
 
-    review = Review(
-        request_id=borrow_request.id,
-        reviewer_id=user.id,
-        reviewee_id=reviewee_id,
-        rating=rating,
-        comment=comment if comment else None,
-    )
+    review = Review()
+    review.request_id = borrow_request.id
+    review.reviewer_id = user.id
+    review.reviewee_id = reviewee_id
+    review.rating = rating
+    review.comment = comment if comment else None
     db.session.add(review)
     db.session.commit()
 
-    reviewee = User.query.get(reviewee_id)
+    reviewee = db.session.get(User, reviewee_id)
     if reviewee is not None:
         recalculate_trust_score(reviewee)
 
