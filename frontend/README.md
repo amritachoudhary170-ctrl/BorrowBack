@@ -1,7 +1,6 @@
 # BorrowBack Frontend
 
-Clean, responsive HTML5 + CSS3 + Vanilla JS frontend prepared for Flask/Jinja backend integration.
-All pages open directly as a static frontend preview and contain no backend logic or `localStorage` state.
+> **Status:** Static frontend UI only. **This frontend is not connected to a backend yet.** All forms, filters, modals, and notifications are static UI previews with `BACKEND TODO:` markers for future Flask/Jinja integration.
 
 ## Folder Structure
 
@@ -9,43 +8,45 @@ All pages open directly as a static frontend preview and contain no backend logi
 frontend/
 ├── templates/
 │   ├── base.html              # Reference Jinja2 base layout ({% block content %})
-│   ├── index.html             # Landing page
+│   ├── index.html             # Landing / home page
 │   ├── login.html             # Student login
 │   ├── register.html          # Student registration
 │   ├── dashboard.html         # User dashboard
-│   ├── explore.html           # Explore / search items
+│   ├── explore.html           # Explore / search & filter items
 │   ├── item-details.html      # Item details & borrow request modal
-│   ├── add-item.html          # Add / lend an item
-│   ├── edit-item.html         # Edit listed item
-│   ├── requests.html          # Incoming & outgoing borrow requests
-│   ├── borrowing-history.html # Past & completed borrowings
-│   ├── notifications.html     # User notifications
-│   ├── profile.html           # User profile
-│   └── reviews.html           # Ratings & reviews
+│   ├── add-item.html          # Add / lend an item (with image preview)
+│   ├── edit-item.html         # Edit listed item (with image preview)
+│   ├── requests.html          # Incoming & outgoing requests + empty state tab
+│   ├── borrowing-history.html # Borrowing history & return confirmation modal
+│   ├── notifications.html     # Dismissible notifications & empty state
+│   ├── profile.html           # User profile & profile editing form
+│   ├── reviews.html           # Ratings & reviews submission
+│   ├── 404.html               # Not Found error page
+│   └── 500.html               # Server Error page
 ├── static/
 │   ├── css/
-│   │   ├── style.css          # Core design system & components
-│   │   └── responsive.css     # Tablet & mobile breakpoints
+│   │   ├── style.css          # Warm Campus Commons design system & UI states
+│   │   └── responsive.css     # Tablet (<= 960px) & mobile (<= 768px) breakpoints
 │   ├── js/
-│   │   └── app.js             # Mobile nav toggle, modal helpers, preview form guard
-│   └── images/                # Place item/campus images here
+│   │   └── app.js             # UI-only JS (nav, modals, Escape key, toggles, previews)
+│   └── images/                # Static image assets directory
 └── README.md
 ```
 
-## Backend Integration Points (Flask / Jinja2)
+## Static Preview Instructions
 
-1. **Template Inheritance**: Switch standalone `<head>`/`<header>`/`<footer>` in each template to `{% extends "base.html" %}` when serving via Flask `render_template()`.
-2. **Authentication**:
-   - `login.html` → `POST /login`
-   - `register.html` → `POST /register`
-3. **Items**:
-   - `explore.html` → `GET /explore?q=...&category=...` (`{% for item in items %}`)
-   - `item-details.html` → `GET /items/<id>` and `POST /items/<id>/request`
-   - `add-item.html` → `POST /items/add` (`enctype="multipart/form-data"`)
-   - `edit-item.html` → `POST /items/<id>/edit`
-4. **Dashboard, Requests & History**:
-   - `dashboard.html` → `{{ user.name }}`, `{{ stats.* }}`
-   - `requests.html` → `incoming_requests`, `outgoing_requests`, approve/decline `POST` routes
-   - `borrowing-history.html` → `{% for record in history %}`
-   - `notifications.html` → `{% for n in notifications %}`
-   - `profile.html` & `reviews.html` → `{{ user.* }}`, `POST /reviews/add`, `{% for review in reviews %}`
+1. Open `frontend/templates/index.html` directly in any modern browser, **or**
+2. Serve locally with a static file server (e.g. `python3 -m http.server 8000` from the `frontend/` folder) and visit `http://localhost:8000/templates/index.html`.
+
+## Responsive Design Notes
+
+- `style.css` sets `overflow-x: hidden` and fluid `.container` / `.grid` layouts to prevent horizontal scrolling on mobile (`375px+`).
+- `responsive.css` collapses 3- and 4-column grids at `<= 960px` and switches to a single-column layout with a collapsible mobile navigation drawer at `<= 768px`.
+
+## Backend Integration Points
+
+Search for `BACKEND TODO:` across `frontend/templates/` to wire up:
+- **Auth**: `POST /login`, `POST /register`, CSRF tokens, Flask sessions.
+- **Items**: `GET /explore`, `GET /items/<id>`, `POST /items/add`, `POST /items/<id>/edit`.
+- **Borrowing & Returns**: `POST /items/<id>/request`, `POST /requests/<id>/decision`, `POST /borrowing/<id>/return`.
+- **Profile, Reviews & Notifications**: `POST /profile/edit`, `POST /reviews/add`, `GET /notifications`, `POST /notifications/<id>/read`.

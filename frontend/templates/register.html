@@ -17,16 +17,26 @@
           <span class="brand-sub">Campus Sharing Network</span>
         </div>
       </a>
-      <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="login.html">Log In</a>
+      </div>
     </div>
   </header>
 
-  <main class="container" style="max-width: 520px;">
-    <section class="card">
+  <main class="container">
+    <section class="card form-narrow">
       <h1>Join your campus network</h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Create a student account to borrow and lend items.</p>
-      <!-- JINJA / BACKEND: Connect action="/register" method="POST" and CSRF token -->
-      <form action="#" method="post" data-preview-form>
+      <p class="text-muted text-sm mb-2">Create a student account to borrow and lend items.</p>
+      <!-- BACKEND TODO: connect this form to the registration route (POST /register) with CSRF protection. -->
+      <form action="#" method="post" novalidate data-preview-form>
         <div class="form-group">
           <label class="form-label" for="reg-name">Full Name</label>
           <input class="form-control" id="reg-name" name="name" type="text" placeholder="Kartikay Mahajan" required />
@@ -41,19 +51,33 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="reg-password">Password</label>
-          <input class="form-control" id="reg-password" name="password" type="password" placeholder="Create a password" required />
+          <div class="input-group">
+            <input class="form-control" id="reg-password" name="password" type="password" placeholder="Create a password" required />
+            <button class="input-addon-btn" type="button" data-toggle-password="reg-password" aria-pressed="false">Show</button>
+          </div>
         </div>
-        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend registration route not connected yet.</div>
-        <button class="btn btn-primary" style="width: 100%;" type="submit">Create Account</button>
+        <div class="alert alert-error" role="alert" data-form-error hidden>Please complete all required registration fields.</div>
+        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend registration route not connected yet.</div>
+        <div class="flex-row">
+          <button class="btn btn-primary" type="submit">Create Account</button>
+          <a class="btn btn-outline" href="index.html">Cancel</a>
+        </div>
       </form>
-      <p style="margin-top: 16px; font-size: 0.88rem; color: var(--text-muted); text-align: center;">
-        Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Log in</a>
+      <p class="text-sm text-muted mt-2">
+        Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600;">Log in</a>
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="login.html">Log In</a>
+      </div>
+    </div>
   </footer>
   <script src="../static/js/app.js"></script>
 </body>

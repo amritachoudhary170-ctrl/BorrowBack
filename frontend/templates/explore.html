@@ -26,18 +26,24 @@
         <a href="notifications.html">Notifications</a>
       </nav>
       <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
         <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend Item</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <h1>Explore Campus Items</h1>
-    <!-- JINJA / BACKEND: Connect search form action="/explore" method="GET" -->
-    <form class="card" action="#" method="get" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;" data-preview-form>
-      <label class="sr-only" for="search-q" style="position:absolute;left:-9999px;">Search items</label>
-      <input class="form-control" id="search-q" name="q" type="search" placeholder="Search calculators, cameras, lab gear..." style="flex: 1; min-width: 220px;" />
-      <select class="form-control" name="category" aria-label="Filter by category" style="width: auto; min-width: 160px;">
+    <div class="flex-between mb-2">
+      <h1>Explore Campus Items</h1>
+      <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend an Item</a>
+    </div>
+
+    <!-- BACKEND TODO: connect search form to GET /explore?q=...&category=... -->
+    <form class="card flex-row mb-3" action="#" method="get" data-filter-form>
+      <label class="sr-only" for="search-q">Search items</label>
+      <input class="form-control" id="search-q" name="q" type="search" placeholder="Search calculators, cameras, lab gear..." style="flex:1;min-width:200px;" />
+      <label class="sr-only" for="search-cat">Category</label>
+      <select class="form-control" id="search-cat" name="category" style="width:auto;min-width:160px;">
         <option value="">All Categories</option>
         <option value="electronics">Electronics</option>
         <option value="lab">Lab Gear</option>
@@ -46,31 +52,59 @@
       <button class="btn btn-primary" type="submit">Search</button>
     </form>
 
-    <!-- JINJA / BACKEND: {% for item in items %} ... {% else %} empty state {% endfor %} -->
-    <section class="grid grid-3">
-      <article class="card">
+    <!-- UI State Example: Loading state placeholder (hidden by default; shown during async fetch once wired) -->
+    <div class="card mb-3" aria-busy="true" hidden>
+      <p class="text-sm text-muted mb-2">Loading campus items...</p>
+      <div class="skeleton mb-2" style="width:60%;"></div>
+      <div class="skeleton" style="width:40%;"></div>
+    </div>
+
+    <!-- BACKEND TODO: replace demo items with database results via {% for item in items %} -->
+    <section class="grid grid-3" aria-label="Campus items">
+      <article class="card" data-item-card data-category="electronics">
         <span class="badge badge-success">Available</span>
-        <h3 style="margin: 12px 0 6px;"><!-- {{ item.item_name }} -->TI-84 Plus CE Calculator</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Hostel 4 · Owner: Aarav (4.9 ★)</p>
-        <a class="btn btn-primary btn-sm" href="item-details.html">View Item</a>
+        <h3 class="mt-2"><!-- {{ item.item_name }} -->TI-84 Plus CE Calculator</h3>
+        <p class="text-muted text-sm">Hostel 4 · Owner: Aarav (4.9 ★)</p>
+        <a class="btn btn-primary btn-sm" href="item-details.html">View Details</a>
       </article>
-      <article class="card">
+      <article class="card" data-item-card data-category="electronics">
         <span class="badge badge-success">Available</span>
-        <h3 style="margin: 12px 0 6px;">Canon EOS M50 Mirrorless</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Design Studio · Owner: Meera (5.0 ★)</p>
-        <a class="btn btn-primary btn-sm" href="item-details.html">View Item</a>
+        <h3 class="mt-2">Canon EOS M50 Mirrorless</h3>
+        <p class="text-muted text-sm">Design Studio · Owner: Meera (5.0 ★)</p>
+        <a class="btn btn-primary btn-sm" href="item-details.html">View Details</a>
       </article>
-      <article class="card">
+      <article class="card" data-item-card data-category="lab">
         <span class="badge badge-neutral">Borrowed</span>
-        <h3 style="margin: 12px 0 6px;">Soldering Iron Kit</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">ECE Block · Owner: Kabir (4.7 ★)</p>
-        <a class="btn btn-outline btn-sm" href="item-details.html">View Item</a>
+        <h3 class="mt-2">Chemistry Lab Coat (M)</h3>
+        <p class="text-muted text-sm">Academic Block B · Owner: Rohan (4.8 ★)</p>
+        <a class="btn btn-outline btn-sm" href="item-details.html">View Details</a>
       </article>
+      <article class="card" data-item-card data-category="books">
+        <span class="badge badge-warning">Overdue</span>
+        <h3 class="mt-2">CLRS Algorithms Textbook</h3>
+        <p class="text-muted text-sm">Library Quad · Owner: Neha (4.9 ★)</p>
+        <a class="btn btn-outline btn-sm" href="item-details.html">View Details</a>
+      </article>
+    </section>
+
+    <!-- UI State Example: Empty item list -->
+    <section class="empty-state mt-2" data-explore-empty hidden>
+      <h2>No matching items found</h2>
+      <p class="text-muted">Try clearing your search or listing an item for your campus peers.</p>
+      <a class="btn btn-primary btn-sm" href="add-item.html">+ Lend an Item</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="borrowing-history.html">History</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
   </footer>
   <script src="../static/js/app.js"></script>
 </body>

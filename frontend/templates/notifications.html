@@ -25,27 +25,52 @@
         <a href="requests.html">Requests</a>
         <a class="active" href="notifications.html">Notifications</a>
       </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <h1>Notifications</h1>
-    <!-- JINJA / BACKEND: {% for n in notifications %} ... {% else %} empty-state {% endfor %} -->
-    <div class="grid">
-      <div class="card">
-        <span class="badge badge-success">Approved</span>
-        <p style="margin:10px 0 4px;font-weight:600;">Aarav approved your borrow request for TI-84 Plus CE Calculator.</p>
-        <span style="color:var(--text-muted);font-size:0.82rem;">2 hours ago</span>
-      </div>
-      <div class="card">
-        <span class="badge badge-warning">Reminder</span>
-        <p style="margin:10px 0 4px;font-weight:600;">Return due tomorrow for Chemistry Lab Coat (M).</p>
-        <span style="color:var(--text-muted);font-size:0.82rem;">Yesterday</span>
-      </div>
+    <!-- BACKEND TODO: render notifications from Flask/Jinja variables ({% for n in notifications %}) -->
+    <div class="grid" data-notification-list>
+      <article class="card flex-between" data-notification-item>
+        <div>
+          <span class="badge badge-success">Approved</span>
+          <p class="mt-1" style="margin-bottom:4px;font-weight:600;">Aarav approved your borrow request for TI-84 Plus CE Calculator.</p>
+          <span class="text-muted text-sm">2 hours ago</span>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-dismiss-notification>Dismiss</button>
+      </article>
+      <article class="card flex-between" data-notification-item>
+        <div>
+          <span class="badge badge-warning">Reminder</span>
+          <p class="mt-1" style="margin-bottom:4px;font-weight:600;">Return due tomorrow for Chemistry Lab Coat (M).</p>
+          <span class="text-muted text-sm">Yesterday</span>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-dismiss-notification>Dismiss</button>
+      </article>
     </div>
+
+    <!-- UI State Example: Empty notifications (revealed when all items are dismissed) -->
+    <section class="empty-state mt-2" data-notification-empty hidden>
+      <h2>You're all caught up</h2>
+      <p class="text-muted">No unread campus notifications right now.</p>
+      <a class="btn btn-primary btn-sm" href="dashboard.html">Back to Dashboard</a>
+    </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+      </div>
+    </div>
+  </footer>
   <script src="../static/js/app.js"></script>
 </body>
 </html>

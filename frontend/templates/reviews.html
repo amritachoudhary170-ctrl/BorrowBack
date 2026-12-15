@@ -17,17 +17,27 @@
           <span class="brand-sub">Campus Sharing Network</span>
         </div>
       </a>
-      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="profile.html">Profile</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <h1>Ratings &amp; Reviews</h1>
     <div class="grid grid-2">
-      <!-- JINJA / BACKEND: Connect action="/reviews/add" method="POST" -->
       <section class="card">
         <h2>Leave a Review</h2>
-        <form action="#" method="post" data-preview-form>
+        <!-- BACKEND TODO: connect this form to POST /reviews/add -->
+        <form action="#" method="post" novalidate data-preview-form>
           <div class="form-group">
             <label class="form-label" for="review-rating">Rating</label>
             <select class="form-control" id="review-rating" name="rating" required>
@@ -42,24 +52,37 @@
             <label class="form-label" for="review-comment">Comment</label>
             <textarea class="form-control" id="review-comment" name="comment" rows="3" placeholder="Share how the handover and return went..." required></textarea>
           </div>
-          <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend review route not connected yet.</div>
-          <button class="btn btn-primary" type="submit">Submit Review</button>
+          <div class="alert alert-error" role="alert" data-form-error hidden>Please enter a review comment before submitting.</div>
+          <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend review route not connected yet.</div>
+          <div class="flex-row">
+            <button class="btn btn-primary" type="submit">Submit Review</button>
+            <a class="btn btn-outline" href="borrowing-history.html">Cancel</a>
+          </div>
         </form>
       </section>
 
-      <!-- JINJA / BACKEND: {% for review in reviews %} -->
+      <!-- BACKEND TODO: render this section from Flask/Jinja variables ({% for review in reviews %}) -->
       <section class="card">
         <h2>Recent Reviews</h2>
-        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+        <div class="mt-2" style="border-top:1px solid var(--border);padding-top:12px;">
           <span class="badge badge-success">5.0 ★</span>
-          <p style="margin:8px 0 4px;">"Returned the calculator on time and in great condition!"</p>
-          <span style="color:var(--text-muted);font-size:0.82rem;">— Aarav Sharma</span>
+          <p class="mt-1" style="margin-bottom:4px;">"Returned the calculator on time and in great condition!"</p>
+          <span class="text-muted text-sm">— Aarav Sharma</span>
         </div>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
+  </footer>
   <script src="../static/js/app.js"></script>
 </body>
 </html>

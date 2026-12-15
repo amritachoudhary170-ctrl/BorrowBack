@@ -17,16 +17,26 @@
           <span class="brand-sub">Campus Sharing Network</span>
         </div>
       </a>
-      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+      </div>
     </div>
   </header>
 
-  <main class="container" style="max-width: 640px;">
-    <section class="card">
+  <main class="container">
+    <section class="card form-medium">
       <h1>Lend an Item</h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">List gear you're willing to share with verified campus students.</p>
-      <!-- JINJA / BACKEND: Connect action="/items/add" method="POST" enctype="multipart/form-data" -->
-      <form action="#" method="post" data-preview-form>
+      <p class="text-muted text-sm mb-2">List gear you are willing to share with verified campus peers.</p>
+      <!-- BACKEND TODO: connect this form to POST /items/add (enctype="multipart/form-data") -->
+      <form action="#" method="post" novalidate data-preview-form>
         <div class="form-group">
           <label class="form-label" for="item-name">Item Name</label>
           <input class="form-control" id="item-name" name="item_name" type="text" placeholder="e.g. TI-84 Plus CE Calculator" required />
@@ -45,17 +55,29 @@
           <textarea class="form-control" id="item-desc" name="description" rows="4" placeholder="Describe accessories, condition, and pickup spot..." required></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label" for="item-image">Item Photo (UI placeholder)</label>
-          <input class="form-control" id="item-image" name="image" type="file" accept="image/*" />
+          <label class="form-label" for="item-image">Item Photo (UI preview only)</label>
+          <input class="form-control" id="item-image" name="image" type="file" accept="image/*" data-image-input="add-item-preview" />
+          <img class="img-preview" id="add-item-preview" alt="Selected item preview" hidden />
         </div>
-        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend item creation route not connected yet.</div>
-        <button class="btn btn-primary" type="submit">Publish Item</button>
+        <div class="alert alert-error" role="alert" data-form-error hidden>Please fill in all required item fields.</div>
+        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend item creation route not connected yet.</div>
+        <div class="flex-row">
+          <button class="btn btn-primary" type="submit">Publish Item</button>
+          <a class="btn btn-outline" href="dashboard.html">Cancel</a>
+        </div>
       </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
   </footer>
   <script src="../static/js/app.js"></script>
 </body>

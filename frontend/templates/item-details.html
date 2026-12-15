@@ -17,35 +17,46 @@
           <span class="brand-sub">Campus Sharing Network</span>
         </div>
       </a>
-      <a class="btn btn-outline btn-sm" href="explore.html">← Back to Explore</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="explore.html">← Explore</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- JINJA / BACKEND: Populate with {{ item.item_name }}, {{ item.description }}, {{ item.owner.name }} -->
+    <!-- BACKEND TODO: render this section from Flask/Jinja variables ({{ item.* }}) -->
     <div class="grid grid-2">
-      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:280px;background:var(--surface-alt);">
-        <span style="color:var(--text-muted);font-weight:600;">Item Image Placeholder (static/images/)</span>
+      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:260px;background:var(--surface-alt);">
+        <span class="text-muted">Item Photo Placeholder (static/images/)</span>
       </div>
       <div class="card">
-        <span class="badge badge-success">Available Today</span>
-        <h1 style="margin: 12px 0 8px;"><!-- {{ item.item_name }} -->TI-84 Plus CE Graphing Calculator</h1>
-        <p style="color: var(--text-muted);">Includes USB charging cable and protective slide case. Ideal for Calculus &amp; Engineering exams.</p>
-        <p style="font-size: 0.92rem;"><strong>Owner:</strong> Aarav Sharma (4.9 ★) · <a href="reviews.html" style="color:var(--primary);">See Reviews</a></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+        <span class="badge badge-success">Available</span>
+        <h1 class="mt-2"><!-- {{ item.item_name }} -->TI-84 Plus CE Graphing Calculator</h1>
+        <p class="text-muted">Includes USB charging cable and protective slide case. Ideal for Calculus &amp; Engineering exams.</p>
+        <p class="text-sm"><strong>Owner:</strong> Aarav Sharma (4.9 ★) · <a href="reviews.html" style="color:var(--primary);font-weight:600;">See Reviews</a></p>
+        <div class="flex-row mt-2">
+          <!-- BACKEND TODO: connect this button to the borrow-request endpoint -->
           <button class="btn btn-primary" type="button" data-modal-open="borrow-modal">Request to Borrow</button>
           <a class="btn btn-outline" href="edit-item.html">Edit Item (Owner)</a>
+          <a class="btn btn-outline" href="explore.html">Back</a>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Reusable Modal for Borrow Request Preview -->
   <div class="modal-backdrop" id="borrow-modal" role="dialog" aria-modal="true" aria-labelledby="borrow-modal-title">
     <div class="modal-dialog">
       <h2 id="borrow-modal-title">Request to Borrow</h2>
-      <!-- JINJA / BACKEND: Connect action="/items/{{ item.id }}/request" method="POST" -->
-      <form action="#" method="post" data-preview-form>
+      <!-- BACKEND TODO: connect this form to POST /items/{{ item.id }}/request -->
+      <form action="#" method="post" novalidate data-preview-form>
         <div class="form-group">
           <label class="form-label" for="return-date">Proposed Return Date</label>
           <input class="form-control" id="return-date" name="return_date" type="date" required />
@@ -54,8 +65,9 @@
           <label class="form-label" for="borrow-note">Message to Owner</label>
           <textarea class="form-control" id="borrow-note" name="note" rows="3" placeholder="Hi! Need this for tomorrow's exam."></textarea>
         </div>
-        <div class="alert alert-info" data-form-notice hidden>Static UI preview only — backend request route not connected yet.</div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <div class="alert alert-error" role="alert" data-form-error hidden>Please select a proposed return date.</div>
+        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend borrow-request route not connected yet.</div>
+        <div class="flex-end">
           <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
           <button class="btn btn-primary" type="submit">Send Request</button>
         </div>
@@ -64,7 +76,14 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div>
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
   </footer>
   <script src="../static/js/app.js"></script>
 </body>

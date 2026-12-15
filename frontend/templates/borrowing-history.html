@@ -17,34 +17,90 @@
           <span class="brand-sub">Campus Sharing Network</span>
         </div>
       </a>
-      <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" data-nav-links aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="requests.html">Requests</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="dashboard.html">Dashboard</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <h1>Borrowing History</h1>
-    <!-- JINJA / BACKEND: {% for record in history %} ... {% else %} empty-state {% endfor %} -->
+    <!-- BACKEND TODO: render this section from Flask/Jinja variables ({% for record in history %}) -->
     <div class="grid">
-      <article class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <article class="card flex-between">
         <div>
-          <span class="badge badge-success">Returned On Time</span>
-          <h3 style="margin:8px 0 4px;">TI-84 Plus CE Calculator</h3>
-          <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Owner: Aarav · Dec 02 – Dec 05</p>
+          <span class="badge badge-orange">Borrowed</span>
+          <h3 class="mt-1">Canon EOS M50 Camera</h3>
+          <p class="text-muted text-sm" style="margin:0;">Owner: Meera · Due Dec 18</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-modal-open="return-modal">Confirm Return</button>
+      </article>
+      <article class="card flex-between">
+        <div>
+          <span class="badge badge-danger">Overdue</span>
+          <h3 class="mt-1">CLRS Algorithms Textbook</h3>
+          <p class="text-muted text-sm" style="margin:0;">Owner: Neha · Due Dec 12</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-modal-open="return-modal">Confirm Return</button>
+      </article>
+      <article class="card flex-between">
+        <div>
+          <span class="badge badge-success">Returned</span>
+          <h3 class="mt-1">TI-84 Plus CE Calculator</h3>
+          <p class="text-muted text-sm" style="margin:0;">Owner: Aarav · Dec 02 – Dec 05</p>
         </div>
         <a class="btn btn-outline btn-sm" href="reviews.html">Leave Review</a>
-      </article>
-      <article class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div>
-          <span class="badge badge-neutral">Completed</span>
-          <h3 style="margin:8px 0 4px;">Chemistry Lab Coat (M)</h3>
-          <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Owner: Rohan · Nov 18 – Nov 20</p>
-        </div>
-        <a class="btn btn-outline btn-sm" href="reviews.html">View Review</a>
       </article>
     </div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>BorrowBack · Campus Sharing Network</span></div></footer>
+  <!-- Return Confirmation Form Modal -->
+  <div class="modal-backdrop" id="return-modal" role="dialog" aria-modal="true" aria-labelledby="return-modal-title">
+    <div class="modal-dialog">
+      <h2 id="return-modal-title">Confirm Item Return</h2>
+      <!-- BACKEND TODO: connect this form to POST /borrowing/<id>/return -->
+      <form action="#" method="post" novalidate data-preview-form>
+        <div class="form-group">
+          <label class="form-label" for="return-condition">Item Condition</label>
+          <select class="form-control" id="return-condition" name="condition" required>
+            <option value="">Select condition</option>
+            <option value="good">Good — No issues</option>
+            <option value="minor">Minor wear</option>
+            <option value="damaged">Damaged / Issue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="return-notes">Return Notes</label>
+          <textarea class="form-control" id="return-notes" name="notes" rows="2" placeholder="Optional handover note..."></textarea>
+        </div>
+        <div class="alert alert-error" role="alert" data-form-error hidden>Please select the item condition.</div>
+        <div class="alert alert-info" role="status" data-form-notice hidden>Static UI preview only — backend return route not connected yet.</div>
+        <div class="flex-end">
+          <button class="btn btn-outline" type="button" data-modal-close>Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Return</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BorrowBack · Campus Sharing Network</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reviews.html">Reviews</a>
+      </div>
+    </div>
+  </footer>
   <script src="../static/js/app.js"></script>
 </body>
 </html>
