@@ -1,17 +1,26 @@
-"""Extension placeholders for the BorrowBack backend scaffold.
+"""Shared SQLAlchemy and Alembic extension instances."""
 
-Future responsibility:
-    Provide shared helper handles for SQLite database connections,
-    Flask session management, Werkzeug password hashing helpers, and upload utilities.
-"""
+import sqlite3
+
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+db = SQLAlchemy()
+migrate = Migrate()
+
+
+@event.listens_for(Engine, "connect")
+def _enable_sqlite_foreign_keys(connection, _connection_record):
+    """SQLite leaves FK checks disabled unless enabled per connection."""
+    if isinstance(connection, sqlite3.Connection):
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
 
 
 def init_extensions(app):
-    """Bind backend extensions to the Flask application.
-
-    TODO:
-        - Initialize SQLite connection / teardown hooks.
-        - Configure server-side or signed Flask session handling.
-        - Ensure the upload directory exists on startup.
-    """
-    raise NotImplementedError("Extensions initialization is not implemented yet.")
+    """Initialize database and migration extensions for the application."""
+    db.init_app(app)
+    migrate.init_app(app, db)

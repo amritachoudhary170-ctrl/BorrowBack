@@ -1,28 +1,34 @@
-"""Notification model placeholder for BorrowBack.
+"""Notification table model; no notification behavior is implemented."""
 
-Future responsibility:
-    Represent user notifications for borrow approvals, reminders, and returns.
-"""
+from datetime import datetime, timezone
+
+from sqlalchemy import Index
+
+from ..extensions import db
 
 
-class Notification:
-    """Placeholder Notification entity (no database table created yet).
+def _utc_now():
+    return datetime.now(timezone.utc)
 
-    TODO:
-        - Define SQL/SQLite schema with user_id, message, category, is_read, and created_at.
-    """
 
-    def __init__(self, id=None, user_id=None, message=None, is_read=False):
-        """Initialize a placeholder Notification object."""
-        self.id = id
-        self.user_id = user_id
-        self.message = message
-        self.is_read = is_read
+class Notification(db.Model):
+    __tablename__ = "notifications"
+    __table_args__ = (
+        Index("ix_notifications_user_read", "user_id", "is_read"),
+    )
 
-    @classmethod
-    def list_for_user(cls, user_id):
-        """Fetch notifications for a given user.
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer, db.ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    notification_type = db.Column(db.String(80), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    is_read = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+        server_default=db.func.now(),
+    )
 
-        TODO: Query notifications table filtered by user_id.
-        """
-        raise NotImplementedError("Notification lookup is not implemented yet.")
+    user = db.relationship("User", back_populates="notifications")

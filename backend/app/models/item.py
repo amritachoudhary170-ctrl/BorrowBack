@@ -1,31 +1,52 @@
-"""Item model placeholder for BorrowBack.
+"""Item table model."""
 
-Future responsibility:
-    Represent lendable campus items (name, category, description,
-    availability status, image path, and owner user ID).
-"""
+from datetime import datetime, timezone
+
+from sqlalchemy import Index
+
+from ..extensions import db
 
 
-class Item:
-    """Placeholder Item entity (no database table created yet).
+def _utc_now():
+    return datetime.now(timezone.utc)
 
-    TODO:
-        - Define SQL/SQLite schema columns and foreign key to users.
-        - Support filtering by category, status, and search query.
-    """
 
-    def __init__(self, id=None, item_name=None, category=None, status="available", owner_id=None):
-        """Initialize a placeholder Item object."""
-        self.id = id
-        self.item_name = item_name
-        self.category = category
-        self.status = status
-        self.owner_id = owner_id
+class Item(db.Model):
+    __tablename__ = "items"
+    __table_args__ = (
+        Index("ix_items_category", "category"),
+        Index("ix_items_condition", "condition"),
+        Index("ix_items_location", "location"),
+        Index("ix_items_is_available", "is_available"),
+    )
 
-    @classmethod
-    def list_all(cls):
-        """Return all campus items.
+    id = db.Column(db.Integer, primary_key=True)
+    owner_id = db.Column(
+        db.Integer, db.ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    name = db.Column(db.String(160), nullable=False, index=True)
+    category = db.Column(db.String(80), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    condition = db.Column(db.String(80), nullable=True)
+    location = db.Column(db.String(160), nullable=True)
+    # Stores a future relative path only; upload handling is not implemented.
+    image_path = db.Column(db.String(512), nullable=True)
+    is_available = db.Column(
+        db.Boolean, nullable=False, default=True, server_default=db.true()
+    )
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+        server_default=db.func.now(),
+    )
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+        onupdate=_utc_now,
+        server_default=db.func.now(),
+    )
 
-        TODO: Query the items table in SQLite.
-        """
-        raise NotImplementedError("Item listing is not implemented yet.")
+    owner = db.relationship("User", back_populates="items")
+    borrow_requests = db.relationship("BorrowRequest", back_populates="item")

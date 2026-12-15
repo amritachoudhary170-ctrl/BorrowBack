@@ -1,6 +1,9 @@
-"""Models package placeholder for BorrowBack.
+"""SQLAlchemy models for the BorrowBack database schema."""
 
-Future responsibility:
-    Export domain model placeholders representing users, items,
-    borrow requests, reviews, and notifications.
-"""
+from .borrow_request import BorrowRequest
+from .item import Item
+from .notification import Notification
+from .review import Review
+from .user import User
+
+__all__ = ["User", "Item", "BorrowRequest", "Review", "Notification"]

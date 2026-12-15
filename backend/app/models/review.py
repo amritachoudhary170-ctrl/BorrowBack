@@ -1,29 +1,51 @@
-"""Review model placeholder for BorrowBack.
+"""Review table model; no review submission behavior is implemented."""
 
-Future responsibility:
-    Represent post-return ratings and written reviews between campus peers.
-"""
+from datetime import datetime, timezone
+
+from sqlalchemy import CheckConstraint, UniqueConstraint
+
+from ..extensions import db
 
 
-class Review:
-    """Placeholder Review entity (no database table created yet).
+def _utc_now():
+    return datetime.now(timezone.utc)
 
-    TODO:
-        - Define SQL/SQLite schema with reviewer_id, target_user_id, item_id, rating, and comment.
-        - Validate rating bounds (1 to 5).
-    """
 
-    def __init__(self, id=None, reviewer_id=None, target_user_id=None, rating=None, comment=None):
-        """Initialize a placeholder Review object."""
-        self.id = id
-        self.reviewer_id = reviewer_id
-        self.target_user_id = target_user_id
-        self.rating = rating
-        self.comment = comment
+class Review(db.Model):
+    __tablename__ = "reviews"
+    __table_args__ = (
+        CheckConstraint("rating >= 1 AND rating <= 5", name="ck_reviews_rating_range"),
+        UniqueConstraint(
+            "request_id", "reviewer_id", name="uq_reviews_request_reviewer"
+        ),
+    )
 
-    def save(self):
-        """Persist a review record.
+    id = db.Column(db.Integer, primary_key=True)
+    request_id = db.Column(
+        db.Integer,
+        db.ForeignKey("borrow_requests.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    reviewer_id = db.Column(
+        db.Integer, db.ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    reviewee_id = db.Column(
+        db.Integer, db.ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    rating = db.Column(db.SmallInteger, nullable=False)
+    comment = db.Column(db.Text, nullable=True)
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+        server_default=db.func.now(),
+    )
 
-        TODO: Insert row into reviews table.
-        """
-        raise NotImplementedError("Review persistence is not implemented yet.")
+    request = db.relationship("BorrowRequest", back_populates="reviews")
+    reviewer = db.relationship(
+        "User", foreign_keys=[reviewer_id], back_populates="reviews_written"
+    )
+    reviewee = db.relationship(
+        "User", foreign_keys=[reviewee_id], back_populates="reviews_received"
+    )

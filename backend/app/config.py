@@ -1,24 +1,18 @@
-"""Configuration definitions for the BorrowBack backend scaffold.
-
-Future responsibility:
-    Centralize Flask configuration values such as secret key references,
-    SQLite database URI, session settings, and upload folder constraints.
-"""
+"""Configuration for the local BorrowBack database foundation."""
 
 import os
 
 
 class Config:
-    """Base configuration placeholder.
+    """Default local configuration; database URLs can be overridden in .env."""
 
-    TODO:
-        - Load real values from environment variables via os.environ.get().
-        - Configure SQLite database connection URI.
-        - Configure Flask session cookie security flags.
-        - Define ALLOWED_EXTENSIONS and MAX_CONTENT_LENGTH for file uploads.
-    """
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL", "sqlite:///instance/borrowback.db"
+    )
+    SQLALCHEMY_DATABASE_URI = DATABASE_URL
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    SECRET_KEY = os.environ.get("SECRET_KEY", "CHANGE_ME_IN_ENV")
-    DATABASE_URI = os.environ.get("DATABASE_URI", "sqlite:///borrowback_placeholder.db")
-    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "uploads")
-    MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB placeholder limit
+
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = "sqlite://"

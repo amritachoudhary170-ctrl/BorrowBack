@@ -1,0 +1,7 @@
+.env
+backend/.env
+backend/.venv/
+backend/instance/*.db
+backend/instance/*.db-*
+__pycache__/
+*.py[cod]

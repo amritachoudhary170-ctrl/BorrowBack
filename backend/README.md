@@ -1,52 +1,76 @@
-# BorrowBack Backend (Scaffold Only)
+# BorrowBack Local Database Foundation
 
-> **Status:** This is a backend project scaffold only. **No backend features are functional yet.** No Flask routes, database tables, SQLite files, authentication logic, or file-upload handlers have been implemented.
+This folder currently provides the local relational schema only. It uses
+SQLite by default and SQLAlchemy models that can also be migrated to
+PostgreSQL. It does not connect to Supabase.
 
-## Intended Stack (Preparation Only)
-- Python 3
-- Flask (application factory, blueprints, sessions, file-upload handling)
-- SQL / SQLite
-- Werkzeug (password hashing & `secure_filename`)
+## Local setup (Windows PowerShell)
 
-## Folder Structure
+From the repository root:
 
-```text
-backend/
-├── app/
-│   ├── __init__.py          # Flask application factory placeholder
-│   ├── config.py            # Environment & app configuration placeholder
-│   ├── extensions.py        # DB, session & upload initialization placeholder
-│   ├── models/              # Domain entity placeholders (no DB tables yet)
-│   │   ├── user.py
-│   │   ├── item.py
-│   │   ├── borrow_request.py
-│   │   ├── review.py
-│   │   └── notification.py
-│   ├── routes/              # Blueprint/route placeholders (no endpoints yet)
-│   │   ├── auth.py
-│   │   ├── items.py
-│   │   ├── borrowing.py
-│   │   ├── reviews.py
-│   │   └── notifications.py
-│   ├── services/            # Business logic placeholders
-│   │   ├── auth_service.py
-│   │   ├── item_service.py
-│   │   ├── borrowing_service.py
-│   │   └── notification_service.py
-│   └── utils/               # Validation & permission guard placeholders
-│       ├── validators.py
-│       └── permissions.py
-├── tests/README.md          # Placeholder for future backend tests
-├── uploads/.gitkeep         # Reserved for future item image uploads
-├── migrations/.gitkeep      # Reserved for future SQL/schema migrations
-├── .env.example             # Sample environment variables (no real secrets)
-├── requirements.txt         # Minimal dependency list (preparation only)
-└── run.py                   # Entrypoint placeholder (raises NotImplementedError)
+```powershell
+cd backend
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python scripts\init_db.py
+python scripts\seed_db.py
+python -m unittest discover -s tests
 ```
 
-## Future Integration Points with `frontend/`
-- **Templates (`../frontend/templates/`)**: Update `create_app()` to serve templates from `../frontend/templates` and static files from `../frontend/static`, and convert standalone templates to `{% extends "base.html" %}`.
-- **Auth (`routes/auth.py`)**: Wire `login.html` (`POST /login`) and `register.html` (`POST /register`).
-- **Items (`routes/items.py`)**: Wire `explore.html` (`GET /explore`), `item-details.html` (`GET /items/<id>`), `add-item.html` (`POST /items/add`), and `edit-item.html` (`POST /items/<id>/edit`).
-- **Borrowing (`routes/borrowing.py`)**: Wire `requests.html` (`GET /requests`, approve/decline actions) and `borrowing-history.html` (`GET /borrowing-history`).
-- **Reviews & Notifications (`routes/reviews.py`, `routes/notifications.py`)**: Wire `reviews.html` (`POST /reviews/add`) and `notifications.html` (`GET /notifications`).
+The `.env` file is optional for the default SQLite setup. The only supported
+setting in the example is an optional database URL override:
+
+```dotenv
+DATABASE_URL=sqlite:///instance/borrowback.db
+```
+
+If `DATABASE_URL` is unset, the same SQLite URL is used. It resolves to
+`backend/instance/borrowback.db`. For a future PostgreSQL database, set
+`DATABASE_URL` to a PostgreSQL SQLAlchemy URL; credentials should only be
+provided through an untracked local `.env` or the deployment environment.
+No remote database connection is performed by these setup commands.
+
+## Schema and tables
+
+| Table | Purpose |
+| --- | --- |
+| `users` | Campus identity fields, nullable password-hash placeholder, verification status, and trust-score storage. Email and college ID are unique. |
+| `items` | Item details and owner foreign key; image path is only a placeholder string. |
+| `borrow_requests` | Request-related columns and item/borrower foreign keys. Status values are `pending`, `approved`, `borrowed`, `returned`, `rejected`, `cancelled`, and `overdue`. |
+| `reviews` | Request, reviewer, reviewee, rating (constrained to 1–5), and comment. A reviewer can have at most one review per request. |
+| `notifications` | User foreign key, type, message, read flag, and timestamp. |
+
+Foreign keys, relationship mappings, useful indexes, timestamp columns, and
+database check constraints are defined in the models. SQLite foreign-key
+enforcement is enabled for every connection. `init_db.py` creates only missing
+tables; it does not drop tables or erase rows. The seed records are clearly
+marked `DEMO DATA`, use reserved `.invalid` email addresses, and contain no
+passwords. Seeding can be repeated safely.
+
+## Migrations
+
+The initial Alembic migration is in `migrations/versions/`. For a future
+schema change, update the models, then from `backend/` run:
+
+```powershell
+flask --app app:create_app db migrate -m "Describe schema change"
+flask --app app:create_app db upgrade
+```
+
+Review generated migration files before applying them. `db upgrade` applies
+schema revisions without resetting the database. The one-time migration
+repository initialization command, if setting up a fresh checkout without
+the tracked migration files, is:
+
+```powershell
+flask --app app:create_app db init
+```
+
+## Current scope
+
+Authentication, login/registration, Flask routes and APIs, frontend
+integration, borrowing workflows, notifications, reviews/trust calculations,
+and file uploads are **not implemented**. The project does not start a web
+server. `password_hash` and `image_path` are schema placeholders only.
