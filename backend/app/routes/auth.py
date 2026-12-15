@@ -25,6 +25,8 @@ def health():
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
+@auth_bp.route("/login.html", methods=["GET", "POST"])
+@auth_bp.route("/logiin.html", methods=["GET", "POST"])
 def login():
     if get_current_user() is not None:
         return redirect(url_for("auth.dashboard"))
@@ -46,6 +48,7 @@ def login():
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
+@auth_bp.route("/register.html", methods=["GET", "POST"])
 def register():
     if get_current_user() is not None:
         return redirect(url_for("auth.dashboard"))
