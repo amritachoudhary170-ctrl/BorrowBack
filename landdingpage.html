@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BorrowBack — Campus Resource Sharing</title>
+<!-- Tailwind CSS CDN with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#EA580C',
+              coral: '#FF6B4A',
+              emerald: '#059669',
+              green: '#10B981',
+              dark: '#1C1917',
+              muted: '#78716C'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(255, 255, 255, 0.6) inset',
+            'glass-hover': '0 12px 40px 0 rgba(0, 0, 0, 0.12), 0 1px 3px 0 rgba(255, 255, 255, 0.8) inset',
+            'pill': '0 2px 10px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-background">
+    /* Exact diffused gradient base applied across whole document seamlessly */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqpLuaES_a1nOu2dQZmk41GWASVm-WIsD8qiyhlAUobR0kc4XyDXSxZU6c2V7fFKnmYHy04LC0jHpo5B6nCcCaz3fQoFyz9XV9-ld1JPWv-mONm2O61oxO83bJeS3mwdP2zRlt0AJR42XCBk4pxjfCx8GYjJrAfWIpIWINUjIGpgklY01e2hr83wu7CT1vxfYmUr9kAbagLyxwLB02Ml9ri9l_KHw1O_xwChzhYek2QGZrVc1GJpIJATqhpgZO_Ff7EnU');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center center;
+      background-size: cover;
+      color: #1c1917;
+      min-height: 100vh;
+    }
+  </style>
+<style data-purpose="glassmorphic-card">
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+<!-- BEGIN: NavigationBar -->
+<header class="sticky top-0 z-50 glass-nav transition duration-300">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="#">
+<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-emerald-500 flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition-transform duration-200">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold tracking-tight text-neutral-900 leading-none">Borrow<span class="text-orange-600">Back</span></span>
+<span class="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 mt-1">Campus Sharing Network</span>
+</div>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-700" data-purpose="main-navigation">
+<a class="hover:text-orange-600 transition-colors" href="#explore">Explore Vault</a>
+<a class="hover:text-orange-600 transition-colors" href="#how-it-works">How it Works</a>
+<a class="hover:text-orange-600 transition-colors" href="#activity">Campus Activity</a>
+<a class="hover:text-orange-600 transition-colors" href="#mission">Mission</a>
+</nav>
+<!-- User Action CTA -->
+<div class="flex items-center gap-4">
+<button class="text-sm font-medium text-neutral-800 hover:text-orange-600 transition-colors px-3 py-2">
+          Log in
+        </button>
+<button class="bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2">
+<span>+ Lend an Item</span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: NavigationBar -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-20 overflow-hidden" data-purpose="hero-section">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Hero Header Text -->
+<div class="text-center max-w-3xl mx-auto mt-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-orange-200 shadow-sm text-xs font-semibold text-orange-700 mb-6 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Verified Active in 42+ University Campuses
+          </div>
+<h1 class="text-5xl md:text-6xl font-extrabold text-neutral-900 tracking-tight leading-[1.12]">
+            Borrow what you need. <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-emerald-700">Lend what you don't.</span>
+</h1>
+<p class="mt-6 text-lg text-neutral-700 leading-relaxed max-w-2xl mx-auto font-normal">
+            Save hundreds each semester. Tap into your peer campus community for cameras, textbook bundles, scientific calculators, sports gear, and electronics.
+          </p>
+</div>
+<!-- Search Bar & Instant Filters -->
+<div class="mt-12 max-w-3xl mx-auto" data-purpose="search-and-filter">
+<div class="glass-panel p-2.5 rounded-2xl shadow-glass flex flex-col sm:flex-row items-center gap-3">
+<div class="flex items-center flex-1 w-full px-4 gap-3">
+<svg class="w-5 h-5 text-neutral-500 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<input class="w-full bg-transparent border-none focus:ring-0 text-neutral-900 placeholder:text-neutral-500 text-sm md:text-base font-medium" placeholder="What do you need today? (e.g. Sony FX3, Soldering kit, Projector)" type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="h-8 w-px bg-neutral-300 hidden sm:block"></div>
+<button class="w-full sm:w-auto bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-medium text-sm px-7 py-3 rounded-xl transition-all shadow-md">
+                Find Item
+              </button>
+</div>
+</div>
+<!-- Campus Category Filter Pills -->
+<div class="flex items-center justify-center flex-wrap gap-2.5 mt-5" data-purpose="category-pills">
+<button class="px-4 py-1.5 rounded-full bg-white/90 border border-neutral-200/80 text-xs font-semibold text-neutral-800 shadow-sm hover:border-orange-500 hover:text-orange-600 transition-all">
+              ⚡ All Items
+            </button>
+<button class="px-4 py-1.5 rounded-full bg-white/70 border border-white/60 text-xs font-medium text-neutral-700 shadow-sm hover:bg-white transition-all">
+              🔬 Lab &amp; STEM Tools
+            </button>
+<button class="px-4 py-1.5 rounded-full bg-white/70 border border-white/60 text-xs font-medium text-neutral-700 shadow-sm hover:bg-white transition-all">
+              📷 Photo &amp; Audiovisual
+            </button>
+<button class="px-4 py-1.5 rounded-full bg-white/70 border border-white/60 text-xs font-medium text-neutral-700 shadow-sm hover:bg-white transition-all">
+              🍰 Kitchen &amp; Baking
+            </button>
+<button class="px-4 py-1.5 rounded-full bg-white/70 border border-white/60 text-xs font-medium text-neutral-700 shadow-sm hover:bg-white transition-all">
+              🎒 Outdoor &amp; Trekking
+            </button>
+<button class="px-4 py-1.5 rounded-full bg-white/70 border border-white/60 text-xs font-medium text-neutral-700 shadow-sm hover:bg-white transition-all">
+              🎨 Art &amp; Model Making
+            </button>
+</div>
+</div>
+<!-- Floating Quick Badges / Micro Stats -->
+<div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto" data-purpose="quick-metrics">
+<div class="glass-panel p-4 rounded-xl text-center">
+<p class="text-2xl font-bold text-neutral-900">4,820+</p>
+<p class="text-xs text-neutral-600 font-medium mt-0.5">Lent this Semester</p>
+</div>
+<div class="glass-panel p-4 rounded-xl text-center">
+<p class="text-2xl font-bold text-emerald-700">$185k+</p>
+<p class="text-xs text-neutral-600 font-medium mt-0.5">Saved by Students</p>
+</div>
+<div class="glass-panel p-4 rounded-xl text-center">
+<p class="text-2xl font-bold text-orange-600">99.8%</p>
+<p class="text-xs text-neutral-600 font-medium mt-0.5">Return Guarantee Rate</p>
+</div>
+<div class="glass-panel p-4 rounded-xl text-center">
+<p class="text-2xl font-bold text-neutral-900">12 Mins</p>
+<p class="text-xs text-neutral-600 font-medium mt-0.5">Avg Handover Time</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: FeaturedItemsSection -->
+<section class="py-14" data-purpose="featured-listings" id="explore">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 px-2.5 py-1 rounded-md">Direct from Campus Dorms</span>
+<h2 class="text-3xl font-extrabold text-neutral-900 mt-2">Available for pickup today</h2>
+</div>
+<a class="text-sm font-semibold text-neutral-800 hover:text-orange-600 inline-flex items-center gap-1.5 transition-colors" href="#">
+            View all 340+ campus listings
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- 3 Specific Featured Items Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1: Artisanal Baking & Pastry Kit -->
+<article class="glass-panel rounded-2xl overflow-hidden shadow-glass hover:shadow-glass-hover transition-all duration-300 flex flex-col group" data-purpose="item-card">
+<div class="h-52 bg-gradient-to-br from-amber-100 to-orange-200 relative flex items-center justify-center p-6 overflow-hidden">
+<div class="w-28 h-28 rounded-full bg-white/40 backdrop-blur-md flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+<svg class="w-14 h-14 text-amber-800" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full border border-white/60">
+                Available Now
+              </span>
+<span class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2 py-0.5 rounded-md">
+                North Dorm B
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-xs text-neutral-500 mb-1.5 font-medium">
+<span>Culinary Arts Club</span>
+<span class="flex items-center text-amber-600 font-semibold">★ 4.95 (31 borrows)</span>
+</div>
+<h3 class="text-lg font-bold text-neutral-900 group-hover:text-orange-600 transition-colors">
+                  Artisanal Baking &amp; Pastry Kit
+                </h3>
+<p class="text-xs text-neutral-600 mt-2 line-clamp-2">
+                  Complete set including cast iron Dutch oven, proofing baskets, digital gram scale, and scraper tools.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-200/60 flex items-center justify-between">
+<div>
+<span class="text-xs text-neutral-500">Deposit / Day</span>
+<p class="text-base font-bold text-neutral-900">$4 <span class="text-xs font-normal text-neutral-500">/day</span></p>
+</div>
+<button class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                  Request Borrow
+                </button>
+</div>
+</div>
+</article>
+<!-- Card 2: Sony WH-1000XM5 Studio Headphones -->
+<article class="glass-panel rounded-2xl overflow-hidden shadow-glass hover:shadow-glass-hover transition-all duration-300 flex flex-col group" data-purpose="item-card">
+<div class="h-52 bg-gradient-to-br from-stone-200 to-orange-100 relative flex items-center justify-center p-6 overflow-hidden">
+<div class="w-28 h-28 rounded-full bg-white/40 backdrop-blur-md flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+<svg class="w-14 h-14 text-stone-800" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full border border-white/60">
+                Available Now
+              </span>
+<span class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2 py-0.5 rounded-md">
+                Graduate Quad
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-xs text-neutral-500 mb-1.5 font-medium">
+<span>Audio &amp; Media Lab</span>
+<span class="flex items-center text-amber-600 font-semibold">★ 5.0 (18 borrows)</span>
+</div>
+<h3 class="text-lg font-bold text-neutral-900 group-hover:text-orange-600 transition-colors">
+                  Sony WH-1000XM5 Studio ANC
+                </h3>
+<p class="text-xs text-neutral-600 mt-2 line-clamp-2">
+                  Active noise cancellation over-ear headphones. Ideal for study marathons, midterms, and audio editing sessions.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-200/60 flex items-center justify-between">
+<div>
+<span class="text-xs text-neutral-500">Deposit / Day</span>
+<p class="text-base font-bold text-neutral-900">$6 <span class="text-xs font-normal text-neutral-500">/day</span></p>
+</div>
+<button class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                  Request Borrow
+                </button>
+</div>
+</div>
+</article>
+<!-- Card 3: Optical Compound Lab Microscope -->
+<article class="glass-panel rounded-2xl overflow-hidden shadow-glass hover:shadow-glass-hover transition-all duration-300 flex flex-col group" data-purpose="item-card">
+<div class="h-52 bg-gradient-to-br from-teal-100 to-emerald-200 relative flex items-center justify-center p-6 overflow-hidden">
+<div class="w-28 h-28 rounded-full bg-white/40 backdrop-blur-md flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+<svg class="w-14 h-14 text-teal-800" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full border border-white/60">
+                Available Now
+              </span>
+<span class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2 py-0.5 rounded-md">
+                Science Complex
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-xs text-neutral-500 mb-1.5 font-medium">
+<span>Bio-Engineering Society</span>
+<span class="flex items-center text-amber-600 font-semibold">★ 4.9 (42 borrows)</span>
+</div>
+<h3 class="text-lg font-bold text-neutral-900 group-hover:text-orange-600 transition-colors">
+                  Optical Compound Microscope 1000x
+                </h3>
+<p class="text-xs text-neutral-600 mt-2 line-clamp-2">
+                  Dual-LED illuminated with 40X-1000X magnification, slide preparation glass kit, and digital USB eyepiece mount.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-200/60 flex items-center justify-between">
+<div>
+<span class="text-xs text-neutral-500">Deposit / Day</span>
+<p class="text-base font-bold text-neutral-900">$8 <span class="text-xs font-normal text-neutral-500">/day</span></p>
+</div>
+<button class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                  Request Borrow
+                </button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: FeaturedItemsSection -->
+<!-- BEGIN: MissionSection -->
+<section class="py-16" data-purpose="mission-manifesto" id="mission">
+<div class="max-w-6xl mx-auto px-6">
+<div class="glass-panel rounded-3xl p-8 md:p-12 border border-white/80 shadow-glass">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Statement -->
+<div class="lg:col-span-7">
+<span class="text-xs font-bold tracking-widest uppercase text-emerald-800 bg-emerald-100/90 px-3 py-1 rounded-full">
+                Zero Waste Campus Philosophy
+              </span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-neutral-900 mt-4 leading-tight">
+                Resources should move, <br class="hidden sm:inline"/>not sit unused in closets.
+              </h2>
+<p class="mt-4 text-base text-neutral-700 leading-relaxed">
+                The average college student spends over $1,200 annually on specialty tools, textbooks, electronic gear, and equipment they will use fewer than five times. BorrowBack unlocks the collective inventory of your campus dorms, labs, and student housing.
+              </p>
+<div class="mt-6 grid grid-cols-3 gap-4 border-t border-neutral-200/70 pt-6">
+<div>
+<div class="text-2xl font-bold text-orange-600">8.4 Tons</div>
+<div class="text-xs text-neutral-600 font-medium">E-Waste Diverted</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-emerald-700">100%</div>
+<div class="text-xs text-neutral-600 font-medium">Student ID Verified</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-neutral-900">$500</div>
+<div class="text-xs text-neutral-600 font-medium">Default Coverage Bond</div>
+</div>
+</div>
+</div>
+<!-- Right Interactive Callout Card -->
+<div class="lg:col-span-5 bg-white/70 rounded-2xl p-6 border border-white/90 shadow-sm">
+<h4 class="font-bold text-neutral-900 text-lg">Have idle gear?</h4>
+<p class="text-xs text-neutral-600 mt-1">Lend it to verified coursemates and earn campus micro-credits or cash.</p>
+<div class="space-y-3 mt-5">
+<div class="flex items-center gap-3 text-xs text-neutral-800 font-medium">
+<div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">✓</div>
+<span>Automated QR code drop-off locks</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-neutral-800 font-medium">
+<div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">✓</div>
+<span>Late penalty protection fees</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-neutral-800 font-medium">
+<div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">✓</div>
+<span>Full student honor-code accountability</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-200">
+<button class="w-full bg-neutral-900 hover:bg-black text-white text-xs font-semibold py-3 px-4 rounded-xl transition-all shadow-sm">
+                  Calculate What You Can Earn
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MissionSection -->
+<!-- BEGIN: CampusActivityMapBanner -->
+<section class="py-12" data-purpose="live-activity-stream" id="activity">
+<div class="max-w-7xl mx-auto px-6">
+<div class="glass-panel rounded-3xl p-6 md:p-8 border border-white/80 shadow-glass overflow-hidden relative">
+<!-- Ambient Map Background Grid pattern -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6 pb-4 border-b border-neutral-200/80 gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Campus Live Feed</span>
+</div>
+<h3 class="text-2xl font-extrabold text-neutral-900 mt-1">Happening right now across campus hubs</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-neutral-600 bg-white/80 px-3 py-1.5 rounded-full border border-neutral-200">
+                Active Hub: Central Campus Hub &amp; Union
+              </span>
+</div>
+</div>
+<!-- Activity Map / Grid Visual Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Activity Node 1 -->
+<div class="bg-white/85 p-4 rounded-xl border border-white/90 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0">
+                OUT
+              </div>
+<div class="text-xs">
+<p class="font-bold text-neutral-900">TI-84 Plus CE Graphing Calc</p>
+<p class="text-neutral-500 mt-0.5">Handed over at <span class="text-neutral-700 font-semibold">East Hall Lobby</span></p>
+<span class="text-[10px] text-orange-600 font-medium inline-block mt-1">4 minutes ago</span>
+</div>
+</div>
+<!-- Activity Node 2 -->
+<div class="bg-white/85 p-4 rounded-xl border border-white/90 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
+                IN
+              </div>
+<div class="text-xs">
+<p class="font-bold text-neutral-900">Canon EOS R6 Kit + 50mm Lens</p>
+<p class="text-neutral-500 mt-0.5">Returned safely to <span class="text-neutral-700 font-semibold">Design Studio Annex</span></p>
+<span class="text-[10px] text-emerald-700 font-medium inline-block mt-1">11 minutes ago</span>
+</div>
+</div>
+<!-- Activity Node 3 -->
+<div class="bg-white/85 p-4 rounded-xl border border-white/90 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                REV
+              </div>
+<div class="text-xs">
+<p class="font-bold text-neutral-900">Camping Tent (4-Person waterproof)</p>
+<p class="text-neutral-500 mt-0.5">Rated 5.0 ★ <span class="text-neutral-700 font-semibold">"Saved our weekend trip!"</span></p>
+<span class="text-[10px] text-amber-700 font-medium inline-block mt-1">26 minutes ago</span>
+</div>
+</div>
+</div>
+<!-- Bottom map coordinate footer -->
+<div class="mt-4 pt-3 flex flex-wrap items-center justify-between text-[11px] text-neutral-500 font-medium">
+<span>Verified Exchange Points: Student Union Room 204 • Physics Atrium Locker 12 • North Gate Post</span>
+<span class="text-neutral-700 font-semibold">Live status: Green / Normal Operations</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: CampusActivityMapBanner -->
+<!-- BEGIN: HowBorrowBackWorksSection -->
+<section class="py-16 pb-24" data-purpose="how-it-works-steps" id="how-it-works">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-xs font-bold uppercase tracking-wider text-neutral-700 bg-white/70 px-3 py-1 rounded-full border border-neutral-300">
+            Frictionless &amp; Protected
+          </span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-neutral-900 mt-3">
+            How BorrowBack Works
+          </h2>
+<p class="text-sm text-neutral-700 mt-2">
+            Engineered specifically for university dorm life, campus hours, and peer trust.
+          </p>
+</div>
+<!-- 3 Step Flow with Clean Red & Green Accents -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<!-- Step 1: Request & Reserve (Accent: Red / Coral) -->
+<div class="glass-panel p-8 rounded-3xl relative border border-white/80 shadow-glass flex flex-col justify-between" data-purpose="step-card">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center font-extrabold text-lg">
+                  01
+                </div>
+<span class="text-[11px] font-bold uppercase text-red-700 bg-red-100/80 px-2.5 py-0.5 rounded-full">
+                  Borrower Request
+                </span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mt-6">Discover &amp; Request</h3>
+<p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                Search campus listings by building or department. Pick dates for an exam week, design project, or weekend trip with protected security holding.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-red-100 flex items-center gap-2 text-xs font-semibold text-red-700">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+              Auto-declines non-.edu accounts
+            </div>
+</div>
+<!-- Step 2: Instant Handover (Accent: Amber / Warm) -->
+<div class="glass-panel p-8 rounded-3xl relative border border-white/80 shadow-glass flex flex-col justify-between" data-purpose="step-card">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center font-extrabold text-lg">
+                  02
+                </div>
+<span class="text-[11px] font-bold uppercase text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+                  QR Tap Exchange
+                </span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mt-6">Meet at Safe Campus Hubs</h3>
+<p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                Meet at official student center desks or campus library drop zones. Both parties scan a dynamic QR token to begin the checkout timestamp.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-amber-100 flex items-center gap-2 text-xs font-semibold text-amber-800">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              GPS-verified check-in confirmation
+            </div>
+</div>
+<!-- Step 3: Safe Return & Credit (Accent: Green / Emerald) -->
+<div class="glass-panel p-8 rounded-3xl relative border border-white/80 shadow-glass flex flex-col justify-between" data-purpose="step-card">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center font-extrabold text-lg">
+                  03
+                </div>
+<span class="text-[11px] font-bold uppercase text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
+                  Safe Return
+                </span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mt-6">Return &amp; Unlock Deposit</h3>
+<p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                Scan the closing QR code upon return. The item security bond instantly releases, earnings deposit into the lender’s balance, and mutual feedback logs.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-emerald-100 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Zero penalty &amp; deposit unlocked
+            </div>
+</div>
+</div>
+<!-- Join CTA Footer Banner within step framework -->
+<div class="mt-14 glass-panel rounded-2xl p-8 text-center max-w-4xl mx-auto border border-white/90 shadow-glass">
+<h3 class="text-2xl font-bold text-neutral-900">Ready to tap into your campus sharing vault?</h3>
+<p class="text-sm text-neutral-600 mt-1 max-w-md mx-auto">Create an account with your official college email in under 60 seconds.</p>
+<div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+<input class="glass-input px-4 py-2.5 text-sm rounded-xl border border-neutral-300 focus:ring-2 focus:ring-orange-500 text-neutral-900 placeholder:text-neutral-500 w-72" placeholder="name@university.edu" type="email"/>
+<button class="bg-neutral-900 hover:bg-black text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors shadow">
+              Get Started Free
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HowBorrowBackWorksSection -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="glass-nav border-t border-white/60 py-10" data-purpose="site-footer">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-600">
+<!-- Footer Logo & Tagline -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-xl bg-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+          B
+        </div>
+<div>
+<p class="font-bold text-neutral-900 text-sm">BorrowBack</p>
+<p class="text-neutral-500">The decentralized student utility economy.</p>
+</div>
+</div>
+<!-- Quick Nav Links -->
+<div class="flex flex-wrap items-center gap-6 font-medium">
+<a class="hover:text-orange-600 transition-colors" href="#">Campus Safety Policy</a>
+<a class="hover:text-orange-600 transition-colors" href="#">Damage Guarantee</a>
+<a class="hover:text-orange-600 transition-colors" href="#">Student Hub Directory</a>
+<a class="hover:text-orange-600 transition-colors" href="#">Terms &amp; Honor Code</a>
+<a class="hover:text-orange-600 transition-colors" href="#">Help Center</a>
+</div>
+<!-- Copyright Notice -->
+<div>
+<p>© 2025 BorrowBack Technologies Inc. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+</body></html>

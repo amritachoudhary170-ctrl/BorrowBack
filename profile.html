@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BorrowBack — My Campus Sharing Profile</title>
+<!-- Google Fonts: Newsreader (Display) & Plus Jakarta Sans (UI) -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS with Forms and Container-Queries Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#0e1f17",
+            "tertiary-fixed-dim": "#b7cbbf",
+            "surface-bright": "#eafef1",
+            "background": "#eafef1",
+            "surface-container-low": "#e4f9ec",
+            "on-primary": "#ffffff",
+            "secondary-container": "#c4ecd7",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#930015",
+            "on-tertiary-container": "#f5fff7",
+            "primary": "#b41b25",
+            "inverse-primary": "#ffb3ae",
+            "on-tertiary-fixed-variant": "#384b41",
+            "on-primary-fixed": "#410004",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#c4ecd7",
+            "tertiary-fixed": "#d3e7db",
+            "surface-container-high": "#d9ede0",
+            "on-tertiary-fixed": "#0d1f17",
+            "tertiary": "#4d6056",
+            "secondary": "#426655",
+            "on-surface-variant": "#5b403e",
+            "surface": "#eafef1",
+            "on-secondary-fixed": "#002115",
+            "inverse-surface": "#23342c",
+            "inverse-on-surface": "#e1f6e9",
+            "on-error-container": "#93000a",
+            "on-surface": "#0e1f17",
+            "surface-container-highest": "#d3e7db",
+            "primary-fixed-dim": "#ffb3ae",
+            "outline-variant": "#e3bebb",
+            "tertiary-container": "#66796e",
+            "on-primary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d3e7db",
+            "surface-tint": "#b81e27",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#def3e6",
+            "surface-dim": "#cbdfd2",
+            "on-secondary-fixed-variant": "#2a4e3e",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#486c5b",
+            "on-error": "#ffffff",
+            "outline": "#8f706d",
+            "primary-container": "#d7373b",
+            "primary-fixed": "#ffdad7",
+            "secondary-fixed-dim": "#a8cfbb"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "3.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-caps": ["Plus Jakarta Sans"],
+            "display-mobile": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "display": ["Newsreader"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "display-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .ghost-border {
+      border: 1px solid rgba(44, 62, 53, 0.08);
+    }
+    .subtle-shadow {
+      box-shadow: 0 8px 24px -4px rgba(26, 43, 35, 0.06), 0 2px 6px -1px rgba(26, 43, 35, 0.03);
+    }
+  </style>
+</head>
+<body class="text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-secondary-container selection:text-on-secondary-fixed" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBvOJjI68kJDa4j9gTK5bqRECYFDa-3OBeZzAEYIwfSS7yD4TWTB9bLZAPFnxY3djyCLZvA79JYbY1CNpjumbFPW8R7QbeLhRpciAPWBeUOeSXhlNLvVson4ryOJv_Sdf4q7DpiCa-S_UVJJ39UQSwWZjPkzlk47WgtueL2m8qDydvtod6VR1z3xqUd-Zdy4keAwNkTVOgd9t-vwsjCT1JhnqFUEuR_yBqugiMV0Mg-UqOSC4lnrER3Ag50bnDKxjB-bys&quot;); background-size: cover; background-attachment: fixed; background-position: center center;">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="sticky top-0 z-50 w-full bg-surface/90 dark:bg-surface/90 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-20">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight flex items-center gap-2" href="#">
+<span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="sync_alt">sync_alt</span>
+</span>
+<span class="">BorrowBack</span>
+</a>
+<!-- Desktop Navigation Links (Intent matching: Profile is under Dashboard / Account Ecosystem) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-secondary dark:text-secondary-fixed font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-lg font-label-lg" href="#">Home</a>
+<a class="text-secondary dark:text-secondary-fixed font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-lg font-label-lg" href="#">Browse</a>
+<a class="text-secondary dark:text-secondary-fixed font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-lg font-label-lg" href="#">How It Works</a>
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 text-label-lg font-label-lg" href="#">Dashboard</a>
+</nav>
+</div>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Campus Node Pill -->
+<div class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="">North Quad · 0.2 mi</span>
+</div>
+<!-- Trailing Icon Actions -->
+<button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Help" class="hidden sm:flex w-10 h-10 rounded-full items-center justify-center text-secondary hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="help_outline">help_outline</span>
+</button>
+<!-- Primary Action: Share Gear -->
+<button class="px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg shadow-sm hover:translate-y-[-1px] active:scale-95 transition-all duration-150 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+<span class="">Share Gear</span>
+</button>
+<!-- User Profile Badge Avatar -->
+<div class="relative pl-1">
+<img alt="User profile badge avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container-lowest shadow-sm" data-alt="A candid profile portrait of Vaishnavi, a South Asian female university student in her early twenties with glasses and an approachable friendly expression, standing in a sunlit modern campus architectural studio with soft botanical greenery and natural birch wood shelves in the background, warm natural daylight illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFwQOT2uYYuQGFzL_4e4kSlGQ5QTL1iME7pkEYaL5RSGoSDjx49Gt-2ueQDTTxtl6ALsWSsL0UqWjPEBsV8rB1F2c6sYQzH8lJbgLBFLbE9hgFhY7oVR6nvY2HCAtvMZ2B3g_HdDAGwu3XUmslIXE29wg5kbNDPwBsFY_ES2YFt8AObUSL1qRmzC9XM16aSrw-BL4LGLVOqNOSGB0GmLmyXTClXA2qgHfajCBpQiiodd2TA57tbEMXPA">
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-12">
+<!-- Breadcrumb & Page Identification -->
+<div class="mb-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 font-label-caps text-label-caps text-tertiary mb-1">
+<span class="">CAMPUS MUTUAL AID REPUTATION PASSPORT</span>
+<span class="">•</span>
+<span class="text-secondary font-bold">MEMBER SINCE AUG 2023</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background tracking-tight">
+          My Campus Sharing Profile
+        </h1>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-tertiary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="">Active in North Quad Station</span>
+</span>
+</div>
+</div>
+<!-- Profile Header Card (Hero Surface) -->
+<section class="bg-surface-container-lowest rounded-lg p-6 md:p-10 ghost-border subtle-shadow mb-8 relative overflow-hidden">
+<!-- Decorative Atmospheric Gradient Accent -->
+<div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-surface-container-low opacity-60 pointer-events-none blur-3xl"></div>
+<div class="relative flex flex-col lg:flex-row gap-8 items-start justify-between">
+<!-- Left: Student Portrait & Details -->
+<div class="flex flex-col sm:flex-row gap-6 md:gap-8 items-start w-full lg:w-auto">
+<!-- Portrait with Verified Ring -->
+<div class="relative shrink-0">
+<div class="w-28 h-28 md:w-36 md:h-36 rounded-full p-1 bg-surface-container-high ring-4 ring-secondary-container/40">
+<img alt="Vaishnavi S." class="w-full h-full rounded-full object-cover shadow-inner" data-alt="A high-character close-up collegiate portrait of Vaishnavi S, a 21-year-old student with warm inquisitive eyes, wearing a simple olive linen shirt against an editorial backdrop of mid-century Berkeley campus library windows with diffused natural morning sunlight and soft mint greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjhT0LYeBCHL-tXasfQ-hQPqXDwV98y6umNrHsTlhH84WIYyOalPJdLzWwxhefscsfrMgWpLrDm7o2osQWud6VaLhnuGxfw3d9YSVmKt0MP2wKe8aGPFFp4lnZ_mhWqejU-SdadkUD-Em768NKGWjRO_jDEuSURQp-uy-epiQrnT1TjA4OSYWmDiUYINd_uBRqCaYLxL_jXXuljsrtTlUF7e7OpU2_KQEP84aD8MqmBtaJaebjfIc_jQ">
+</div>
+<!-- CalNet Verified Badge Emblem -->
+<div class="absolute -bottom-2 -right-1 bg-secondary text-on-secondary px-2.5 py-1 rounded-full flex items-center gap-1 shadow-md font-label-caps text-label-caps" title="CalNet Identity Confirmed">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="">CalNet</span>
+</div>
+</div>
+<!-- Academic Affiliation & Bio -->
+<div class="space-y-3 max-w-xl">
+<div class="flex flex-wrap items-center gap-2.5">
+<h2 class="font-headline-md text-headline-md text-on-surface">Vaishnavi S.</h2>
+<span class="text-tertiary font-body-md text-body-md">(she/her)</span>
+<!-- Verification Status Badge -->
+<span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-md text-label-md">
+<span class="">CalNet Verified Student ✓ (ID: #9942)</span>
+</span>
+</div>
+<div class="space-y-1 font-body-md text-body-md text-tertiary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="school">school</span>
+<span class="font-medium text-on-surface">UC Berkeley</span>
+<span class="text-outline-variant">|</span>
+<span class="">College of Environmental Design &amp; Letters &amp; Science</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="architecture">architecture</span>
+<span class="">Design &amp; Mathematics</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-medium">Class of 2026 (Junior)</span>
+</div>
+</div>
+<!-- Stewardship Bio -->
+<p class="font-body-md text-body-md text-on-surface pt-1 leading-relaxed border-t border-surface-container-high/60">
+              "Sharing STEM equipment, calculators, and camera gear with fellow students. Firm believer in zero-waste campus sharing and collegiate mutual aid."
+            </p>
+</div>
+</div>
+<!-- Right: Action Buttons (Pill shaped, accessible) -->
+<div class="flex flex-row lg:flex-col gap-2.5 w-full lg:w-48 shrink-0 justify-start">
+<button class="flex-1 lg:flex-none px-4 py-2.5 rounded-full bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-all duration-150 font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+<span class="">Edit Profile</span>
+</button>
+<button class="flex-1 lg:flex-none px-4 py-2.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="shield">shield</span>
+<span class="">Verification Status</span>
+</button>
+<button class="flex-1 lg:flex-none px-4 py-2.5 rounded-full bg-transparent border border-surface-container-highest text-tertiary hover:text-on-surface hover:bg-surface-container-low transition-all duration-150 font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span>
+<span class="">Account Settings</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Statistics Strip (Bento metrics row) -->
+<section aria-label="Campus Lending Statistics" class="mb-8">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3.5">
+<!-- Metric 1: Items Shared -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">ITEMS SHARED</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface">6 active</div>
+<div class="text-body-sm font-body-sm text-tertiary mt-0.5">34 total loans facilitated</div>
+</div>
+</div>
+<!-- Metric 2: Items Borrowed -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">ITEMS BORROWED</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="backpack">backpack</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface">15 items</div>
+<div class="text-body-sm font-body-sm text-tertiary mt-0.5">across 4 academic terms</div>
+</div>
+</div>
+<!-- Metric 3: Successful Returns -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">SUCCESSFUL RETURNS</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface">15 / 15</div>
+<div class="text-body-sm font-body-sm text-secondary font-semibold mt-0.5">100% completed cleanly</div>
+</div>
+</div>
+<!-- Metric 4: Credits & Karma -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between text-primary mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">BORROWBACK CREDITS</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface">480 Karma</div>
+<div class="text-body-sm font-body-sm text-tertiary mt-0.5">35 Vault credits banked</div>
+</div>
+</div>
+<!-- Metric 5: Reliability Score -->
+<div class="col-span-2 md:col-span-1 bg-surface-container-low p-5 rounded-lg ghost-border subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">RELIABILITY SCORE</span>
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface flex items-baseline gap-1">
+<span class="">4.8</span>
+<span class="text-body-md font-body-md text-tertiary">/ 5.0</span>
+</div>
+<div class="text-body-sm font-body-sm text-secondary font-medium mt-0.5">Honor Code Exemplar</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Trust Summary Card (Circular SVG progress indicators) -->
+<section class="bg-surface-container-lowest rounded-lg p-6 md:p-8 ghost-border subtle-shadow mb-10">
+<div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+<!-- Left: Big Badge & Rating Overview -->
+<div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5 lg:w-1/3">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-[34px]" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<div class="inline-block px-3 py-1 rounded-full bg-surface-container text-secondary font-label-caps text-label-caps mb-1.5">
+              CAMPUS REPUTATION LEVEL III
+            </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Highly Reliable Steward</h3>
+<div class="flex items-center justify-center sm:justify-start gap-2 mt-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">4.8</span>
+<div aria-label="Rated 4.8 out of 5 stars" class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star_half" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="text-body-sm font-body-sm text-tertiary">(34 reviews)</span>
+</div>
+</div>
+</div>
+<!-- Right: 3 Circular SVG Progress Indicators -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full lg:w-2/3 pt-4 sm:pt-0 border-t sm:border-t-0 sm:border-l border-surface-container-high/70 sm:pl-8">
+<!-- Circle 1: On-time Returns (92%) -->
+<div class="flex flex-col items-center text-center">
+<div class="relative w-24 h-24 mb-2 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<!-- Track -->
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<!-- Indicator: 92% -->
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="92, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-sm text-headline-sm font-bold text-on-surface">92%</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">On-time Returns</span>
+<span class="font-body-sm text-body-sm text-tertiary">Avg grace return: -2.4 hrs</span>
+</div>
+<!-- Circle 2: Pristine Gear Care (98%) -->
+<div class="flex flex-col items-center text-center">
+<div class="relative w-24 h-24 mb-2 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<!-- Track -->
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<!-- Indicator: 98% -->
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-sm text-headline-sm font-bold text-on-surface">98%</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Pristine Gear Care</span>
+<span class="font-body-sm text-body-sm text-tertiary">Zero damage complaints</span>
+</div>
+<!-- Circle 3: Rapid Locker Dropoff (95%) -->
+<div class="flex flex-col items-center text-center">
+<div class="relative w-24 h-24 mb-2 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<!-- Track -->
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<!-- Indicator: 95% -->
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="95, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-sm text-headline-sm font-bold text-on-surface">95%</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Rapid Locker Dropoff</span>
+<span class="font-body-sm text-body-sm text-tertiary">Code generated in &lt;15m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Column Editorial Layout below -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Community Feedback & Peer Endorsements (7 cols) -->
+<section class="lg:col-span-7 space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-secondary">HONOR CODE TESTIMONIALS</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Community Feedback &amp; Peer Endorsements</h3>
+</div>
+<span class="text-label-md font-label-md text-tertiary">34 verified reviews</span>
+</div>
+<!-- Endorsement 1: Kiran M. -->
+<article class="bg-surface-container-lowest p-6 rounded-lg ghost-border subtle-shadow space-y-3 transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Kiran M." class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary-container" data-alt="Square portrait avatar of Kiran M, an energetic male engineering undergraduate with curly black hair and a welcoming smile, wearing a warm rust-colored campus hoodie against the outdoor student plaza at dusk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCpIdWJdS3bB5wkdT0x1uQypY1NMgrRIP1x8IT_dAcgIOGz4Ne63fUGsZVfypM-pCVObtnc3IRZ9LS7XNex4_WI_USZdE9ebruWh5KnfVl_36_MxNcrgCQSZdD5rDcOVMGz7hf4GcZqtuHtgC4fa0qd4713cVbNMqAnFnZErtjRP0_3fvpI6MfAO9zEJ6MhzNctRaqkyzhnbLSyeOfdbNvmzFcN2HXuSnA6PBHGkLGcY6gigDON4TXUA">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Kiran M.</h4>
+<p class="font-body-sm text-body-sm text-tertiary">CS &amp; Applied Math '25 · Evans Hall Hub</p>
+</div>
+</div>
+<div class="text-right">
+<div aria-label="5 stars" class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<time class="font-body-sm text-body-sm text-tertiary">Oct 14, 2024</time>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            "Vaishnavi saved my midterm week! Borrowed her TI-84 Plus CE calculator. It came with fresh batteries, a clean protective slide cover, and she even included her formula guide. Dropped it back into Evans Locker within 30 minutes of exam end."
+          </p>
+<div class="pt-2 flex items-center gap-2 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="hardware">hardware</span>
+<span class="">Gear: Graphing Calculator TI-84 Plus (4-day loan)</span>
+</div>
+</article>
+<!-- Endorsement 2: Liam K. -->
+<article class="bg-surface-container-lowest p-6 rounded-lg ghost-border subtle-shadow space-y-3 transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Liam K." class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary-container" data-alt="Round avatar portrait of Liam K, a creative media student wearing a slate knit beanie and collared jacket, captured in natural courtyard lighting with soft architectural bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8m1TxMHkwArabAnKZzVJVAKogRSxfli2YUYYepNP0UR7hQCk0tCIYyg67tiwtdwzY3Q7xRVyYVDOI8HI-FjaQFgA62-Nr-ybSS1wMfncMM7cQRjflYnENe6z-JjJsGi-8dqFtBIVR-3a25hvK0AZRORTRoU9jPTtjZ8KiMelY21gXNw2OR9jhD3leGY90-eaN0NuEJLrWxSBTDokOu99j2ZFakBSzVlN_oru_RpMR1xiXbn3aSJ0IZg">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Liam K.</h4>
+<p class="font-body-sm text-body-sm text-tertiary">Film &amp; Media Studies '26 · North Quad</p>
+</div>
+</div>
+<div class="text-right">
+<div aria-label="5 stars" class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<time class="font-body-sm text-body-sm text-tertiary">Sep 28, 2024</time>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            "Flawless handoff at the North Quad commons. Vaishnavi walked me through the ND filter kit and custom lens profile for the Sony Alpha before letting me take custody. 10/10 collegiate stewardship."
+          </p>
+<div class="pt-2 flex items-center gap-2 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="photo_camera">photo_camera</span>
+<span class="">Gear: Sony Alpha A6400 + 35mm Prime (Weekend loan)</span>
+</div>
+</article>
+<!-- Endorsement 3: Priya P. -->
+<article class="bg-surface-container-lowest p-6 rounded-lg ghost-border subtle-shadow space-y-3 transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Priya P." class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary-container" data-alt="Portrait avatar of Priya P, an energetic female chemistry student smiling with campus botanical greenery and warm morning sunlight reflected in the glass behind her." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ30aNaHfCuPfHiWwsjhwQfElAQigfmTR4o-7FmrgkOukaqoUky4PaILh8tetNDPwkauUOHVzhOuubYW8YToDw4vNyWS2-zILBUFNXu5baKPvqbQrNZfrT6wnte47Q5tqJjw003Nosn1K1VaSMc0P3munYV9-pYqdi5CDSn4Bf22KeOorl9-YMxc_zyvdETDxem09G-V7P4R1aRcjwNGqfFbRCg63d3T9HGRjBv1OaQsAh1BvziRJ8Kw">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Priya P.</h4>
+<p class="font-body-sm text-body-sm text-tertiary">Bioengineering &amp; Pre-Med '27 · Chemistry Annex</p>
+</div>
+</div>
+<div class="text-right">
+<div aria-label="5 stars" class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<time class="font-body-sm text-body-sm text-tertiary">Aug 31, 2024</time>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            "Cleanest lab coat handoff on campus! Freshly laundered, zero stains, buttons intact. It's so refreshing not having to buy new single-semester gear thanks to Vaishnavi's pantry."
+          </p>
+<div class="pt-2 flex items-center gap-2 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="science">science</span>
+<span class="">Gear: Heavy Duty 100% Cotton Lab Coat (Semester custody)</span>
+</div>
+</article>
+<!-- Peer Endorsement Pagination / View More -->
+<div class="pt-2 text-center">
+<button class="px-6 py-2 rounded-full border border-surface-container-highest text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors font-label-lg text-label-lg" type="button">
+            Read All 34 Campus Testimonials
+          </button>
+</div>
+</section>
+<!-- Right Column: Shared Gear Hall of Fame & Affiliated Quad Hubs (5 cols) -->
+<section class="lg:col-span-5 space-y-6">
+<!-- Hall of Fame Header -->
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-secondary">CURATED INVENTORY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Shared Gear Hall of Fame</h3>
+</div>
+<span class="font-label-md text-label-md text-secondary">3 Most Requested</span>
+</div>
+<!-- Gear Card 1: TI-84 Plus -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex gap-4 items-center">
+<img alt="TI-84 Plus Graphing Calculator" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="Editorial product photo of a Texas Instruments TI-84 Plus CE graphing calculator resting on a pale mint linen desk pad next to geometric drafting pencils in soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYRzl46W9uSO4yHhGh9oYYmdiLd-42f0N5h-KViqDFCKT5bZDXpLG-sTVNFV_9uqJOWEFzC6tHJIN7O9Akl33y-jTKOt546OoJeNuD8hkPyKuv-5nTsFNy5eEeyJ_jwlix1raaw5KlYYZ7VxEvyxj6_itkFYv_Ng1qi_Ak5evDb8yZCVqrfyQ5oLMthHmynkWR_5toLyfdgWPHQv3hXTL5FIGg45LSiwqDc_HzUa-LYThNFFpWhxSyzQ">
+<div class="flex-grow space-y-1">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
+                Available Now
+              </span>
+<span class="text-body-sm font-body-sm text-tertiary">18 loans</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface">TI-84 Plus CE Graphing Calculator</h4>
+<p class="text-body-sm font-body-sm text-tertiary">Includes charging cable &amp; slide cover</p>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Evans Locker Hub</span>
+<button class="text-label-md font-label-md text-primary font-bold hover:underline" type="button">
+                Request Borrow →
+              </button>
+</div>
+</div>
+</div>
+<!-- Gear Card 2: Sony Alpha A6400 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex gap-4 items-center">
+<img alt="Sony Alpha Camera" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="Close up photographic shot of a sleek Sony Alpha mirrorless camera with prime lens positioned elegantly on a minimalist birch wood desk in a light sunlit studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJsGugr-q3iw1UXLNc8P1Ine0rbITNs5Psx7IibEJAVwvUDFhpED8mrK77r82U6UDoqFzTuX2eIyDtF1Zck2kE6v-cdCw5dcyi-j7WCDVdj0aSTXO27ExuSodCfbNCR4fIQHJD7z67WA3hT43p2iBnsCHzSrE3O5Hoh4XfoYLSBo8Hm0t8eX43M7dbORzZCTeyTwaV4rg4acyMX97FV5OGgWzUEhaQGFxfhJuHJI662I6qR-3XPXvBqA">
+<div class="flex-grow space-y-1">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-error font-label-caps text-label-caps">
+                On Loan · Due Thursday
+              </span>
+<span class="text-body-sm font-body-sm text-tertiary">11 loans</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Sony Alpha A6400 Camera + 35mm Prime</h4>
+<p class="text-body-sm font-body-sm text-tertiary">With 2 batteries &amp; 128GB SD Card</p>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">North Quad Custody</span>
+<button class="text-label-md font-label-md text-tertiary hover:underline" type="button">
+                Join Waitlist
+              </button>
+</div>
+</div>
+</div>
+<!-- Gear Card 3: Pure Cotton Lab Coat -->
+<div class="bg-surface-container-lowest p-5 rounded-lg ghost-border subtle-shadow flex gap-4 items-center">
+<img alt="Pure Cotton Lab Coat" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="Pristine white 100% heavy cotton university chemistry lab coat neatly folded on an organic wooden shelf beside safety goggles in a well-lit laboratory environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6R0ZCjri27DSt0tPWWMDZjPJs9HJB05j49jFiGK7ig2FceZpqskNwiF1t21c8SPY0LF1dSuasnd29bem_bGQM7dK16mTC89JmHbGFhiAvtkDwbZXvxQgeYgKDncUay6aeXe6S71oWlKW_zP8fRDvgpHamsRY7LP7E63TzcyGJTtZ0-RXuMEWlWbu6S6dK3ZmEeCidPjYCRZDlAd9itU96tNW2wjA_Tz8wzpMuMnRwqdCagkvq7xlxLQ">
+<div class="flex-grow space-y-1">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
+                Available Now
+              </span>
+<span class="text-body-sm font-body-sm text-tertiary">5 loans</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Pure Cotton Unisex Lab Coat (Medium)</h4>
+<p class="text-body-sm font-body-sm text-tertiary">OSHA-compliant, freshly laundered</p>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Chem Annex Locker</span>
+<button class="text-label-md font-label-md text-primary font-bold hover:underline" type="button">
+                Request Borrow →
+              </button>
+</div>
+</div>
+</div>
+<!-- Affiliated Quad Hubs Card -->
+<div class="bg-surface-container p-6 rounded-lg ghost-border space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]" data-icon="hub">hub</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Affiliated Quad Hubs</h4>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary">
+            Vaishnavi primarily manages contact-free, secure smart-locker transfers and direct handoffs at these designated campus stations:
+          </p>
+<div class="space-y-3">
+<!-- Hub Item 1 -->
+<div class="bg-surface-container-lowest p-3.5 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock_clock">lock_clock</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Evans Hall Smart Locker Station</div>
+<div class="text-body-sm font-body-sm text-tertiary">Ground Level · Automated 24/7 Access</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-secondary font-label-caps text-label-caps">Primary</span>
+</div>
+<!-- Hub Item 2 -->
+<div class="bg-surface-container-lowest p-3.5 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="park">park</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">North Quad Commons Hub</div>
+<div class="text-body-sm font-body-sm text-tertiary">Breezeway Benches · In-person Handoffs</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-tertiary font-label-caps text-label-caps">Secondary</span>
+</div>
+</div>
+<div class="pt-1 flex items-center justify-between font-label-md text-label-md text-secondary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="gavel">gavel</span>
+<span class="">Student Honor Code Certified</span>
+</span>
+<a class="underline hover:text-on-surface" href="#">Custody Rules</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Web Footer (Shared Component Execution) -->
+<footer class="w-full mt-auto rounded-t-3xl bg-surface-container dark:bg-surface-container-high">
+<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-start gap-8">
+<!-- Brand & Honor Code Column -->
+<div class="space-y-4 max-w-sm">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync_alt">sync_alt</span>
+</span>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">BorrowBack</span>
+</div>
+<p class="text-body-sm font-body-sm text-tertiary dark:text-tertiary-fixed-dim leading-relaxed">
+          © 2025 BorrowBack Collegiate Mutual Aid Collective. Governed by the Student Honor Code.
+        </p>
+<div class="flex items-center gap-3 pt-2 text-secondary">
+<span class="inline-flex items-center gap-1 text-label-caps font-label-caps px-3 py-1 rounded-full bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+<span class="">Zero-Waste University Initiative</span>
+</span>
+</div>
+</div>
+<!-- Footer Navigation Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8 w-full md:w-auto">
+<!-- Column 1 -->
+<div class="space-y-3">
+<div class="text-label-caps font-label-caps text-on-surface uppercase tracking-wider font-bold">Directories</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm">
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Campus Directory</a>
+</li>
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Resource Guilds</a>
+</li>
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Quad Hubs</a>
+</li>
+</ul>
+</div>
+<!-- Column 2 -->
+<div class="space-y-3">
+<div class="text-label-caps font-label-caps text-on-surface uppercase tracking-wider font-bold">Governance</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm">
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Borrower Honor Code</a>
+</li>
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Safety &amp; Custody Terms</a>
+</li>
+<li class="">
+<a class="text-tertiary dark:text-tertiary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline transition-all duration-150" href="#">Sustainability Metrics</a>
+</li>
+</ul>
+</div>
+<!-- Column 3: Trust Anchor -->
+<div class="space-y-3 col-span-2 sm:col-span-1">
+<div class="text-label-caps font-label-caps text-on-surface uppercase tracking-wider font-bold">Campus Mutual Aid</div>
+<p class="font-body-sm text-body-sm text-tertiary dark:text-tertiary-fixed-dim">
+            Built by students, for students. Equipment loans are secured via encrypted CalNet student identities.
+          </p>
+</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>

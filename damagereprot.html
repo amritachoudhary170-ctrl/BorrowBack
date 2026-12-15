@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BorrowBack | Report an Item Issue</title>
+<!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#0e1f17",
+            "tertiary-fixed-dim": "#b7cbbf",
+            "surface-bright": "#eafef1",
+            "background": "#eafef1",
+            "surface-container-low": "#e4f9ec",
+            "on-primary": "#ffffff",
+            "secondary-container": "#c4ecd7",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#930015",
+            "on-tertiary-container": "#f5fff7",
+            "primary": "#b41b25",
+            "inverse-primary": "#ffb3ae",
+            "on-tertiary-fixed-variant": "#384b41",
+            "on-primary-fixed": "#410004",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#c4ecd7",
+            "tertiary-fixed": "#d3e7db",
+            "surface-container-high": "#d9ede0",
+            "on-tertiary-fixed": "#0d1f17",
+            "tertiary": "#4d6056",
+            "secondary": "#426655",
+            "on-surface-variant": "#5b403e",
+            "surface": "#eafef1",
+            "on-secondary-fixed": "#002115",
+            "inverse-surface": "#23342c",
+            "inverse-on-surface": "#e1f6e9",
+            "on-error-container": "#93000a",
+            "on-surface": "#0e1f17",
+            "surface-container-highest": "#d3e7db",
+            "primary-fixed-dim": "#ffb3ae",
+            "outline-variant": "#e3bebb",
+            "tertiary-container": "#66796e",
+            "on-primary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d3e7db",
+            "surface-tint": "#b81e27",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#def3e6",
+            "surface-dim": "#cbdfd2",
+            "on-secondary-fixed-variant": "#2a4e3e",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#486c5b",
+            "on-error": "#ffffff",
+            "outline": "#8f706d",
+            "primary-container": "#d7373b",
+            "primary-fixed": "#ffdad7",
+            "secondary-fixed-dim": "#a8cfbb"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "3.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-caps": ["Plus Jakarta Sans"],
+            "display-mobile": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "display": ["Newsreader"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "display-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .custom-ghost-border {
+      border: 1px solid rgba(44, 62, 53, 0.08);
+    }
+    .soft-card-shadow {
+      box-shadow: 0 8px 24px -4px rgba(26, 43, 35, 0.06), 0 2px 6px -1px rgba(26, 43, 35, 0.03);
+    }
+  </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD4y71OM9AezFCvqYqRcHWwqG7ic0jjmOqHaHv9f7eEXsTg5CNCqw232i0cBOE5xKR4siofp1jb3QyTmD8aVVbUEBQBf-OXylWtZjel0aaaNaBHyJ3Q_YqhK7wXVsGqHVEyQrcUX_Rc-Mtkv4Amzc9IpyUO040RN5u8fufO6VF_Anuk37yOiReuCsQXgDSYmyQngCBUOK86ubE8RmhTVuFkre9xG6vXZoA-zD2fBs2h-ZcfEnv8_zRXK2RSnK5j_zOUMD4&quot;); background-size: cover; background-attachment: fixed; background-position: center center; color: rgb(28, 51, 34);">
+<!-- ==================== TOP NAVIGATION BAR (Shared Component) ==================== -->
+<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-20">
+<!-- Brand & Left Navigation -->
+<div class="flex items-center gap-10">
+<a class="text-headline-md font-headline-md font-bold text-primary tracking-tight flex items-center gap-2 active:scale-95 transition-transform" href="#">
+<span class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync</span>
+</span>
+          BorrowBack
+        </a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-8 text-label-lg font-label-lg">
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">Browse</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="#">How It Works</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1" href="#">Dashboard</a>
+</nav>
+</div>
+<!-- Trailing Action Items & Avatar -->
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Campus Geolocation Pill -->
+<div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-secondary text-label-md font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<span class="">North Quad · 0.2 mi</span>
+</div>
+<!-- Primary Shared Action -->
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span>
+<span class="">Share Gear</span>
+</button>
+<!-- Icon Actions -->
+<button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container-high transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Help" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container-high transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<!-- Profile Avatar Badge -->
+<div class="w-10 h-10 rounded-full ring-2 ring-secondary-container overflow-hidden ml-1 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a friendly university graduate student wearing a warm knit cardigan in a sun-drenched campus courtyard, peaceful natural library lighting with soft botanical greens in the shallow depth of field background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBevr8YhnNlXQI7J3BoetQqNjqg6rMs6kKrT7OfW3b5Zkzbev7OQ4JGOSN3qqK3U2ot4OsQ9YSnZGmr-ZgqFOI7gc5vMDuayw-NoXDOuCEXkLdDzQ0lpN_-_fDGuUsn6lBZCoKaZkAKl3z4W7sR0wT44PLvWoD8FRiJwl2iQqDdoqiwHtTnuyJ86aS1yGmcju0pv3pQAq9wPBOSo8WWc2GVwWF3oNb-Yn8WMpaFCok_x0qVLmzZIkyPjQ">
+</div>
+</div>
+</div>
+</header>
+<!-- ==================== MAIN CONTENT CANVAS ==================== -->
+<main class="flex-grow max-w-7xl mx-auto px-6 md:px-12 py-8 w-full">
+<!-- Breadcrumb Hierarchy -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-label-md font-label-md text-tertiary mb-6 overflow-x-auto whitespace-nowrap">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-xs text-tertiary-fixed-dim" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Things I'm Sharing</a>
+<span class="material-symbols-outlined text-xs text-tertiary-fixed-dim" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Custody Resolution</a>
+<span class="material-symbols-outlined text-xs text-tertiary-fixed-dim" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-background font-semibold">Issue Report #DISP-4019</span>
+</nav>
+<!-- Header Section (Newsreader Editorial Serif + Reassuring Atmosphere) -->
+<div class="max-w-3xl mb-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed text-label-caps font-label-caps mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+        Custody Care &amp; Mutual Mediation
+      </div>
+<h1 class="text-headline-lg font-headline-lg text-on-background tracking-tight mb-3">
+        Report an Item Issue
+      </h1>
+<p class="text-body-lg font-body-lg text-tertiary leading-relaxed">
+        Record the condition of the item and report any damage or dispute. BorrowBack is built on mutual aid and care; our objective is repair and fairness, not penalties.
+      </p>
+</div>
+<!-- Administrative Reassurance Banner -->
+<div class="mb-10 rounded-2xl bg-surface-container border border-secondary-fixed-dim/40 p-5 md:p-6 soft-card-shadow flex flex-col sm:flex-row items-start sm:items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="shield">shield</span>
+</div>
+<div class="flex-grow">
+<h2 class="text-headline-sm font-headline-sm text-on-background mb-1">
+          Peer Mediation &amp; Communal Guarantee
+        </h2>
+<p class="text-body-sm font-body-sm text-tertiary">
+          Reports are reviewed by the campus administrator and peer mediation board before any penalty is applied. Honest reporting protects both parties under the <span class="font-semibold text-on-background">$1,000 Mutual Aid Reserve</span>.
+        </p>
+</div>
+<div class="flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-secondary text-label-md font-label-md custom-ghost-border shadow-xs">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="verified_user">verified_user</span>
+          CalNet Protected
+        </span>
+</div>
+</div>
+<!-- Main Grid: Left Form Column + Right Context Guide -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- ==================== LEFT COLUMN: ISSUE REPORT FORM ==================== -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- 1. Affected Item Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-surface-container-high">
+<span class="text-label-caps font-label-caps text-tertiary tracking-wider">AFFECTED ITEM RECORD</span>
+<span class="text-label-md font-label-md text-secondary bg-surface-container px-3 py-1 rounded-full">
+              Custody Transfer Active
+            </span>
+</div>
+<div class="flex flex-col sm:flex-row gap-5 items-start">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low overflow-hidden flex-shrink-0 border border-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="High-resolution tabletop view of a Texas Instruments TI-Nspire CX II CAS graphic graphing calculator resting on a bright oak study desk inside a sunlit university science library, academic books blurred in background, natural morning soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ6iD5D2ODVoYkBAaIKt5eB5Z1dk_zXrDHHtHFo3QDA3vkzuqY73RNMo-TVKQ2j3nVTgKO04MvYky2Ps7V7KRwSyGsjG4WPWP9-uYu2ul7_5ZD2-njxEyRFA9QOgOc596UeYPQYo1hE8Q89rV8XL9wrF98QjNBNO6Q-bo-u96I-8Zvt7z8ExOmPVaL4hroT4xe2cDUrk6fim6eBPW1oEM9TqU41LuhMwQsIltK47a_F2ukb7mVllSi9w">
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-headline-sm font-headline-sm text-on-background">
+                  Texas Instruments TI-Nspire CX II CAS Graphic Calculator
+                </h3>
+</div>
+<p class="text-body-sm font-body-sm text-tertiary font-mono">
+                Serial: #TI-89410-NX &nbsp;·&nbsp; Hardware Rev. 2.1
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-label-md font-label-md">
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-tertiary block text-label-caps font-label-caps">Lender</span>
+<span class="text-on-background font-semibold">Vaishnavi S. (You)</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-tertiary block text-label-caps font-label-caps">Borrower</span>
+<span class="text-on-background font-semibold">Kiran M.</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-tertiary block text-label-caps font-label-caps">Return Date</span>
+<span class="text-on-background font-semibold">Oct 28 (3 days ago)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Transaction ID Field -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<label class="block text-label-lg font-label-lg text-on-background mb-1">
+            Transaction Identifier
+          </label>
+<p class="text-body-sm font-body-sm text-tertiary mb-3">
+            CalNet cryptographic lock hash bound to the campus locker exchange.
+          </p>
+<div class="relative">
+<input class="w-full rounded-full bg-surface-container-low text-on-background font-mono text-body-md font-body-md px-5 py-3.5 border-0 focus:ring-2 focus:ring-primary cursor-default" readonly="" type="text" value="#TXN-8841-CALC (CalNet Verified)">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</div>
+<!-- 3. Current Condition Assessment Selector -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<label class="block text-label-lg font-label-lg text-on-background mb-1">
+            General Physical Condition
+          </label>
+<p class="text-body-sm font-body-sm text-tertiary mb-4">
+            Select the overall baseline state observed upon taking back custody.
+          </p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<label class="cursor-pointer">
+<input class="peer sr-only" name="condition_selector" type="radio">
+<div class="p-3.5 rounded-2xl bg-surface-container-low peer-checked:bg-secondary-container peer-checked:ring-2 peer-checked:ring-secondary text-center transition-all duration-200 hover:bg-surface-container">
+<span class="material-symbols-outlined text-secondary block mx-auto mb-1" data-icon="sentiment_very_satisfied">sentiment_very_satisfied</span>
+<span class="text-label-md font-label-md text-on-background block">Pristine</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="condition_selector" type="radio">
+<div class="p-3.5 rounded-2xl bg-surface-container-low peer-checked:bg-secondary-container peer-checked:ring-2 peer-checked:ring-secondary text-center transition-all duration-200 hover:bg-surface-container">
+<span class="material-symbols-outlined text-secondary block mx-auto mb-1" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<span class="text-label-md font-label-md text-on-background block">Light Scuffs</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="condition_selector" type="radio">
+<div class="p-3.5 rounded-2xl bg-surface-container-low peer-checked:bg-secondary-container peer-checked:ring-2 peer-checked:ring-secondary text-center transition-all duration-200 hover:bg-surface-container">
+<span class="material-symbols-outlined text-secondary block mx-auto mb-1" data-icon="sentiment_neutral">sentiment_neutral</span>
+<span class="text-label-md font-label-md text-on-background block">Noticeable Wear</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="condition_selector" type="radio">
+<div class="p-3.5 rounded-2xl bg-surface-container-low peer-checked:bg-primary-fixed peer-checked:ring-2 peer-checked:ring-primary text-center transition-all duration-200 hover:bg-surface-container">
+<span class="material-symbols-outlined text-primary block mx-auto mb-1" data-icon="sentiment_dissatisfied">sentiment_dissatisfied</span>
+<span class="text-label-md font-label-md text-on-background block font-bold">Damaged / Defective</span>
+</div>
+</label>
+</div>
+</div>
+<!-- 4. Damage Type Selector Pills -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<label class="block text-label-lg font-label-lg text-on-background mb-1">
+            Category of Flaw or Dispute
+          </label>
+<p class="text-body-sm font-body-sm text-tertiary mb-4">
+            Select one or more categories that apply to this claim.
+          </p>
+<div class="flex flex-wrap gap-2.5">
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-inverse-surface text-inverse-on-surface flex items-center gap-1.5 transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+              Screen Scratched / Cracked
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-inverse-surface text-inverse-on-surface flex items-center gap-1.5 transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+              Keypad Malfunction
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-tertiary custom-ghost-border hover:bg-surface-container transition-all" type="button">
+              Missing Slider Cover
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-tertiary custom-ghost-border hover:bg-surface-container transition-all" type="button">
+              Liquid Ingress
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-tertiary custom-ghost-border hover:bg-surface-container transition-all" type="button">
+              Battery Failure
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-tertiary custom-ghost-border hover:bg-surface-container transition-all" type="button">
+              Late / Unreturned Custody Dispute
+            </button>
+<button class="px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-tertiary custom-ghost-border hover:bg-surface-container transition-all" type="button">
+              Other Cosmetic Flaw
+            </button>
+</div>
+</div>
+<!-- 5. Damage Severity Radio Cards -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<label class="block text-label-lg font-label-lg text-on-background mb-1">
+            Damage Severity Rating
+          </label>
+<p class="text-body-sm font-body-sm text-tertiary mb-4">
+            Help the lab technician gauge whether this requires communal parts replacement or standard servicing.
+          </p>
+<div class="space-y-3">
+<!-- Minor -->
+<label class="block cursor-pointer">
+<input class="peer sr-only" name="severity_level" type="radio">
+<div class="p-4 rounded-2xl bg-surface-container-low peer-checked:bg-surface-container peer-checked:ring-2 peer-checked:ring-secondary transition-all flex items-start gap-4">
+<div class="w-5 h-5 rounded-full border-2 border-tertiary flex items-center justify-center mt-0.5 peer-checked:border-secondary">
+<div class="w-2.5 h-2.5 rounded-full bg-transparent peer-checked:bg-secondary"></div>
+</div>
+<div>
+<span class="text-label-lg font-label-lg text-on-background block font-bold">Minor Severity</span>
+<span class="text-body-sm font-body-sm text-tertiary">Surface blemishes, minor cosmetic scratches, original protective sleeve misplaced. Fully functional.</span>
+</div>
+</div>
+</label>
+<!-- Moderate (Checked) -->
+<label class="block cursor-pointer">
+<input checked="" class="peer sr-only" name="severity_level" type="radio">
+<div class="p-4 rounded-2xl bg-surface-container-low peer-checked:bg-surface-container-high peer-checked:ring-2 peer-checked:ring-primary-container transition-all flex items-start gap-4">
+<div class="w-5 h-5 rounded-full border-2 border-primary-container flex items-center justify-center mt-0.5">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-on-background block font-bold">Moderate Severity</span>
+<span class="text-label-caps font-label-caps px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold">Estimated ~$25 Repair</span>
+</div>
+<span class="text-body-sm font-body-sm text-tertiary">Reduced battery retention, sticky keys, broken slider latch, required deep cleaning or recalibration.</span>
+</div>
+</div>
+</label>
+<!-- Major -->
+<label class="block cursor-pointer">
+<input class="peer sr-only" name="severity_level" type="radio">
+<div class="p-4 rounded-2xl bg-surface-container-low peer-checked:bg-surface-container peer-checked:ring-2 peer-checked:ring-primary transition-all flex items-start gap-4">
+<div class="w-5 h-5 rounded-full border-2 border-tertiary flex items-center justify-center mt-0.5 peer-checked:border-primary">
+<div class="w-2.5 h-2.5 rounded-full bg-transparent peer-checked:bg-primary"></div>
+</div>
+<div>
+<span class="text-label-lg font-label-lg text-on-background block font-bold">Major Severity</span>
+<span class="text-body-sm font-body-sm text-tertiary">Cracked LCD, non-bootable hardware, physical casing rupture, item unusable or inoperative.</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- 6. Detailed Description Textarea -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<div class="flex justify-between items-center mb-1">
+<label class="text-label-lg font-label-lg text-on-background">
+              Detailed Narrative &amp; Observations
+            </label>
+<span class="text-label-md font-label-md text-tertiary">142 / 600 characters</span>
+</div>
+<p class="text-body-sm font-body-sm text-tertiary mb-3">
+            Describe what happened, when the flaw was noticed, and any peer conversation you had during custody return.
+          </p>
+<textarea class="w-full rounded-2xl bg-surface-container-low text-on-background font-body-md text-body-md p-4 border-0 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all" placeholder="E.g., I received the calculator back from locker 14-B after Kiran's midterm. The keypad sticky mechanism on the 'Enter' and 'Var' keys prevents typing formulas..." rows="4">When I retrieved the calculator from the North Quad locker on Oct 28, the top left quadrant of the LCD glass showed hairline pressure cracks and the 'Enter' key sticks noticeably.</textarea>
+</div>
+<!-- 7. Upload Photo Evidence Dropzone -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<label class="block text-label-lg font-label-lg text-on-background mb-1">
+            Condition Proof &amp; Photographic Evidence
+          </label>
+<p class="text-body-sm font-body-sm text-tertiary mb-4">
+            Upload clear shots of serial number, damaged areas, and the locker handoff station.
+          </p>
+<!-- Large Friendly Dropzone -->
+<div class="border-2 border-dashed border-secondary-fixed-dim/80 rounded-2xl p-8 bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col items-center justify-center text-center cursor-pointer mb-5">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined text-2xl" data-icon="add_a_photo">add_a_photo</span>
+</div>
+<p class="text-label-lg font-label-lg text-on-background mb-1">
+              + Drag &amp; drop condition photos or CalNet locker scan snapshots
+            </p>
+<p class="text-body-sm font-body-sm text-tertiary">
+              Supports JPEG, PNG, HEIC up to 15MB each · Camera direct capture enabled
+            </p>
+</div>
+<!-- Pre-Attached Proof Photo Thumbnails with Timestamps -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Thumbnail 1 -->
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low border border-surface-container-highest">
+<div class="w-16 h-16 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Macro close-up inspection photo of an electronic graphic calculator displaying subtle hairline cracks across the top LCD display glass under natural desk lamp illumination with technical grid lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGoEXh6bpWgYGs1vbzp0skG3h3HqqSl_8bt6L_0-ZXVsLXRnNATk3Y1kXKQIj_dWI3_1SUV9vi4XJXJHXhX7o68pFAINhcLgALdNNvU9PuIoES1xuu1udWT0_YmnOg3kDGg6B0-ievNlxq2ZP3FXGdaDo8Y85fYxTjRERS-n1VGlMswI12S7ksX6OB7fivQrGGUNjBlEi-ocAUnaL5uDVPuIGs7iCFUmI2douLCK5z-2qzUQIMe9ckAg">
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-label-md font-label-md text-on-background truncate">
+                  IMG_4021_screen_crack.jpg
+                </p>
+<p class="text-label-caps font-label-caps text-tertiary">
+                  Oct 28, 2025 · 4:18 PM (CalNet Locker #14)
+                </p>
+<span class="inline-block mt-1 text-xs text-secondary font-medium">Verified Handoff Timestamp</span>
+</div>
+<button class="text-tertiary hover:text-error transition-colors p-1" title="Remove photo">
+<span class="material-symbols-outlined text-base" data-icon="close">close</span>
+</button>
+</div>
+<!-- Thumbnail 2 -->
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low border border-surface-container-highest">
+<div class="w-16 h-16 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up detail photo of a calculator keyboard showing sticky silicone keypad switches with serial number barcode sticker clearly visible on the lower casing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXOHfb6-EIOJLpy_fpnnMuBCr-JwU-Xb7w5TVC3NxsNKtq1HX4rH7Xh-9eNfkZ5WWbwSFWRYQnA8kuKslioHfY7HkZ-Lfbl9PZjiVaFEKhINlIf548YP_NuqdpK_hVYDfuNyQ0Y7I4z3bH9scLQZwrEvBenKPswAkvaO7JnEK2hgl3_V80136ce7K3GVDZz8nDYBbLtx_y5UWn9q9_TsavsxbijBDOBy7RRSDthWX0sktsCT0WohGB6Q">
+</div>
+<div class="flex-grow min-w-0">
+<p class="text-label-md font-label-md text-on-background truncate">
+                  IMG_4022_keypad_rebound.jpg
+                </p>
+<p class="text-label-caps font-label-caps text-tertiary">
+                  Oct 28, 2025 · 4:21 PM (Desk inspection)
+                </p>
+<span class="inline-block mt-1 text-xs text-secondary font-medium">Macro Focus Validated</span>
+</div>
+<button class="text-tertiary hover:text-error transition-colors p-1" title="Remove photo">
+<span class="material-symbols-outlined text-base" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 8. Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center gap-4 pt-2 pb-8">
+<button class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-95 shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="assignment_turned_in">assignment_turned_in</span>
+            Submit Report
+          </button>
+<button class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-secondary-container text-on-secondary-fixed text-label-lg font-label-lg hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="forum">forum</span>
+            Cancel / Contact Borrower Directly
+          </button>
+<span class="text-body-sm font-body-sm text-tertiary text-center sm:text-left sm:ml-auto">
+            Report ID: <span class="font-mono text-on-background font-semibold">#DISP-4019</span>
+</span>
+</div>
+</section>
+<!-- ==================== RIGHT COLUMN: CONTEXT & RESOLUTION PANEL ==================== -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Fair Resolution Process (Circular Flow Step Tracker) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="balance">balance</span>
+<h3 class="text-headline-sm font-headline-sm text-on-background">
+              Fair Resolution Process
+            </h3>
+</div>
+<p class="text-body-sm font-body-sm text-tertiary mb-6">
+            BorrowBack prioritizes restorative reconciliation through structured student mediation.
+          </p>
+<div class="space-y-6 relative before:absolute before:left-[17px] before:top-3 before:bottom-3 before:w-[2px] before:bg-surface-container-highest">
+<!-- Step 1: Active -->
+<div class="flex items-start gap-4 relative">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 z-10 shadow-xs">
+<span class="material-symbols-outlined text-sm" data-icon="edit_document">edit_document</span>
+</div>
+<div>
+<span class="text-label-caps font-label-caps text-primary block">STEP 1 · CURRENT</span>
+<p class="text-label-lg font-label-lg text-on-background">Report Logged</p>
+<p class="text-body-sm font-body-sm text-tertiary">Detailed condition baseline and photo records compiled by owner.</p>
+</div>
+</div>
+<!-- Step 2: Next -->
+<div class="flex items-start gap-4 relative">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest border-2 border-tertiary-fixed-dim text-tertiary flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</div>
+<div>
+<span class="text-label-caps font-label-caps text-tertiary block">STEP 2</span>
+<p class="text-label-lg font-label-lg text-on-background">Borrower Notified</p>
+<p class="text-body-sm font-body-sm text-tertiary">Kiran receives a 48-hour amicable reply window to share context or offer voluntary repair assistance.</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex items-start gap-4 relative">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest border-2 border-dashed border-tertiary text-tertiary flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-sm" data-icon="construction">construction</span>
+</div>
+<div>
+<span class="text-label-caps font-label-caps text-tertiary block">STEP 3</span>
+<p class="text-label-lg font-label-lg text-on-background">Admin &amp; Lab Tech Review</p>
+<p class="text-body-sm font-body-sm text-tertiary">Campus engineering lab technician assesses if item can be calibrated free of charge in student makerspace.</p>
+</div>
+</div>
+<!-- Step 4: Outcome -->
+<div class="flex items-start gap-4 relative">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest border-2 border-dashed border-tertiary text-tertiary flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-sm" data-icon="savings">savings</span>
+</div>
+<div>
+<span class="text-label-caps font-label-caps text-tertiary block">STEP 4</span>
+<p class="text-label-lg font-label-lg text-on-background">Campus Reserve Coverage</p>
+<p class="text-body-sm font-body-sm text-tertiary">Mutual Aid pool absorbs repair costs without disciplinary mark or personal debt.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Collegiate Reserve Protection Card -->
+<div class="bg-surface-container rounded-3xl p-6 soft-card-shadow border border-secondary-fixed-dim/50">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-2">
+            Collegiate Reserve Protection
+          </h4>
+<p class="text-body-sm font-body-sm text-tertiary leading-relaxed mb-4">
+            Accidents happen in active academic life. Every member’s borrowing is backed by our student union endowment of <span class="font-semibold text-on-background">$1,000 communal pool</span> per term. We fix gear so sharing stays risk-free and joyful.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-lowest/80 text-label-md font-label-md text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="">Zero out-of-pocket penalties for accidental wear</span>
+</div>
+</div>
+<!-- Need Mediation? Contact Student Honor Liaison -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-ghost-border soft-card-shadow">
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="support_agent">support_agent</span>
+            Need Mediation?
+          </h4>
+<p class="text-body-sm font-body-sm text-tertiary mb-4">
+            If you and Kiran prefer a confidential, peer-guided conversation before opening an administrative claim, our Quad Honor Liaison is here to assist.
+          </p>
+<a class="inline-flex items-center gap-2 text-label-lg font-label-lg text-primary hover:underline" href="#">
+<span class="">Connect with North Quad Liaison</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</aside>
+</div>
+</main>
+<!-- ==================== FOOTER (Shared Component) ==================== -->
+<footer class="w-full mt-auto rounded-t-3xl bg-surface-container">
+<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-start gap-8">
+<!-- Brand & Honor Code Declaration -->
+<div class="max-w-sm space-y-3">
+<div class="text-headline-md font-headline-md font-bold text-primary flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync</span>
+</span>
+          BorrowBack
+        </div>
+<p class="text-body-sm font-body-sm text-tertiary">
+          © 2025 BorrowBack Collegiate Mutual Aid Collective. Governed by the Student Honor Code.
+        </p>
+<p class="text-label-caps font-label-caps text-tertiary-fixed-dim">
+          University Commons Chapter &nbsp;·&nbsp; Berkeley, CA
+        </p>
+</div>
+<!-- Links Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-y-4 gap-x-8 text-label-caps font-label-caps">
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Campus Directory</a>
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Resource Guilds</a>
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Borrower Honor Code</a>
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Safety &amp; Custody Terms</a>
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Sustainability Metrics</a>
+<a class="text-tertiary hover:text-on-surface hover:text-primary hover:underline transition-all" href="#">Quad Hubs</a>
+</div>
+</div>
+</footer>
+
+
+</body></html>
