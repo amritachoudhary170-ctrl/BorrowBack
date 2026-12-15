@@ -16,7 +16,7 @@ auth_bp = Blueprint("auth", __name__)
 @auth_bp.route("/index.html")
 def index():
     featured_items = Item.query.order_by(Item.created_at.desc()).limit(6).all()
-    return render_template("index.html", featured_items=featured_items, recent_items=featured_items)
+    return render_template("landdingpage.html", featured_items=featured_items, recent_items=featured_items)
 
 
 @auth_bp.route("/health")
@@ -35,14 +35,14 @@ def login():
         user = authenticate_user(email, password)
         if user is None:
             flash("Invalid email or password.", "error")
-            return render_template("login.html"), 401
+            return render_template("logiin.html"), 401
 
         session.clear()
         session["user_id"] = user.id
         flash(f"Welcome back, {user.name}!", "success")
         return redirect(url_for("auth.dashboard"))
 
-    return render_template("login.html")
+    return render_template("logiin.html")
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
@@ -117,7 +117,7 @@ def dashboard():
         .all()
     )
     return render_template(
-        "dashboard.html",
+        "dashboaard.html",
         user=user,
         my_items=my_items,
         active_borrowings=active_borrowings,

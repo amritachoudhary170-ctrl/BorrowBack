@@ -4,10 +4,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, render_template
+from jinja2 import ChoiceLoader, FileSystemLoader
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_ROOT.parent
-FRONTEND_TEMPLATES = PROJECT_ROOT / "frontend" / "templates"
+FRONTEND_TEMPLATES = PROJECT_ROOT
 FRONTEND_STATIC = PROJECT_ROOT / "frontend" / "static"
 
 load_dotenv(BACKEND_ROOT / ".env")
@@ -26,6 +27,14 @@ def create_app(config_object=None):
         instance_path=str(BACKEND_ROOT),
         template_folder=str(FRONTEND_TEMPLATES),
         static_folder=str(FRONTEND_STATIC),
+    )
+    # Team-authored root pages are primary; generated templates remain available
+    # only as fallback error pages during the transition.
+    app.jinja_loader = ChoiceLoader(
+        [
+            FileSystemLoader(str(FRONTEND_TEMPLATES)),
+            FileSystemLoader(str(PROJECT_ROOT / "frontend" / "templates")),
+        ]
     )
     app.config.from_object(Config)
     if config_object is not None:

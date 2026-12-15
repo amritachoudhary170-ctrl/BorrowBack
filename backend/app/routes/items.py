@@ -48,7 +48,7 @@ def explore():
         availability=availability,
     )
     return render_template(
-        "explore.html",
+        "browseitem.html",
         items=items,
         q=q,
         category=category,
@@ -61,7 +61,7 @@ def explore():
 @items_bp.route("/items/<int:item_id>")
 def item_details(item_id):
     item = Item.query.get_or_404(item_id)
-    return render_template("item-details.html", item=item)
+    return render_template("utemsdetail.html", item=item)
 
 
 @items_bp.route("/items/add", methods=["GET", "POST"])
@@ -79,13 +79,13 @@ def add_item():
         if errors:
             for err in errors:
                 flash(err, "error")
-            return render_template("add-item.html"), 400
+            return render_template("lisstitems.html"), 400
 
         image_file = request.files.get("image")
         image_path, img_error = save_item_image(image_file)
         if img_error:
             flash(img_error, "error")
-            return render_template("add-item.html"), 400
+            return render_template("lisstitems.html"), 400
 
         item = create_item(
             owner_id=user.id,
@@ -99,7 +99,7 @@ def add_item():
         flash("Item listed successfully!", "success")
         return redirect(url_for("items.item_details", item_id=item.id))
 
-    return render_template("add-item.html")
+    return render_template("lisstitems.html")
 
 
 @items_bp.route("/items/<int:item_id>/edit", methods=["GET", "POST"])
@@ -125,13 +125,13 @@ def edit_item(item_id):
         if errors:
             for err in errors:
                 flash(err, "error")
-            return render_template("edit-item.html", item=item), 400
+            return render_template("myitems.html", item=item), 400
 
         image_file = request.files.get("image")
         image_path, img_error = save_item_image(image_file)
         if img_error:
             flash(img_error, "error")
-            return render_template("edit-item.html", item=item), 400
+            return render_template("myitems.html", item=item), 400
 
         update_item(
             item=item,
@@ -146,7 +146,7 @@ def edit_item(item_id):
         flash("Item updated successfully!", "success")
         return redirect(url_for("items.item_details", item_id=item.id))
 
-    return render_template("edit-item.html", item=item)
+    return render_template("myitems.html", item=item)
 
 
 @items_bp.route("/items/<int:item_id>/delete", methods=["POST"])

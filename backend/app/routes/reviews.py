@@ -40,7 +40,7 @@ def reviews_list():
     eligible_requests = [r for r in returned_requests if r.id not in reviewed_req_ids]
 
     return render_template(
-        "reviews.html",
+        "trustandrelaibility.html",
         reviews_received=reviews_received,
         reviews_written=reviews_written,
         eligible_requests=eligible_requests,

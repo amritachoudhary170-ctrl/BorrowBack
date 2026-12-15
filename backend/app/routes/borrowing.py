@@ -33,7 +33,7 @@ def requests_list():
         .order_by(BorrowRequest.created_at.desc())
         .all()
     )
-    return render_template("requests.html", incoming=incoming, outgoing=outgoing)
+    return render_template("borrowrequest.html", incoming=incoming, outgoing=outgoing)
 
 
 @borrowing_bp.route("/items/<int:item_id>/request", methods=["POST"])
@@ -135,7 +135,7 @@ def borrowing_history():
         .all()
     )
     return render_template(
-        "borrowing-history.html",
+        "myborrowingdetails.html",
         borrowed_history=borrowed_history,
         lent_history=lent_history,
     )
